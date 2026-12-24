@@ -88,9 +88,10 @@ public class IlanlarEkrani : XtraUserControl
     public void Yenile()
     {
         _ilanlar = Uygulama.Db.Ilanlar.Yayindakiler();
+        if (Uygulama.Hesap is KurumHesabi) Uygulama.HesabiTazele(); // onay bu sırada gelmiş olabilir
         var kurumMu = Uygulama.Hesap is KurumHesabi;
         _dolduruluyor = true;
-        _ver.Visible = _benim.Visible = kurumMu;
+        _benim.Visible = kurumMu;
         if (!kurumMu) _benim.Checked = false;
         Kutular.Doldur(_marka, [Kutular.TumMarkalar, .. Uygulama.Araclar.Markalar()]);
         Kutular.Doldur(_sehir, [TumSehirler, .. Iller.Hepsi]);
@@ -113,7 +114,9 @@ public class IlanlarEkrani : XtraUserControl
         _kartlar.Goster(sonuc);
         _kartlar.Visible = sonuc.Count > 0;
         _bos.Visible = sonuc.Count == 0;
-        _altBaslik.Text = sonuc.Count == 0 ? "Kurumların satılık ve kiralık araçları" : $"{sonuc.Count} ilan · Kurumların satılık ve kiralık araçları";
+        _altBaslik.Text = Uygulama.Hesap is KurumHesabi { Onayli: false }
+            ? "Kurum hesabın yönetici onayı bekliyor. Onaylanınca ilan verebilirsin."
+            : sonuc.Count == 0 ? "Kurumların satılık ve kiralık araçları" : $"{sonuc.Count} ilan · Kurumların satılık ve kiralık araçları";
         _bos.Text = kaynak.Count == 0
             ? $"<br><br><size=16><b>Henüz ilan yok</b></size><br><br>{(Uygulama.Hesap is KurumHesabi ? "İlk ilanı sen ver." : "Kurumlar ilan verince burada görünecek.")}"
             : "<br><br><size=16><b>Bu filtrelere uyan ilan yok</b></size><br><br>Bir iki filtreyi kaldırmayı dene.";
@@ -121,8 +124,16 @@ public class IlanlarEkrani : XtraUserControl
 
     private void IlanVer()
     {
+        // İlanı yalnızca kurumlar verir: giriş yapılmamışsa kurum girişi açılır, başka hesapla girilmişse nedeni söylenir
+        if (Uygulama.Hesap is null && !GirisForm.Ac(FindForm()!, HesapTuru.Kurum)) return;
         Uygulama.HesabiTazele();
-        if (Uygulama.Hesap is not KurumHesabi kurum) return;
+        if (Uygulama.Hesap is not KurumHesabi kurum)
+        {
+            XtraMessageBox.Show(FindForm(), "İlanı yalnızca kurum hesapları verebilir. Çıkış yapıp kurum hesabınla gir.", "İlan ver",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+        Yenile();
         if (!kurum.IlanVerebilir)
         {
             XtraMessageBox.Show(FindForm(), "Kurum hesabın henüz onaylanmadı. Yönetici onaylayınca ilan verebilirsin.", "İlan ver",
@@ -130,7 +141,19 @@ public class IlanlarEkrani : XtraUserControl
             return;
         }
         using var form = new IlanForm(new Ilan(), kurum);
-        if (form.ShowDialog(FindForm()) == DialogResult.OK) Yenile();
+        if (form.ShowDialog(FindForm()) != DialogResult.OK) return;
+        YeniIlaniGoster();
+        XtraMessageBox.Show(FindForm(), "İlanın yayında. Herkes İlanlar sayfasında görebilir.", "İlan ver", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    /// <summary>Açık kalan bir filtre yeni ilanı gizlemesin: filtreler kaldırılır, en yeni ilan başa gelir.</summary>
+    private void YeniIlaniGoster()
+    {
+        _dolduruluyor = true;
+        foreach (var kutu in new[] { _tur, _marka, _sehir, _siralama }) kutu.SelectedIndex = 0;
+        _fiyat.EditValue = null;
+        _dolduruluyor = false;
+        Yenile();
     }
 
     private void IlaniAc(Ilan ilan)

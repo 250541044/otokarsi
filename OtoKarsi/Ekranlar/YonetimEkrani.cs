@@ -39,6 +39,7 @@ public class YonetimEkrani : XtraUserControl
         araclar.Controls.AddRange([_tablo, serit]);
         var kurumlar = new XtraTabPage { Text = "Kurumlar", Padding = new Padding(0, 10, 0, 0) };
         kurumlar.Controls.Add(_kurumlar);
+        _kurumlar.BekleyenDegisti += sayi => kurumlar.Text = sayi == 0 ? "Kurumlar" : $"Kurumlar ({sayi} onay bekliyor)";
         var sekmeler = new XtraTabControl { Dock = DockStyle.Fill };
         var veritabani = new XtraTabPage { Text = "Veritabanı", Padding = new Padding(0, 10, 0, 0) };
         veritabani.Controls.Add(_veritabani);

@@ -56,6 +56,9 @@ public class KurumListesi : PanelControl
         Controls.AddRange([_tablo, serit]);
     }
 
+    /// <summary>Onay bekleyen kurum sayısı değişince haber verir.</summary>
+    public event Action<int>? BekleyenDegisti;
+
     public void Listele()
     {
         var seciliId = Secili?.Id;
@@ -63,6 +66,7 @@ public class KurumListesi : PanelControl
         _tablo.DataSource = kurumlar;
         _gorunum.FocusedRowHandle = _gorunum.GetRowHandle(Math.Max(0, kurumlar.FindIndex(k => k.Id == seciliId)));
         DugmeyiYenile();
+        BekleyenDegisti?.Invoke(kurumlar.Count(k => !k.Onayli));
     }
 
     private KurumHesabi? Secili => _gorunum.GetFocusedRow() as KurumHesabi;
