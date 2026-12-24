@@ -1,0 +1,35 @@
+<UserControl x:Class="OtoKarsi.Vitrin.TavsiyeKutusu" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Zemin}">
+  <Border Margin="8,8,8,20" Padding="28,24" CornerRadius="14" Background="{DynamicResource Yuzey}" BorderBrush="{DynamicResource VurguYazi}" BorderThickness="1">
+    <StackPanel>
+      <DockPanel Margin="-4,0,0,20">
+        <TextBlock Text="Senin için en önemlisi" FontSize="14" Foreground="{DynamicResource Metin2}" VerticalAlignment="Center" Margin="4,0,14,0"/>
+        <WrapPanel x:Name="Yonler"/>
+      </DockPanel>
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="11*"/><ColumnDefinition Width="40"/><ColumnDefinition Width="9*"/></Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock x:Name="UstYazi" Style="{StaticResource UstBaslik}" FontSize="15"/>
+          <TextBlock x:Name="Onerilen" Style="{StaticResource Baslik}" FontSize="32" Margin="0,2,0,12"/>
+          <ItemsControl x:Name="Nedenler" Focusable="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <DockPanel Margin="0,0,0,8">
+                  <Path Data="M0,5 L4.5,9.5 L13,0" Stroke="{DynamicResource VurguYazi}" StrokeThickness="2" VerticalAlignment="Top" Margin="0,6,12,0"/>
+                  <TextBlock Text="{Binding}" FontSize="15" TextWrapping="Wrap" Foreground="{DynamicResource Metin2}"/>
+                </DockPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock x:Name="PuanBasligi" FontSize="13" Foreground="{DynamicResource Metin3}" Margin="0,2,0,10"/>
+          <StackPanel x:Name="Puanlar"/>
+        </StackPanel>
+      </Grid>
+      <StackPanel x:Name="Digerleri" Margin="0,14,0,0"/>
+      <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Soluk}" Margin="0,14,0,0"
+                 Text="Puanlar programdaki örnek fiyat ve teknik değerlerden hesaplanır. Aile ve şehir puanı kasa tipine göre genel bir değerlendirmedir."/>
+    </StackPanel>
+  </Border>
+</UserControl>

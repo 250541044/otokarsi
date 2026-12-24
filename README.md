@@ -7,10 +7,10 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 ## Neler yapıyor?
 
 - **Araç ara:** 191 model arasında marka, ülke, kasa, yakıt, fiyat ve teknik değerlere göre arama
-- **Karşılaştır:** en fazla üç aracı tablo ve grafiklerle yan yana gösterme, daha iyi değeri işaretleme
+- **Karşılaştır:** en fazla üç aracı tablo ve grafiklerle yan yana gösterme, daha iyi değeri işaretleme ve önceliğe göre "Bence bu" önerisi
 - **Markalar:** 40 markanın sayfası ve modelleri
 - **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer
-- **İlanlar:** onaylı kurumlar satılık ve kiralık araç ilanı verir; marka ve model listeden seçilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
+- **İlanlar:** onaylı kurumlar ilan verir; rent a car yalnızca kiralar, galeri satar ve kiralar. Marka ve model listeden seçilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
 - **Yönetim:** yönetici için araç ekleme, düzenleme, silme ve kurum başvuruları
 - Gece ve gündüz modu
 

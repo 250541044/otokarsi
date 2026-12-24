@@ -1,5 +1,6 @@
 using System.Data;
 using System.Net;
+using System.Windows.Forms.Integration;
 using DevExpress.LookAndFeel;
 using DevExpress.Utils;
 using DevExpress.XtraCharts;
@@ -8,29 +9,57 @@ using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using OtoKarsi.Vitrin;
 
 namespace OtoKarsi.Ekranlar;
 
-/// <summary>En fazla üç aracı sitedeki gibi "Corolla vs Civic" düzeninde yan yana gösterir: kartlar, tablo ve grafikler.</summary>
+/// <summary>En fazla üç aracı sitedeki gibi "Corolla vs Civic" düzeninde yan yana gösterir: kartlar, öneri, tablo ve grafikler.</summary>
 public class KarsilastirmaEkrani : XtraUserControl
 {
     /// <summary>Yon: 1 büyük olan iyi, -1 küçük olan iyi, 0 karşılaştırılmaz.</summary>
     private record Ozellik(string Bolum, string Ad, Func<Arac, string> Metin, Func<Arac, double> Deger, int Yon);
 
-    private const string Motor = "MOTOR VE PERFORMANS", Fiyat = "FİYAT", Genel = "GENEL BİLGİLER";
+    private const string Motor = "MOTOR VE PERFORMANS", Fiyat = "FİYAT", Puan = "PUANLAR (100 ÜZERİNDEN)", IlanBolumu = "PROGRAMDAKİ İLANLAR", Genel = "GENEL BİLGİLER";
     private const int SolSutun = 230, SatirYuksekligi = 36, KartYuksekligi = 330;
 
-    private static readonly Ozellik[] Ozellikler =
-    [
-        new(Fiyat, "Fiyat (örnek)", a => $"₺ {a.Fiyat:N0}", a => (double)a.Fiyat, -1),
-        new(Motor, "Beygir", a => $"{a.Beygir:N0} hp", a => a.Beygir, 1),
-        new(Motor, "0-100 km/s", a => $"{a.SifirYuz:N1} sn", a => a.SifirYuz, -1),
-        new(Motor, "Elektrikli menzil", a => a.Menzil > 0 ? $"{a.Menzil:N0} km" : "–", a => a.Menzil, 1),
-        new(Motor, "Yakıt", a => a.YakitMetni, _ => 0, 0),
-        new(Genel, "Kasa", a => a.Kasa, _ => 0, 0),
-        new(Genel, "Markanın ülkesi", a => a.Ulke, _ => 0, 0),
-        new(Genel, "Üretim yeri", a => a.UretimYeri == "" ? "–" : a.UretimYeri, _ => 0, 0)
-    ];
+    /// <summary>Tablonun satırları. Bazıları seçilen öbür araçlara, bütün listeye ya da ilanlara göre hesaplanır.</summary>
+    private static List<Ozellik> Ozellikler(List<Arac> secilenler)
+    {
+        var hepsi = Uygulama.Araclar.Hepsi;
+        var enUcuz = secilenler.Min(a => a.Fiyat);
+        var ilanlar = Uygulama.Db.Ilanlar.Yayindakiler();
+        return
+        [
+            new(Fiyat, "Fiyat (örnek)", a => $"₺ {a.Fiyat:N0}", a => (double)a.Fiyat, -1),
+            new(Fiyat, "En ucuza göre fark", a => a.Fiyat == enUcuz ? "En ucuzu" : $"+ ₺ {a.Fiyat - enUcuz:N0}", _ => 0, 0),
+            new(Fiyat, "Aynı kasadakiler içinde", KasaSirasi, _ => 0, 0),
+            new(Fiyat, "Beygir başına fiyat", a => $"₺ {a.Fiyat / Math.Max(1, a.Beygir):N0}", a => (double)a.Fiyat / Math.Max(1, a.Beygir), -1),
+            new(Motor, "Beygir", a => $"{a.Beygir:N0} hp", a => a.Beygir, 1),
+            new(Motor, "0-100 km/s", a => $"{a.SifirYuz:N1} sn", a => a.SifirYuz, -1),
+            new(Motor, "Güç sırası", a => $"{hepsi.Count} modelde {hepsi.Count(x => x.Beygir > a.Beygir) + 1}.", _ => 0, 0),
+            new(Motor, "Elektrikli menzil", a => a.Menzil > 0 ? $"{a.Menzil:N0} km" : "–", a => a.Menzil, 1),
+            new(Motor, "Yakıt", a => a.YakitMetni, _ => 0, 0),
+            .. Tavsiye.Olcutler.Select(o => new Ozellik(Puan, o.Ad, a => o.Puan(a, Uygulama.Araclar).ToString(), a => o.Puan(a, Uygulama.Araclar), 1)),
+            new(IlanBolumu, "Satılık", a => IlanMetni(a, IlanTuru.Satilik), _ => 0, 0),
+            new(IlanBolumu, "Kiralık", a => IlanMetni(a, IlanTuru.Kiralik), _ => 0, 0),
+            new(Genel, "Kasa", a => a.Kasa, _ => 0, 0),
+            new(Genel, "Markanın ülkesi", a => a.Ulke, _ => 0, 0),
+            new(Genel, "Üretim yeri", a => a.UretimYeri == "" ? "–" : a.UretimYeri, _ => 0, 0)
+        ];
+
+        string KasaSirasi(Arac a)
+        {
+            var ayniKasa = hepsi.Where(x => x.Kasa == a.Kasa).ToList();
+            var sira = ayniKasa.Count(x => x.Fiyat < a.Fiyat) + 1;
+            return $"{ayniKasa.Count} {a.Kasa} modelinde {(sira == 1 ? "en ucuzu" : $"{sira}. en ucuz")}";
+        }
+
+        string IlanMetni(Arac a, IlanTuru tur)
+        {
+            var uyan = ilanlar.Where(i => i.AracId == a.Id && i.Tur == tur).OrderBy(i => i.Fiyat).ToList();
+            return uyan.Count == 0 ? "İlan yok" : $"{uyan.Count} ilan, en ucuzu {uyan[0].FiyatMetni}";
+        }
+    }
 
     private readonly AracSutunu[] _sutunlar = Enumerable.Range(0, Uygulama.EnFazlaKarsilastirma).Select(_ => new AracSutunu()).ToArray();
     private readonly LabelControl _baslik = new() { AllowHtmlString = true };
@@ -42,6 +71,8 @@ public class KarsilastirmaEkrani : XtraUserControl
     private readonly XtraScrollableControl _kaydirma = new() { Dock = DockStyle.Fill };
     private readonly TableLayoutPanel _kartSeridi, _grafikSeridi;
     private readonly ChartControl[] _grafikler = [Grafik(), Grafik(), Grafik()];
+    private readonly TavsiyeKutusu _tavsiye = new();
+    private readonly ElementHost _tavsiyeAlani;
     private readonly HashSet<(int Satir, string Kolon)> _enIyiler = [];
     private readonly HashSet<int> _bolumSatirlari = [];
     private bool _dolduruluyor;
@@ -61,7 +92,9 @@ public class KarsilastirmaEkrani : XtraUserControl
         _grafikSeridi = Serit(240, _grafikler);
 
         // Dock=Top olduğu için son eklenen en üstte durur
-        _icerik.Controls.AddRange([_grafikSeridi, _tablo, _kartSeridi]);
+        _tavsiyeAlani = new ElementHost { Dock = DockStyle.Top, Height = 0, Child = _tavsiye };
+        _tavsiye.Degisti += TavsiyeYuksekliginiAyarla;
+        _icerik.Controls.AddRange([_grafikSeridi, _tablo, _tavsiyeAlani, _kartSeridi]);
         _icerik.AutoSize = true;
         _icerik.AutoSizeMode = AutoSizeMode.GrowAndShrink;
         _kaydirma.Controls.Add(_icerik);
@@ -97,6 +130,14 @@ public class KarsilastirmaEkrani : XtraUserControl
         var pay = LogicalToDeviceUnits(8); // sütunların kendi iç boşluğu
         _baslik.Location = new Point(kenar, LogicalToDeviceUnits(16));
         _icerik.Padding = new Padding(kenar - pay, LogicalToDeviceUnits(18), kenar - pay, LogicalToDeviceUnits(24));
+        TavsiyeYuksekliginiAyarla();
+    }
+
+    private void TavsiyeYuksekliginiAyarla()
+    {
+        if (_tavsiyeAlani is null) return;
+        var genislik = _kartSeridi.Width * 96.0 / DeviceDpi;
+        _tavsiyeAlani.Height = Uygulama.Karsilastirma.Count < 2 || genislik < 100 ? 0 : (int)Math.Ceiling(_tavsiye.GerekenYukseklik(genislik) * DeviceDpi / 96);
     }
 
     private GridView TabloyuKur()
@@ -205,7 +246,8 @@ public class KarsilastirmaEkrani : XtraUserControl
     private static List<Arac> SeciliAraclar() =>
         Uygulama.Karsilastirma.Select(id => Uygulama.Araclar.Hepsi.First(a => a.Id == id)).ToList();
 
-    private void Yenile()
+    /// <summary>Sayfa her açıldığında da çağrılır, ilan satırları güncel kalır.</summary>
+    public void Yenile()
     {
         // Silinen araç, liste temizlenene kadar kısa süre karşılaştırmada kalabilir
         if (Uygulama.Karsilastirma.Any(id => Uygulama.Araclar.Hepsi.All(a => a.Id != id))) return;
@@ -221,6 +263,8 @@ public class KarsilastirmaEkrani : XtraUserControl
         _aciklama.Text = araclar.Count < 2
             ? "Karşılaştırmak için en az iki araç seç."
             : $"<color={altin}><b>▲</b></color>  Daha iyi değer<br>Fiyat ve teknik değerler örnektir.";
+        if (araclar.Count >= 2) _tavsiye.Goster(araclar);
+        else TavsiyeYuksekliginiAyarla();
         TabloyuYenile(araclar);
         GrafikleriYenile(araclar);
     }
@@ -233,7 +277,7 @@ public class KarsilastirmaEkrani : XtraUserControl
 
         _enIyiler.Clear();
         _bolumSatirlari.Clear();
-        var gosterilecek = araclar.Count == 0 ? [] : Ozellikler.Where(o => !_sadeceFarklar.IsOn || araclar.Select(o.Metin).Distinct().Count() > 1);
+        var gosterilecek = araclar.Count == 0 ? [] : Ozellikler(araclar).Where(o => !_sadeceFarklar.IsOn || araclar.Select(o.Metin).Distinct().Count() > 1);
         foreach (var bolum in gosterilecek.GroupBy(o => o.Bolum))
         {
             _bolumSatirlari.Add(veri.Rows.Count);

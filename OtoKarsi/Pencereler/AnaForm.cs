@@ -87,7 +87,7 @@ public class AnaForm : XtraForm
 
     public void IlanlariAc() => ((IlanlarEkrani)Goster(Sayfa.Ilanlar, () => new IlanlarEkrani())).Yenile();
 
-    public void KarsilastirmayiAc() => Goster(Sayfa.Karsilastirma, () => new KarsilastirmaEkrani());
+    public void KarsilastirmayiAc() => ((KarsilastirmaEkrani)Goster(Sayfa.Karsilastirma, () => new KarsilastirmaEkrani())).Yenile();
 
     /// <summary>Yönetim ekranını yalnızca yönetici açabilir. Hiç yönetici yoksa ilk hesap burada açılır.</summary>
     public void YonetimiAc()
