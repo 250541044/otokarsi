@@ -9,6 +9,7 @@
         </StackPanel>
       </Button>
       <RadioButton x:Name="Arama" Style="{StaticResource MenuYazi}" Content="Araç ara" Click="Sayfa_Click"/>
+      <RadioButton x:Name="Ilanlar" Style="{StaticResource MenuYazi}" Content="İlanlar" Click="Sayfa_Click"/>
       <RadioButton x:Name="Markalar" Style="{StaticResource MenuYazi}" Content="Markalar" Click="Sayfa_Click"/>
       <RadioButton x:Name="Karsilastirma" Style="{StaticResource MenuYazi}" Content="Karşılaştır" Click="Sayfa_Click"/>
       <RadioButton x:Name="Yonetim" Style="{StaticResource MenuYazi}" Content="Yönetim" Click="Sayfa_Click"/>

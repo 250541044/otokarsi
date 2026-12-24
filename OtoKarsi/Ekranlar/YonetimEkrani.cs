@@ -94,7 +94,12 @@ public class YonetimEkrani : XtraUserControl
         var cevap = XtraMessageBox.Show(FindForm(), $"{arac.TamAd} silinsin mi? Bu işlem geri alınamaz.", "Aracı sil",
             MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
         if (cevap != DialogResult.Yes) return;
-        Uygulama.Db.Araclar.Sil(arac.Id);
+        try { Uygulama.Db.Araclar.Sil(arac.Id); }
+        catch (KayitHatasi hata)
+        {
+            XtraMessageBox.Show(FindForm(), hata.Message, "Aracı sil", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
         Uygulama.AraclariYenile();
     }
 

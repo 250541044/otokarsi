@@ -28,6 +28,37 @@ public static class Resimler
         return _kucukler[anahtar] = asil is null ? null : Kirp(asil, genislik, yukseklik);
     }
 
+    /// <summary>İlanın kendi fotoğrafı, yoksa modelin fotoğrafı.</summary>
+    public static Image? IlanFotografi(Ilan ilan, int genislik, int yukseklik)
+    {
+        var arac = Uygulama.Araclar.Bul(ilan.AracId);
+        if (ilan.FotografNo == 0) return arac is null ? null : Kucuk(arac, genislik, yukseklik);
+        var anahtar = $"ilan{ilan.Id}.{ilan.FotografNo}|{genislik}x{yukseklik}";
+        if (_kucukler.TryGetValue(anahtar, out var hazir)) return hazir;
+        if (Uygulama.Db.Ilanlar.Fotograf(ilan.Id) is not { } veri) return null;
+        using var asil = Image.FromStream(new MemoryStream(veri));
+        return _kucukler[anahtar] = Kirp(asil, genislik, yukseklik);
+    }
+
+    /// <summary>Fotoğrafı küçültüp JPEG yapar. Konum gibi gizli bilgiler yeni dosyaya geçmez.</summary>
+    public static byte[] JpegYap(string yol, int enUzunKenar)
+    {
+        using var asil = Yukle(yol) ?? throw new IOException("Fotoğraf açılamadı.");
+        // Telefon fotoğrafı yan durabilir, doğru yön dosyanın içinde yazar
+        const int yonBilgisi = 0x0112;
+        if (asil.PropertyIdList.Contains(yonBilgisi))
+            asil.RotateFlip(asil.GetPropertyItem(yonBilgisi)!.Value![0] switch
+            {
+                3 => RotateFlipType.Rotate180FlipNone, 6 => RotateFlipType.Rotate90FlipNone, 8 => RotateFlipType.Rotate270FlipNone,
+                _ => RotateFlipType.RotateNoneFlipNone
+            });
+        var oran = Math.Min(1f, (float)enUzunKenar / Math.Max(asil.Width, asil.Height));
+        using var kucuk = Kirp(asil, Math.Max(1, (int)(asil.Width * oran)), Math.Max(1, (int)(asil.Height * oran)));
+        using var akis = new MemoryStream();
+        kucuk.Save(akis, System.Drawing.Imaging.ImageFormat.Jpeg);
+        return akis.ToArray();
+    }
+
     private static Bitmap Kirp(Image asil, int genislik, int yukseklik)
     {
         var oran = Math.Max((float)genislik / asil.Width, (float)yukseklik / asil.Height);

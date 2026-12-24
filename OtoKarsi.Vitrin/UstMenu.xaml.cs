@@ -4,7 +4,7 @@ using OtoKarsi.Veri;
 
 namespace OtoKarsi.Vitrin;
 
-public enum Sayfa { Ana, Arama, Markalar, Karsilastirma, Yonetim }
+public enum Sayfa { Ana, Arama, Ilanlar, Markalar, Karsilastirma, Yonetim }
 
 public partial class UstMenu : UserControl
 {
@@ -22,6 +22,7 @@ public partial class UstMenu : UserControl
     public void Yenile(Sayfa acik)
     {
         Arama.IsChecked = acik == Sayfa.Arama;
+        Ilanlar.IsChecked = acik == Sayfa.Ilanlar;
         Markalar.IsChecked = acik == Sayfa.Markalar;
         Karsilastirma.IsChecked = acik == Sayfa.Karsilastirma;
         Yonetim.IsChecked = acik == Sayfa.Yonetim;

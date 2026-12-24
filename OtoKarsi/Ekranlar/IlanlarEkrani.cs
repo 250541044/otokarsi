@@ -1,0 +1,163 @@
+using DevExpress.LookAndFeel;
+using DevExpress.Utils;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using OtoKarsi.Pencereler;
+
+namespace OtoKarsi.Ekranlar;
+
+/// <summary>Kurumların satılık ve kiralık ilanları. Kurum kendi ilanlarını da buradan yönetir.</summary>
+public class IlanlarEkrani : XtraUserControl
+{
+    private const string TumSehirler = "Tüm şehirler";
+
+    private static readonly (string Ad, IlanSiralama Deger)[] Siralamalar =
+    [
+        ("En yeni", IlanSiralama.Yeni), ("Fiyat: düşükten yükseğe", IlanSiralama.FiyatArtan), ("Fiyat: yüksekten düşüğe", IlanSiralama.FiyatAzalan),
+        ("Kilometre: en az", IlanSiralama.KilometreArtan)
+    ];
+
+    private readonly PanelControl _bant = new() { Dock = DockStyle.Top, Height = 150, BorderStyle = BorderStyles.NoBorder };
+    private readonly PanelControl _govde = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
+    private readonly LabelControl _baslik = new() { Text = "İlanlar", Top = 14 };
+    private readonly LabelControl _altBaslik = new() { Top = 64 };
+    private readonly LabelControl _bos = new() { AllowHtmlString = true, Dock = DockStyle.Fill, AutoSizeMode = LabelAutoSizeMode.None };
+    private readonly SimpleButton _ver = new() { Size = new Size(150, 42), Top = 26 };
+    private readonly FlowLayoutPanel _filtreler = new() { Top = 98, Height = 44, WrapContents = false };
+    private readonly ComboBoxEdit _tur = new(), _marka = new(), _model = new(), _sehir = new(), _siralama = new();
+    private readonly SpinEdit _fiyat = new();
+    private readonly CheckEdit _benim = new() { Text = "Benim ilanlarım" };
+    private readonly IlanKartlari _kartlar = new() { Dock = DockStyle.Fill };
+    private List<Ilan> _ilanlar = [];
+    private bool _dolduruluyor;
+
+    public IlanlarEkrani()
+    {
+        SuspendLayout();
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
+
+        _baslik.Appearance.Font = new Font("Segoe UI Semibold", 25F);
+        _altBaslik.Appearance.Font = new Font("Segoe UI", 11F);
+        Tema.AnaDugme(_ver, "İlan ver");
+        _ver.Click += (_, _) => IlanVer();
+        Kutular.Liste(_tur, ["Satılık ve kiralık", "Satılık", "Kiralık"]);
+        Kutular.Liste(_marka, [Kutular.TumMarkalar], 14);
+        Kutular.ModeliMarkayaBagla(_marka, _model);
+        Kutular.Liste(_sehir, [TumSehirler], 14);
+        Kutular.Liste(_siralama, Siralamalar.Select(s => s.Ad));
+        Kutular.Sayi(_fiyat, 50_000, 1_000_000_000, "En çok ₺ {0:N0}");
+        _fiyat.Properties.AllowNullInput = DefaultBoolean.True;
+        _fiyat.Properties.NullValuePrompt = "En çok fiyat";
+        _fiyat.EditValue = null;
+        foreach (var kutu in new BaseEdit[] { _tur, _marka, _model, _sehir, _fiyat, _siralama, _benim })
+        {
+            kutu.Properties.AutoHeight = false;
+            kutu.Height = 36;
+            kutu.Margin = new Padding(0, 0, 10, 0);
+            kutu.EditValueChanged += (_, _) => Listele();
+            _filtreler.Controls.Add(kutu);
+        }
+        _bos.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+        _bos.Appearance.TextOptions.VAlignment = VertAlignment.Top;
+        _bos.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+
+        _bant.Controls.AddRange([_baslik, _altBaslik, _ver, _filtreler]);
+        _govde.Controls.AddRange([_kartlar, _bos]);
+        Controls.AddRange([_govde, _bant]);
+        Size = new Size(1360, 760);
+        ResumeLayout(false);
+
+        _kartlar.IlanIstendi += IlaniAc;
+        Uygulama.HesapDegisti += Yenile;
+        UserLookAndFeel.Default.StyleChanged += TemaDegisti;
+        TemaDegisti(null, EventArgs.Empty);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Uygulama.HesapDegisti -= Yenile;
+            UserLookAndFeel.Default.StyleChanged -= TemaDegisti;
+        }
+        base.Dispose(disposing);
+    }
+
+    /// <summary>İlanları veritabanından yeniden okur. Sayfa her açıldığında çağrılır.</summary>
+    public void Yenile()
+    {
+        var kurumMu = Uygulama.Hesap is KurumHesabi;
+        _dolduruluyor = true;
+        _ver.Visible = _benim.Visible = kurumMu;
+        if (!kurumMu) _benim.Checked = false;
+        _ilanlar = Uygulama.Db.Ilanlar.Yayindakiler();
+        Kutular.Doldur(_marka, [Kutular.TumMarkalar, .. Uygulama.Araclar.Markalar()]);
+        Kutular.Doldur(_sehir, [TumSehirler, .. Iller.Hepsi]);
+        _dolduruluyor = false;
+        Listele();
+    }
+
+    private void Listele()
+    {
+        if (_dolduruluyor) return;
+        var kaynak = _benim.Checked && Uygulama.Hesap is KurumHesabi kurum ? Uygulama.Db.Ilanlar.KurumIlanlari(kurum.Id) : _ilanlar;
+        var sonuc = new IlanFiltre
+        {
+            Tur = _tur.SelectedIndex <= 0 ? null : (IlanTuru)(_tur.SelectedIndex - 1),
+            Marka = Kutular.Secim(_marka), Model = Kutular.Secim(_model), Sehir = Kutular.Secim(_sehir),
+            FiyatMax = _fiyat.EditValue is null or DBNull ? null : _fiyat.Value,
+            Siralama = Siralamalar[Math.Max(0, _siralama.SelectedIndex)].Deger
+        }.Uygula(kaynak, Uygulama.Araclar);
+
+        _kartlar.Goster(sonuc);
+        _kartlar.Visible = sonuc.Count > 0;
+        _bos.Visible = sonuc.Count == 0;
+        _altBaslik.Text = sonuc.Count == 0 ? "Kurumların satılık ve kiralık araçları" : $"{sonuc.Count} ilan · Kurumların satılık ve kiralık araçları";
+        _bos.Text = kaynak.Count == 0
+            ? $"<br><br><size=16><b>Henüz ilan yok</b></size><br><br>{(Uygulama.Hesap is KurumHesabi ? "İlk ilanı sen ver." : "Kurumlar ilan verince burada görünecek.")}"
+            : "<br><br><size=16><b>Bu filtrelere uyan ilan yok</b></size><br><br>Bir iki filtreyi kaldırmayı dene.";
+    }
+
+    private void IlanVer()
+    {
+        Uygulama.HesabiTazele();
+        if (Uygulama.Hesap is not KurumHesabi kurum) return;
+        if (!kurum.IlanVerebilir)
+        {
+            XtraMessageBox.Show(FindForm(), "Kurum hesabın henüz onaylanmadı. Yönetici onaylayınca ilan verebilirsin.", "İlan ver",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+        using var form = new IlanForm(new Ilan(), kurum);
+        if (form.ShowDialog(FindForm()) == DialogResult.OK) Yenile();
+    }
+
+    private void IlaniAc(Ilan ilan)
+    {
+        if (Uygulama.Araclar.Bul(ilan.AracId) is not { } arac) return;
+        using var form = new IlanDetayForm(ilan, arac);
+        if (form.ShowDialog(FindForm()) == DialogResult.OK) Yenile();
+    }
+
+    private void TemaDegisti(object? gonderen, EventArgs e)
+    {
+        _bant.Appearance.BackColor = _filtreler.BackColor = Tema.Renk("Bant");
+        _altBaslik.Appearance.ForeColor = Tema.Renk("Metin3");
+    }
+
+    protected override void OnSizeChanged(EventArgs e)
+    {
+        base.OnSizeChanged(e);
+        if (_filtreler is null || _filtreler.Controls.Count == 0) return; // sayfa henüz kuruluyor
+        var kenar = Tema.KenarBoslugu(this);
+        _baslik.Left = _altBaslik.Left = _filtreler.Left = kenar;
+        _filtreler.Width = Width - 2 * kenar;
+        // Kutular dar pencerede de tek satıra sığsın
+        var aralik = LogicalToDeviceUnits(10);
+        var genislik = Math.Min(LogicalToDeviceUnits(180), _filtreler.Width / _filtreler.Controls.Count - aralik);
+        foreach (Control kutu in _filtreler.Controls) kutu.Width = genislik;
+        _ver.Left = Width - kenar - _ver.Width;
+        _govde.Padding = new Padding(kenar, LogicalToDeviceUnits(16), kenar - LogicalToDeviceUnits(24), 0);
+    }
+}

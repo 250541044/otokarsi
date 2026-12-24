@@ -10,6 +10,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Karşılaştır:** en fazla üç aracı tablo ve grafiklerle yan yana gösterme, daha iyi değeri işaretleme
 - **Markalar:** 40 markanın sayfası ve modelleri
 - **Hesaplar:** kullanıcı, kurum ve yönetici girişi. Kurum hesapları yönetici onayından geçer
+- **İlanlar:** onaylı kurumlar satılık ve kiralık araç ilanı verir; marka ve model listeden seçilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
 - **Yönetim:** yönetici için araç ekleme, düzenleme, silme ve kurum başvuruları
 - Gece ve gündüz modu
 
@@ -19,7 +20,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 
 ## Sırada ne var?
 
-- [ ] Kurumların ilan verebilmesi
+- [x] Kurumların ilan verebilmesi
 - [ ] Yapay zeka ile bütçeye ve ilanlara göre araç önerisi (Google Gemini)
 - [ ] Şehrin gerçek hava durumuna göre öneri
 - [ ] Haritada araç kiralama yerleri
@@ -47,7 +48,7 @@ Veritabanı ilk açılışta kendiliğinden oluşur. Yönetim ekranı ilk giriş
 | --- | --- |
 | `OtoKarsi` | Pencereler ve DevExpress ekranları |
 | `OtoKarsi.Vitrin` | Üst menü, ana sayfa ve marka sayfaları |
-| `OtoKarsi.Veri` | Araç ve hesap sınıfları, arama ve veritabanı |
+| `OtoKarsi.Veri` | Araç, hesap ve ilan sınıfları, arama ve veritabanı |
 
 ## Veritabanı
 
@@ -56,6 +57,9 @@ erDiagram
     markalar ||--o{ araclar : "modelleri"
     araclar ||--o{ arac_yakitlari : ""
     yakitlar ||--o{ arac_yakitlari : ""
+    araclar ||--o{ ilanlar : "modeli"
+    hesaplar ||--o{ ilanlar : "kurumun ilanları"
+    ilanlar ||--o| ilan_fotograflari : ""
     hesaplar {
         string tur "kullanici, kurum, yonetici"
     }
