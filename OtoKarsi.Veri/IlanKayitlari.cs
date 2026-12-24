@@ -10,6 +10,8 @@ public interface IIlanKayitlari
     List<Ilan> KurumIlanlari(int kurumId);
     /// <summary>Yeni ilan ekler ya da var olanı günceller. Fotoğraf null ise eskisi kalır.</summary>
     void Kaydet(Ilan ilan, Hesap yapan, byte[]? yeniFotograf = null);
+    /// <summary>Her model için yayındaki ilan sayısı. İlanı olmayan model sözlükte yoktur.</summary>
+    Dictionary<int, int> ModelSayilari();
     void Sil(int ilanId, Hesap yapan);
     byte[]? Fotograf(int ilanId);
     /// <summary>Bu model için daha önce yazılmış donanım paketleri.</summary>
@@ -61,6 +63,10 @@ public class IlanKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IIlanKayitl
         ilan.KurumId = kayit.KurumId;
         ilan.FotografNo = kayit.FotografNo;
     }
+
+    public Dictionary<int, int> ModelSayilari() => Oku(db =>
+        db.Ilanlar.Where(i => i.Yayinda && i.Kurum!.Onayli).GroupBy(i => i.AracId)
+            .Select(g => new { g.Key, Sayi = g.Count() }).ToDictionary(g => g.Key, g => g.Sayi));
 
     public void Sil(int ilanId, Hesap yapan) => Yaz(db =>
     {

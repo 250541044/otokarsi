@@ -146,6 +146,15 @@ public class IlanlarEkrani : XtraUserControl
         XtraMessageBox.Show(FindForm(), "İlanın yayında. Herkes İlanlar sayfasında görebilir.", "İlan ver", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
+    /// <summary>Yalnızca bu modelin ilanlarını listeler.</summary>
+    public void ModeliGoster(Arac arac)
+    {
+        _benim.Checked = false;
+        YeniIlaniGoster();
+        _marka.SelectedItem = arac.Marka;
+        _model.SelectedItem = arac.Model;
+    }
+
     /// <summary>Açık kalan bir filtre yeni ilanı gizlemesin: filtreler kaldırılır, en yeni ilan başa gelir.</summary>
     private void YeniIlaniGoster()
     {

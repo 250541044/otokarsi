@@ -17,7 +17,8 @@ public class AramaEkrani : XtraUserControl
 
     private readonly PanelControl _bant = Panel(DockStyle.Top, 172), _filtreler = Panel(DockStyle.Fill, 0);
     private readonly PanelControl _govde = Panel(DockStyle.Fill, 0);
-    private readonly LabelControl _baslik = new() { Text = "Araç ara" };
+    private readonly LabelControl _baslik = new() { Text = "Araç kataloğu" };
+    private readonly SimpleButton _ilanlar = new() { Size = new Size(170, 42), Top = 26 };
     private readonly TextEdit _metin = new() { Dock = DockStyle.Fill };
     private readonly PanelControl _metinCercevesi = Panel(DockStyle.None, 48);
     private readonly ComboBoxEdit _marka = new(), _model = new(), _siralama = new();
@@ -28,10 +29,13 @@ public class AramaEkrani : XtraUserControl
     private readonly AracKartlari _kartlar = new() { Dock = DockStyle.Fill };
     private bool _dolduruluyor;
 
-    public AramaEkrani(Action<string> markayiAc, Action<int> karsilastir)
+    public AramaEkrani(Action<string> markayiAc, Action<int> karsilastir, Action<Arac?> ilanlariAc)
     {
         _kartlar.MarkaIstendi += markayiAc;
         _kartlar.KarsilastirIstendi += karsilastir;
+        _kartlar.IlanlarIstendi += ilanlariAc;
+        Tema.AnaDugme(_ilanlar, "İlanlara git");
+        _ilanlar.Click += (_, _) => ilanlariAc(null);
 
         SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
@@ -57,6 +61,22 @@ public class AramaEkrani : XtraUserControl
             UserLookAndFeel.Default.StyleChanged -= TemaDegisti;
         }
         base.Dispose(disposing);
+    }
+
+    /// <summary>Kartlardaki ilan sayılarını yeniler. Sayfa bekletilmez; bağlantı yoksa sayılar eski kalır.</summary>
+    public async void IlanSayilariniYenile()
+    {
+        var db = Uygulama.Db;
+        Dictionary<int, int> sayilar;
+        try { sayilar = await Task.Run(db.Ilanlar.ModelSayilari).ConfigureAwait(false); }
+        catch (BaglantiHatasi) { return; }
+        if (IsDisposed || !IsHandleCreated) return;
+        BeginInvoke(() =>
+        {
+            if (db != Uygulama.Db) return; // bu sırada veritabanı değişti
+            Uygulama.IlanSayilari = sayilar;
+            _kartlar.IlanSayilariniYaz();
+        });
     }
 
     public void MetinAra(string metin)
@@ -104,6 +124,7 @@ public class AramaEkrani : XtraUserControl
     {
         SecenekleriDoldur();
         Ara();
+        if (Visible) IlanSayilariniYenile();
     }
 
     private void TemaDegisti(object? gonderen, EventArgs e)
@@ -123,6 +144,7 @@ public class AramaEkrani : XtraUserControl
         if (_govde is null) return;
         var kenar = Tema.KenarBoslugu(this);
         _baslik.Left = _altBaslik.Left = _metinCercevesi.Left = kenar;
+        _ilanlar.Left = Width - kenar - _ilanlar.Width;
         _govde.Padding = new Padding(kenar, LogicalToDeviceUnits(14), kenar - LogicalToDeviceUnits(24), 0);
     }
 
@@ -142,7 +164,7 @@ public class AramaEkrani : XtraUserControl
         _metinCercevesi.Padding = new Padding(2); // altın çerçeve
         _metinCercevesi.Controls.Add(_metin);
         _metin.EditValueChanged += (_, _) => Ara();
-        _bant.Controls.AddRange([_baslik, _altBaslik, _metinCercevesi]);
+        _bant.Controls.AddRange([_baslik, _altBaslik, _ilanlar, _metinCercevesi]);
         return _bant;
     }
 
@@ -246,7 +268,7 @@ public class AramaEkrani : XtraUserControl
     {
         _dolduruluyor = true;
         var d = Uygulama.Araclar;
-        _altBaslik.Text = $"{d.Hepsi.Count} model arasından marka, ülke, kasa, yakıt, fiyat ve teknik değerlere göre seç.";
+        _altBaslik.Text = $"{d.Hepsi.Count} modelin teknik bilgileri. Bunlar ilan değildir, satılık ve kiralık araçlar İlanlar sayfasındadır.";
         Kutular.Doldur(_marka, [Kutular.TumMarkalar, .. d.Markalar()]);
 
         if (_ulke.HtmlImages is null)

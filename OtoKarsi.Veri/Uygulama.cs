@@ -12,6 +12,8 @@ public static class Uygulama
     public static YerelVeritabani Yerel { get; private set; } = null!;
     public static AracDeposu Araclar { get; private set; } = null!;
     public static Hesap? Hesap { get; private set; }
+    /// <summary>Modellerin yayındaki ilan sayıları, katalogda gösterilir.</summary>
+    public static IReadOnlyDictionary<int, int> IlanSayilari { get; set; } = new Dictionary<int, int>();
     public static IHavaDurumu HavaDurumu { get; set; } = new OpenMeteo();
 
     public static event Action? AraclarDegisti;
@@ -35,6 +37,7 @@ public static class Uygulama
         KarsilastirmaAyarla([]);
         Db = yeni;
         Araclar = araclar;
+        IlanSayilari = new Dictionary<int, int>();
         AraclarDegisti?.Invoke();
         VeritabaniDegisti?.Invoke();
     }

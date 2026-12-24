@@ -85,11 +85,19 @@ public class AnaForm : XtraForm
     /// <summary>Metin verilirse önceki filtreler temizlenir ve o metin aranır.</summary>
     public void AramayiAc(string? metin = null)
     {
-        var ekran = (AramaEkrani)Goster(Sayfa.Arama, () => new AramaEkrani(MarkayiAc, KarsilastirmayaEkle));
+        var ekran = (AramaEkrani)Goster(Sayfa.Arama, () => new AramaEkrani(MarkayiAc, KarsilastirmayaEkle, ModelIlanlariniAc));
+        ekran.IlanSayilariniYenile();
         if (metin is not null) ekran.MetinAra(metin);
     }
 
     public void IlanlariAc() => ((IlanlarEkrani)Goster(Sayfa.Ilanlar, () => new IlanlarEkrani())).Yenile();
+
+    /// <summary>Araç verilirse yalnızca o modelin ilanları listelenir.</summary>
+    private void ModelIlanlariniAc(Arac? arac)
+    {
+        IlanlariAc();
+        if (arac is not null) ((IlanlarEkrani)_ekranlar[Sayfa.Ilanlar]).ModeliGoster(arac);
+    }
 
     public void KarsilastirmayiAc() => ((KarsilastirmaEkrani)Goster(Sayfa.Karsilastirma, () => new KarsilastirmaEkrani())).Yenile();
 

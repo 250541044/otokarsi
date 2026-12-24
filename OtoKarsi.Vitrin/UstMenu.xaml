@@ -8,7 +8,7 @@
           <TextBlock FontFamily="{StaticResource BaslikTipi}" FontWeight="Bold" FontSize="23" VerticalAlignment="Center"><Run Text="oto" Foreground="{DynamicResource Metin}"/><Run Text="karşı" Foreground="{DynamicResource VurguYazi}"/></TextBlock>
         </StackPanel>
       </Button>
-      <RadioButton x:Name="Arama" Style="{StaticResource MenuYazi}" Content="Araç ara" Click="Sayfa_Click"/>
+      <RadioButton x:Name="Arama" Style="{StaticResource MenuYazi}" Content="Katalog" Click="Sayfa_Click"/>
       <RadioButton x:Name="Ilanlar" Style="{StaticResource MenuYazi}" Content="İlanlar" Click="Sayfa_Click"/>
       <RadioButton x:Name="Markalar" Style="{StaticResource MenuYazi}" Content="Markalar" Click="Sayfa_Click"/>
       <RadioButton x:Name="Karsilastirma" Style="{StaticResource MenuYazi}" Content="Karşılaştır" Click="Sayfa_Click"/>

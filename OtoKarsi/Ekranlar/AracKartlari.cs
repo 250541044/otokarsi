@@ -16,6 +16,7 @@ public class AracKartlari : KartListesi<Arac>
         ["MenzilYazi"] = a => a.Menzil > 0 ? $"{a.Menzil:N0} km" : "–",
         ["Uretim"] = a => a.UretimYeri == "" ? "Üretim: –" : $"Üretim: {a.UretimYeri}",
         ["FiyatYazi"] = a => $"₺ {a.Fiyat:N0}",
+        ["IlanYazi"] = a => Uygulama.IlanSayilari.TryGetValue(a.Id, out var sayi) ? $"{sayi} ilan →" : "",
         ["Kunye"] = a => a.FotografKunyesi == "" ? "Fotoğraf yok" : $"Foto: {a.FotografKunyesi}",
         ["Dugme"] = a => Uygulama.Karsilastirma.Contains(a.Id) ? "✓ Eklendi" : "Karşılaştır"
     };
@@ -33,7 +34,7 @@ public class AracKartlari : KartListesi<Arac>
               <div class='deger'><div class='etiket'>Menzil</div><div class='sayi'>${MenzilYazi}</div></div>
             </div>
             <div class='soluk'>${Uretim}</div>
-            <div class='fiyatlar'><div class='fiyat'>${FiyatYazi}</div><div class='ornek'>örnek</div></div>
+            <div class='fiyatlar'><div class='fiyat'>${FiyatYazi}</div><div class='ornek'>örnek</div><div class='bosluk'></div><div id='ilan' class='ilan'>${IlanYazi}</div></div>
             <div class='dugmeler'><div id='marka' class='dugme'>Marka</div><div id='karsilastir' class='dugme altin'>${Dugme}</div></div>
           </div>
         </div>
@@ -47,10 +48,15 @@ public class AracKartlari : KartListesi<Arac>
         .sayi { font-size: 14px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("Metin")}}; }
         .fiyatlar { display: flex; flex-direction: row; align-items: center; margin: 8px 0px 10px 0px; }
         .ornek { font-size: 11px; color: {{Renkler.Kod("Soluk")}}; margin-left: 6px; }
+        .bosluk { flex-grow: 1; }
+        .ilan { font-size: 13px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("VurguYazi")}}; cursor: pointer; }
         """;
 
     public event Action<string>? MarkaIstendi;
     public event Action<int>? KarsilastirIstendi;
+    public event Action<Arac>? IlanlarIstendi;
+
+    public void IlanSayilariniYaz() => YazilariYenile();
 
     public AracKartlari() => Uygulama.KarsilastirmaDegisti += YazilariYenile;
 
@@ -68,5 +74,6 @@ public class AracKartlari : KartListesi<Arac>
     {
         if (oge == "marka") MarkaIstendi?.Invoke(a.Marka);
         else if (oge == "karsilastir") KarsilastirIstendi?.Invoke(a.Id);
+        else if (oge == "ilan" && Uygulama.IlanSayilari.ContainsKey(a.Id)) IlanlarIstendi?.Invoke(a);
     }
 }

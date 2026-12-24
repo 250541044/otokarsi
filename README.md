@@ -6,7 +6,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 
 ## Neler yapıyor?
 
-- **Araç ara:** 191 model arasında marka, ülke, kasa, yakıt, fiyat ve teknik değerlere göre arama
+- **Katalog:** 191 modelin bilgileri; ilanı olan modelden ilanlarına geçiş, marka, ülke, kasa, yakıt, fiyat ve teknik değerlere göre arama
 - **Karşılaştır:** en fazla üç aracı tablo ve grafiklerle yan yana gösterme, daha iyi değeri işaretleme ve önceliğe göre "Bence bu" önerisi
 - **Markalar:** 40 markanın sayfası ve modelleri
 - **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer
@@ -16,9 +16,9 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Ortak veritabanı:** hesaplar ve ilanlar internetteki PostgreSQL veritabanında tutulabilir; internet yoksa program bilgisayardaki kayıtlarla açılır
 - Gece ve gündüz modu
 
-| Araç ara | Karşılaştır |
+| Katalog | Karşılaştır |
 | --- | --- |
-| ![Araç ara](docs/ekranlar/arama.png) | ![Karşılaştır](docs/ekranlar/karsilastirma.png) |
+| ![Katalog](docs/ekranlar/arama.png) | ![Karşılaştır](docs/ekranlar/karsilastirma.png) |
 
 | Kullanıcı girişi | Kurumsal giriş |
 | --- | --- |
