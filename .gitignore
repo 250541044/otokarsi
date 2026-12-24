@@ -1,0 +1,17 @@
+# Derleme çıktıları
+bin/
+obj/
+.vs/
+*.user
+
+# Veritabanı ve kişisel bilgiler
+*.db
+*.db-shm
+*.db-wal
+
+# API anahtarları, bağlantı dizeleri ve lisanslar
+*.local.json
+secrets.json
+.env
+*.licx
+*DevExpress_License*

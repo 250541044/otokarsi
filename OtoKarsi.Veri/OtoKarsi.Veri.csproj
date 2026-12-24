@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+  </ItemGroup>
+
+  <!-- Araç listesi, fotoğraflar ve logolar programın yanına kopyalanır -->
+  <ItemGroup>
+    <None Include="Kaynak\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
