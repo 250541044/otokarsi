@@ -9,7 +9,8 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Araç ara:** 191 model arasında marka, ülke, kasa, yakıt, fiyat ve teknik değerlere göre arama
 - **Karşılaştır:** en fazla üç aracı tablo ve grafiklerle yan yana gösterme, daha iyi değeri işaretleme
 - **Markalar:** 40 markanın sayfası ve modelleri
-- **Yönetim:** giriş yaptıktan sonra araç ekleme, düzenleme ve silme
+- **Hesaplar:** kullanıcı, kurum ve yönetici girişi. Kurum hesapları yönetici onayından geçer
+- **Yönetim:** yönetici için araç ekleme, düzenleme, silme ve kurum başvuruları
 - Gece ve gündüz modu
 
 | Araç ara | Karşılaştır |
@@ -18,7 +19,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 
 ## Sırada ne var?
 
-- [ ] Kurum ve kullanıcı girişi, kurumların ilan verebilmesi
+- [ ] Kurumların ilan verebilmesi
 - [ ] Yapay zeka ile bütçeye ve ilanlara göre araç önerisi (Google Gemini)
 - [ ] Şehrin gerçek hava durumuna göre öneri
 - [ ] Haritada araç kiralama yerleri
@@ -38,7 +39,7 @@ Veritabanı ilk açılışta kendiliğinden oluşur. Yönetim ekranı ilk giriş
 | --- | --- |
 | Dil ve platform | C#, .NET 11, Windows Forms |
 | Arayüz | DevExpress WinForms 26.2 (GridControl, TileView, LayoutControl, ChartControl); ana sayfa ve marka sayfalarında WPF |
-| Veritabanı | SQLite, ADO.NET (Microsoft.Data.Sqlite) |
+| Veritabanı | SQLite, Entity Framework Core 11 |
 
 ## Yapı
 
@@ -46,7 +47,25 @@ Veritabanı ilk açılışta kendiliğinden oluşur. Yönetim ekranı ilk giriş
 | --- | --- |
 | `OtoKarsi` | Pencereler ve DevExpress ekranları |
 | `OtoKarsi.Vitrin` | Üst menü, ana sayfa ve marka sayfaları |
-| `OtoKarsi.Veri` | Araç sınıfları, arama ve veritabanı |
+| `OtoKarsi.Veri` | Araç ve hesap sınıfları, arama ve veritabanı |
+
+## Veritabanı
+
+```mermaid
+erDiagram
+    markalar ||--o{ araclar : "modelleri"
+    araclar ||--o{ arac_yakitlari : ""
+    yakitlar ||--o{ arac_yakitlari : ""
+    hesaplar {
+        string tur "kullanici, kurum, yonetici"
+    }
+    ayarlar {
+        string anahtar
+        string deger
+    }
+```
+
+Şifreler açık yazılmaz, tuzlanmış özetleri (PBKDF2) saklanır.
 
 ## Veriler ve görseller
 
