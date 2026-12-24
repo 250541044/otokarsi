@@ -3,24 +3,45 @@ using DevExpress.XtraLayout;
 
 namespace OtoKarsi.Pencereler;
 
-/// <summary>Kullanıcı, kurum ve yönetici girişi. Hangisi olduğu üstten seçilir.</summary>
+/// <summary>Kullanıcı girişi tek başına, kurum ve yönetici girişi ayrı bir pencerede açılır.</summary>
 public class GirisForm : HesapFormu
 {
     private readonly TextEdit _ad = new(), _sifre = SifreKutusu();
-    private readonly HyperlinkLabelControl _uyeOl = new();
+    private readonly HyperlinkLabelControl _uyeOl = Baglanti(), _digerGiris = Baglanti();
     private readonly LayoutControlItem[] _alanlar;
+    private readonly bool _kullaniciGirisi;
     private LayoutControlItem? _uyeOlSatiri;
     private bool _ilkYonetici;
 
-    public GirisForm(HesapTuru tur = HesapTuru.Kullanici) : base("Giriş yap", "Giriş yap", HesapTuru.Kullanici, HesapTuru.Kurum, HesapTuru.Yonetici)
+    public GirisForm(HesapTuru tur = HesapTuru.Kullanici)
+        : base(tur == HesapTuru.Kullanici ? "Giriş yap" : "Kurumsal giriş", "Giriş yap", tur == HesapTuru.Kullanici ? [] : [HesapTuru.Kurum, HesapTuru.Yonetici])
     {
+        _kullaniciGirisi = tur == HesapTuru.Kullanici;
         _alanlar = [Alan("Kullanıcı adı", _ad), Alan("Şifre", _sifre)];
-        _uyeOl.Appearance.LinkColor = _uyeOl.Appearance.VisitedColor = Tema.AltinYazi;
+        _uyeOl.Text = _kullaniciGirisi ? "Hesabın yok mu? Üye ol" : "Kurumun kayıtlı değil mi? Kurum hesabı aç";
+        _digerGiris.Text = _kullaniciGirisi ? "Kurum veya yönetici misin? Kurumsal girişe geç" : "Kullanıcı girişine dön";
         _uyeOl.Click += (_, _) => UyeOl();
-        Bitir(tur, 2);
+        _digerGiris.Click += (_, _) => DigerGiriseGec();
+        Bitir(tur, 2, _kullaniciGirisi ? 126 : 184);
     }
 
-    protected override void AltSatirlar() => _uyeOlSatiri = Satir(_uyeOl);
+    /// <summary>Giriş penceresini açar; kullanıcı ve kurumsal giriş arasında geçilirse ötekini gösterir. Giriş yapılırsa true döner.</summary>
+    public static bool Ac(IWin32Window sahip, HesapTuru tur = HesapTuru.Kullanici)
+    {
+        while (true)
+        {
+            using var form = new GirisForm(tur);
+            var sonuc = form.ShowDialog(sahip);
+            if (sonuc != DialogResult.Retry) return sonuc == DialogResult.OK;
+            tur = form._kullaniciGirisi ? HesapTuru.Kurum : HesapTuru.Kullanici;
+        }
+    }
+
+    protected override void AltSatirlar()
+    {
+        _uyeOlSatiri = Satir(_uyeOl);
+        Satir(_digerGiris);
+    }
 
     protected override void TurDegisti()
     {
@@ -32,10 +53,9 @@ public class GirisForm : HesapFormu
             {
                 HesapTuru.Kurum => "Galeri ve kiralama şirketleri buradan girer.",
                 HesapTuru.Yonetici => "Bu bölüm yalnızca otokarşı yöneticileri içindir.",
-                _ => "Araç arayanlar buradan girer."
+                _ => "Hesabınla devam et."
             });
-        DugmeYazisi = _ilkYonetici ? "Yönetici hesabı oluştur" : $"{Tur.Ad()} girişi yap";
-        _uyeOl.Text = Tur == HesapTuru.Kurum ? "Kurumun kayıtlı değil mi? Kurum hesabı aç" : "Hesabın yok mu? Üye ol";
+        DugmeYazisi = _ilkYonetici ? "Yönetici hesabı oluştur" : Tur == HesapTuru.Kullanici ? "Giriş yap" : $"{Tur.Ad()} girişi yap";
         Goster(!_ilkYonetici, _alanlar);
         if (_uyeOlSatiri is not null) Goster(Tur != HesapTuru.Yonetici, _uyeOlSatiri);
     }
@@ -58,14 +78,25 @@ public class GirisForm : HesapFormu
             return null;
         }
         if (hesap.Tur == Tur) return hesap;
-        Hata(_ad, $"Bu hesabın türü {hesap.Tur.Ad()}. Üstten {hesap.Tur.Ad()} seçeneğine geç.");
+        Hata(_ad, _kullaniciGirisi ? "Bu hesap kurumsal girişten açılır. Alttaki bağlantıya bas."
+            : hesap.Tur == HesapTuru.Kullanici ? "Bu bir kullanıcı hesabı. Alttan kullanıcı girişine dön."
+            : $"Bu hesabın türü {hesap.Tur.Ad()}. Üstten {hesap.Tur.Ad()} seçeneğine geç.");
         return null;
     }
+
+    private void DigerGiriseGec() => DialogResult = DialogResult.Retry;
 
     private void UyeOl()
     {
         using var kayit = new KayitForm(Tur);
         // Üye olan kişi giriş yapmış sayılır, bu pencereye gerek kalmaz
         if (kayit.ShowDialog(this) == DialogResult.OK) DialogResult = DialogResult.OK;
+    }
+
+    private static HyperlinkLabelControl Baglanti()
+    {
+        var baglanti = new HyperlinkLabelControl();
+        baglanti.Appearance.LinkColor = baglanti.Appearance.VisitedColor = Tema.AltinYazi;
+        return baglanti;
     }
 }

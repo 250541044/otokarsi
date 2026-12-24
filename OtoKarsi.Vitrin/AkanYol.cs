@@ -13,6 +13,12 @@ public class AkanYol : FrameworkElement
     private static readonly DependencyProperty IlerlemeProperty = DependencyProperty.Register(
         nameof(Ilerleme), typeof(double), typeof(AkanYol), new FrameworkPropertyMetadata(.35, FrameworkPropertyMetadataOptions.AffectsRender));
 
+    /// <summary>Kurumsal pencerelerde siyah zemin üstünde altın yol çizilir.</summary>
+    public static readonly DependencyProperty AltinProperty = DependencyProperty.Register(
+        nameof(Altin), typeof(bool), typeof(AkanYol), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
+
+    public bool Altin { get => (bool)GetValue(AltinProperty); set => SetValue(AltinProperty, value); }
+
     private double Ilerleme => (double)GetValue(IlerlemeProperty);
 
     public AkanYol()
@@ -27,11 +33,12 @@ public class AkanYol : FrameworkElement
 
     protected override void OnRender(DrawingContext cizim)
     {
-        cizim.DrawGeometry((Brush)FindResource("Siyah"), null, Parca(0, 1, 1));
+        var (yol, serit) = Altin ? ("Vurgu", "Siyah") : ("Siyah", "Vurgu");
+        cizim.DrawGeometry((Brush)FindResource(yol), null, Parca(0, 1, 1));
         for (var i = 0; i < SeritSayisi; i++)
         {
             var yer = (i + Ilerleme) / SeritSayisi;
-            cizim.DrawGeometry((Brush)FindResource("Vurgu"), null, Parca(Uzaklik(yer), Uzaklik(yer + .5 / SeritSayisi), SeritGenisligi));
+            cizim.DrawGeometry((Brush)FindResource(serit), null, Parca(Uzaklik(yer), Uzaklik(yer + .5 / SeritSayisi), SeritGenisligi));
         }
     }
 

@@ -94,8 +94,12 @@ public class AnaForm : XtraForm
     {
         if (Uygulama.Hesap is null)
         {
-            using HesapFormu giris = Uygulama.Db.Hesaplar.YoneticiVarMi() ? new GirisForm(HesapTuru.Yonetici) : new YoneticiKurForm();
-            giris.ShowDialog(this);
+            if (Uygulama.Db.Hesaplar.YoneticiVarMi()) GirisForm.Ac(this, HesapTuru.Yonetici);
+            else
+            {
+                using var kur = new YoneticiKurForm();
+                kur.ShowDialog(this);
+            }
         }
         if (Uygulama.Hesap is { AraclariYonetebilir: true })
         {
@@ -162,8 +166,7 @@ public class AnaForm : XtraForm
             Uygulama.HesapAyarla(null);
             return;
         }
-        using var giris = new GirisForm();
-        if (giris.ShowDialog(this) != DialogResult.OK) return;
+        if (!GirisForm.Ac(this)) return;
         // Kurum ve yönetici doğrudan kendi işinin olduğu sayfaya gider
         if (Uygulama.Hesap is KurumHesabi) IlanlariAc();
         else if (Uygulama.Hesap is YoneticiHesabi) YonetimiAc();

@@ -69,7 +69,7 @@ public abstract class HesapFormu : XtraForm
         Controls.Add(_duzen);
         Controls.Add(new ElementHost { Dock = DockStyle.Top, Height = ustYukseklik, Child = _ust, TabIndex = 0 });
         Controls.Add(new ElementHost { Dock = DockStyle.Left, Width = PanelGenisligi, Child = _panel, TabStop = false });
-        ClientSize = new Size(PanelGenisligi + FormGenisligi, Math.Max(500, ustYukseklik + 124 + AlanYuksekligi * enCokAlan));
+        ClientSize = new Size(PanelGenisligi + FormGenisligi, Math.Max(500, ustYukseklik + 134 + AlanYuksekligi * enCokAlan));
         ResumeLayout(false);
         _ust.Sec(ilkTur);
         TurDegisti();

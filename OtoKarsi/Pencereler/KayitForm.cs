@@ -1,6 +1,5 @@
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
-using DevExpress.XtraLayout;
 
 namespace OtoKarsi.Pencereler;
 
@@ -10,38 +9,34 @@ public class KayitForm : HesapFormu
     private readonly TextEdit _adSoyad = new(), _unvan = new(), _telefon = new(), _ad = new();
     private readonly ComboBoxEdit _sehir = new();
     private readonly TextEdit _sifre = SifreKutusu(), _tekrar = SifreKutusu();
-    private readonly LayoutControlItem _kisiAlani;
-    private readonly LayoutControlItem[] _kurumAlanlari;
+    private readonly bool _kurum;
 
-    private bool Kurum => Tur == HesapTuru.Kurum;
-
-    public KayitForm(HesapTuru tur = HesapTuru.Kullanici) : base("Üye ol", "Üye ol", HesapTuru.Kullanici, HesapTuru.Kurum)
+    public KayitForm(HesapTuru tur = HesapTuru.Kullanici)
+        : base(tur == HesapTuru.Kurum ? "Kurum hesabı aç" : "Üye ol", tur == HesapTuru.Kurum ? "Kurum hesabı aç" : "Üye ol")
     {
+        _kurum = tur == HesapTuru.Kurum;
+        Aciklama(_kurum ? "Yönetici onaylayınca ilan verebilirsin." : "Araçları kendi hesabınla ara ve karşılaştır.");
         _sehir.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
         _sehir.Properties.DropDownRows = 12;
         _sehir.Properties.Items.AddRange(Iller.Hepsi.ToArray());
         _telefon.Properties.MaskSettings.Configure<DevExpress.XtraEditors.Mask.MaskSettings.Simple>(m => m.MaskExpression = "0000 000 00 00");
 
-        _kisiAlani = Alan("Ad soyad", _adSoyad);
-        _kurumAlanlari = [Alan("Kurum adı", _unvan), Alan("Telefon", _telefon), Alan("Şehir", _sehir)];
+        if (_kurum)
+        {
+            Alan("Kurum adı", _unvan);
+            Alan("Telefon", _telefon);
+            Alan("Şehir", _sehir);
+        }
+        else Alan("Ad soyad", _adSoyad);
         Alan("Kullanıcı adı", _ad);
         Alan("Şifre", _sifre);
         Alan("Şifre (tekrar)", _tekrar);
-        Bitir(tur, 6);
-    }
-
-    protected override void TurDegisti()
-    {
-        base.TurDegisti();
-        HatalariTemizle();
-        Goster(!Kurum, _kisiAlani);
-        Goster(Kurum, _kurumAlanlari);
-        Aciklama(Kurum ? "Yönetici onaylayınca ilan verebilirsin." : "Araçları kendi hesabınla ara ve karşılaştır.");
+        Bitir(tur, _kurum ? 6 : 4, 126);
     }
 
     protected override Hesap? HesabiAl()
     {
-        if (Kurum)
+        if (_kurum)
         {
             Dolu(_unvan, "Kurum adını yaz.");
             if (_telefon.Text.Count(char.IsDigit) != 11) Hata(_telefon, "Telefonu 11 hane olarak yaz.");
@@ -52,7 +47,7 @@ public class KayitForm : HesapFormu
         YeniSifre(_sifre, _tekrar);
         if (HataVar) return null;
 
-        Hesap hesap = Kurum
+        Hesap hesap = _kurum
             ? new KurumHesabi { Unvan = _unvan.Text.Trim(), Telefon = _telefon.Text.Trim(), Sehir = _sehir.Text }
             : new KullaniciHesabi { AdSoyad = _adSoyad.Text.Trim() };
         hesap.GirisBilgisiVer(_ad.Text, _sifre.Text);
