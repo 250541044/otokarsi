@@ -1,0 +1,58 @@
+# otokarşı
+
+Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanlı Programlama dersi dönem projesidir.
+
+![Ana sayfa](docs/ekranlar/ana-sayfa.png)
+
+## Neler yapıyor?
+
+- **Araç ara:** 191 model arasında marka, ülke, kasa, yakıt, fiyat ve teknik değerlere göre arama
+- **Karşılaştır:** en fazla üç aracı tablo ve grafiklerle yan yana gösterme, daha iyi değeri işaretleme
+- **Markalar:** 40 markanın sayfası ve modelleri
+- **Yönetim:** giriş yaptıktan sonra araç ekleme, düzenleme ve silme
+- Gece ve gündüz modu
+
+| Araç ara | Karşılaştır |
+| --- | --- |
+| ![Araç ara](docs/ekranlar/arama.png) | ![Karşılaştır](docs/ekranlar/karsilastirma.png) |
+
+## Sırada ne var?
+
+- [ ] Kurum ve kullanıcı girişi, kurumların ilan verebilmesi
+- [ ] Yapay zeka ile bütçeye ve ilanlara göre araç önerisi (Google Gemini)
+- [ ] Şehrin gerçek hava durumuna göre öneri
+- [ ] Haritada araç kiralama yerleri
+- [ ] Türkçe ve İngilizce dil seçeneği
+
+## Çalıştırma
+
+Gerekenler: Windows 10 veya 11, [.NET 11 SDK](https://dotnet.microsoft.com/download) ve DevExpress WinForms 26.2 (deneme sürümü yeterli). Paketler NuGet.org'dan kendiliğinden iner.
+
+Visual Studio 2026 ile `OtoKarsi.slnx` dosyasını açıp F5'e bas ya da `Programi-Ac.cmd` dosyasına çift tıkla.
+
+Veritabanı ilk açılışta kendiliğinden oluşur. Yönetim ekranı ilk girişte bir yönetici hesabı açmanı ister.
+
+## Teknolojiler
+
+| Alan | Kullanılan |
+| --- | --- |
+| Dil ve platform | C#, .NET 11, Windows Forms |
+| Arayüz | DevExpress WinForms 26.2 (GridControl, TileView, LayoutControl, ChartControl); ana sayfa ve marka sayfalarında WPF |
+| Veritabanı | SQLite, ADO.NET (Microsoft.Data.Sqlite) |
+
+## Yapı
+
+| Proje | Görevi |
+| --- | --- |
+| `OtoKarsi` | Pencereler ve DevExpress ekranları |
+| `OtoKarsi.Vitrin` | Üst menü, ana sayfa ve marka sayfaları |
+| `OtoKarsi.Veri` | Araç sınıfları, arama ve veritabanı |
+
+## Veriler ve görseller
+
+- Fiyatlar ve teknik değerler **örnektir**, gerçek satış bilgisi değildir.
+- Araç fotoğrafları Wikimedia Commons'tandır. Her fotoğrafın sahibi ve lisansı kartında yazar.
+- Şehir fotoğrafları Unsplash, videolar Pexels'tendir.
+- Marka adları ve logolar sahiplerine aittir. Bu proje markalarla bağlantılı değildir.
+
+Geliştirirken Claude Code yapay zeka aracından yararlanıldı.
