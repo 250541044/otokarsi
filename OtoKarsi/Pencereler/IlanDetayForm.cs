@@ -31,7 +31,7 @@ public class IlanDetayForm : XtraForm
         {
             Marka = arac.Marka.ToUpperInvariant(), arac.Model, Fiyat = ilan.FiyatMetni,
             Donanim = ilan.Donanim == "" ? "–" : ilan.Donanim, Yil = ilan.Yil.ToString(), Kilometre = $"{ilan.Kilometre:N0} km", ilan.Yakit,
-            Vites = ilan.Vites.ToString(), ilan.Renk, Guc = $"{arac.Beygir:N0} hp", Kurum = ilan.Kurum?.Unvan ?? "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
+            Vites = ilan.Vites.ToString(), ilan.Renk, Guc = $"{arac.Beygir:N0} hp", Kurum = ilan.Kurum is { } k ? $"{k.Unvan} ({k.KurumTuruAdi})" : "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
             Aciklama = ilan.Aciklama == "" ? "Açıklama yazılmamış." : ilan.Aciklama, Tarih = $"İlan tarihi: {ilan.Tarih.ToLocalTime():d MMMM yyyy}",
             Foto = ilan.FotografNo > 0 ? "Fotoğrafı kurum ekledi." : $"Temsili fotoğraf: {arac.FotografKunyesi}"
         };

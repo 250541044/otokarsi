@@ -56,7 +56,8 @@ public class IlanForm : XtraForm
 
     private void KutulariHazirla()
     {
-        _tur.Properties.Items.AddRange([new RadioGroupItem(IlanTuru.Satilik, "Satılık"), new RadioGroupItem(IlanTuru.Kiralik, "Kiralık (günlük fiyat)")]);
+        foreach (var tur in _kurum.IlanTurleri)
+            _tur.Properties.Items.Add(new RadioGroupItem(tur, tur == IlanTuru.Satilik ? "Satılık" : "Kiralık (günlük fiyat)"));
         _tur.Properties.BorderStyle = BorderStyles.NoBorder;
 
         Kutular.Liste(_marka, [Kutular.TumMarkalar, .. Uygulama.Araclar.Markalar()], 14);
@@ -125,7 +126,7 @@ public class IlanForm : XtraForm
 
     private void Doldur()
     {
-        _tur.EditValue = _ilan.Tur;
+        _tur.EditValue = _kurum.IlanTurleri.Contains(_ilan.Tur) ? _ilan.Tur : _kurum.IlanTurleri[0];
         _model.EditValue = _ilan.AracId == 0 ? null : _ilan.AracId;
         _donanim.Text = _ilan.Donanim;
         if (_ilan.Yakit != "") Sec(_yakit, _ilan.Yakit);

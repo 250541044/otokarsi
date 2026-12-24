@@ -83,6 +83,11 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
             h.HasDiscriminator<string>("tur")
                 .HasValue<KullaniciHesabi>("kullanici").HasValue<KurumHesabi>("kurum").HasValue<YoneticiHesabi>("yonetici");
         });
+        model.Entity<KurumHesabi>(k =>
+        {
+            k.Property(x => x.KurumTuru).HasConversion<string>();
+            k.Ignore(x => x.IlanTurleri);
+        });
         model.Entity<Ilan>(i =>
         {
             i.ToTable("ilanlar");

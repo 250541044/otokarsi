@@ -65,9 +65,12 @@ public class KullaniciHesabi : Hesap
     public override string GorunenAd => AdSoyad;
 }
 
-/// <summary>İlan veren galeri ya da kiralama şirketi. İlan verebilmesi için yöneticinin onaylaması gerekir.</summary>
+public enum KurumTuru { Galeri, RentACar }
+
+/// <summary>İlan veren galeri ya da rent a car. İlan verebilmesi için yöneticinin onaylaması gerekir.</summary>
 public class KurumHesabi : Hesap
 {
+    public KurumTuru KurumTuru { get; set; }
     public string Unvan { get; set; } = "";
     public string Telefon { get; set; } = "";
     public string Sehir { get; set; } = "";
@@ -75,6 +78,10 @@ public class KurumHesabi : Hesap
     public override HesapTuru Tur => HesapTuru.Kurum;
     public override string GorunenAd => Unvan;
     public override bool IlanVerebilir => Onayli;
+    public string KurumTuruAdi => KurumTuru == KurumTuru.RentACar ? "Rent a car" : "Galeri";
+
+    /// <summary>Verebileceği ilan türleri: rent a car araç satmaz, yalnızca kiralar.</summary>
+    public IReadOnlyList<IlanTuru> IlanTurleri => KurumTuru == KurumTuru.RentACar ? [IlanTuru.Kiralik] : [IlanTuru.Satilik, IlanTuru.Kiralik];
 }
 
 /// <summary>Araç listesini ve kurum başvurularını yönetir.</summary>

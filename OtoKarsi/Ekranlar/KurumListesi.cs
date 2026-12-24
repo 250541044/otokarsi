@@ -20,6 +20,7 @@ public class KurumListesi : PanelControl
         _tablo.MainView = _gorunum;
         var g = _gorunum;
         g.Columns.AddVisible(nameof(KurumHesabi.Unvan), "Kurum adı");
+        g.Columns.AddVisible(nameof(KurumHesabi.KurumTuruAdi), "Tür");
         g.Columns.AddVisible(nameof(KurumHesabi.Telefon), "Telefon");
         g.Columns.AddVisible(nameof(KurumHesabi.Sehir), "Şehir");
         g.Columns.AddVisible(nameof(KurumHesabi.KayitTarihi), "Başvuru tarihi");

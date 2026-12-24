@@ -7,7 +7,7 @@ namespace OtoKarsi.Pencereler;
 public class KayitForm : HesapFormu
 {
     private readonly TextEdit _adSoyad = new(), _unvan = new(), _telefon = new(), _ad = new();
-    private readonly ComboBoxEdit _sehir = new();
+    private readonly ComboBoxEdit _kurumTuru = new(), _sehir = new();
     private readonly TextEdit _sifre = SifreKutusu(), _tekrar = SifreKutusu();
     private readonly bool _kurum;
 
@@ -16,6 +16,9 @@ public class KayitForm : HesapFormu
     {
         _kurum = tur == HesapTuru.Kurum;
         Aciklama(_kurum ? "Yönetici onaylayınca ilan verebilirsin." : "Araçları kendi hesabınla ara ve karşılaştır.");
+        _kurumTuru.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
+        _kurumTuru.Properties.Items.AddRange(["Galeri (satar ve kiralar)", "Rent a car (yalnızca kiralar)"]); // KurumTuru sırasıyla
+        _kurumTuru.Properties.NullValuePrompt = "Galeri ya da rent a car";
         _sehir.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
         _sehir.Properties.DropDownRows = 12;
         _sehir.Properties.Items.AddRange(Iller.Hepsi.ToArray());
@@ -23,9 +26,10 @@ public class KayitForm : HesapFormu
 
         if (_kurum)
         {
+            Alan("Kurum türü", _kurumTuru);
             Alan("Kurum adı", _unvan);
-            Alan("Telefon", _telefon);
-            Alan("Şehir", _sehir);
+            var telefon = Alan("Telefon", _telefon);
+            Alan("Şehir", _sehir).Move(telefon, DevExpress.XtraLayout.Utils.InsertType.Right);
         }
         else Alan("Ad soyad", _adSoyad);
         Alan("Kullanıcı adı", _ad);
@@ -38,6 +42,7 @@ public class KayitForm : HesapFormu
     {
         if (_kurum)
         {
+            Dolu(_kurumTuru, "Kurum türünü seç.");
             Dolu(_unvan, "Kurum adını yaz.");
             if (_telefon.Text.Count(char.IsDigit) != 11) Hata(_telefon, "Telefonu 11 hane olarak yaz.");
             Dolu(_sehir, "Şehir seç.");
@@ -48,7 +53,7 @@ public class KayitForm : HesapFormu
         if (HataVar) return null;
 
         Hesap hesap = _kurum
-            ? new KurumHesabi { Unvan = _unvan.Text.Trim(), Telefon = _telefon.Text.Trim(), Sehir = _sehir.Text }
+            ? new KurumHesabi { KurumTuru = (KurumTuru)_kurumTuru.SelectedIndex, Unvan = _unvan.Text.Trim(), Telefon = _telefon.Text.Trim(), Sehir = _sehir.Text }
             : new KullaniciHesabi { AdSoyad = _adSoyad.Text.Trim() };
         hesap.GirisBilgisiVer(_ad.Text, _sifre.Text);
         Uygulama.Db.Hesaplar.Ekle(hesap);

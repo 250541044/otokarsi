@@ -30,10 +30,20 @@ public class Veritabani
     {
         using var db = Ac();
         db.Database.EnsureCreated();
+        KurumTuruSutunuEkle(db);
         // Araçlar yarıda kalmadan eklensin diye hepsi tek SaveChanges (tek işlem) ile yazılır
         if (db.Ayarlar.Find("kurulum") is not null) return;
         AracKayitlari.TopluEkle(db, AracDeposu.HazirListeyiOku());
         db.Ayarlar.Add(new AyarKaydi { Anahtar = "kurulum", Deger = "1" });
         db.SaveChanges();
+    }
+
+    /// <summary>Kurum türü sonradan eklendi. EnsureCreated var olan tabloyu değiştirmez, eski dosyaya sütun burada eklenir.</summary>
+    private static void KurumTuruSutunuEkle(OtoKarsiBaglami db)
+    {
+        var varMi = db.Database.SqlQueryRaw<int>("SELECT COUNT(*) AS Value FROM pragma_table_info('hesaplar') WHERE name = 'KurumTuru'").Single() > 0;
+        if (varMi) return;
+        db.Database.ExecuteSqlRaw("ALTER TABLE hesaplar ADD COLUMN KurumTuru TEXT NULL");
+        db.Database.ExecuteSqlRaw("UPDATE hesaplar SET KurumTuru = 'Galeri' WHERE tur = 'kurum'");
     }
 }

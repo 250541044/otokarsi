@@ -31,8 +31,9 @@ public class IlanKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IIlanKayitl
         Yaz(db =>
         {
             // Onay bu sırada kaldırılmış olabilir, bu yüzden veritabanındaki son duruma bakılır
-            if (!db.Hesaplar.OfType<KurumHesabi>().Any(k => k.Id == yapan.Id && k.Onayli))
-                throw new KayitHatasi("İlan vermek için kurum hesabının onaylı olması gerekir.");
+            var kurum = db.Hesaplar.OfType<KurumHesabi>().SingleOrDefault(k => k.Id == yapan.Id && k.Onayli)
+                ?? throw new KayitHatasi("İlan vermek için kurum hesabının onaylı olması gerekir.");
+            if (!kurum.IlanTurleri.Contains(ilan.Tur)) throw new KayitHatasi("Rent a car araç satamaz, yalnızca kiralık ilan verebilir.");
             if (ilan.Id == 0) kayit = db.Ilanlar.Add(new Ilan { KurumId = yapan.Id }).Entity;
             else
             {
