@@ -29,7 +29,11 @@ public partial class UstMenu : UserControl
         Karsilastirma.Content = sayi == 0 ? "Karşılaştır" : $"Karşılaştır ({sayi})";
         Gece.IsChecked = Renkler.Gece;
         Gunduz.IsChecked = !Renkler.Gece;
-        Giris.Content = Uygulama.Kullanici is null ? "Giriş yap" : $"Çıkış yap ({Uygulama.Kullanici})";
+        Giris.Content = Uygulama.Hesap is null ? "Giriş yap" : "Çıkış yap";
+        HesapAdi.Text = Uygulama.Hesap?.GorunenAd ?? "";
+        HesapAdi.Visibility = Uygulama.Hesap is null ? Visibility.Collapsed : Visibility.Visible;
+        // Kullanıcı ve kurum hesapları yönetim sayfasını görmez
+        Yonetim.Visibility = Uygulama.Hesap is null or { AraclariYonetebilir: true } ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void Logo_Click(object gonderen, RoutedEventArgs e) => SayfaSecildi?.Invoke(Sayfa.Ana);

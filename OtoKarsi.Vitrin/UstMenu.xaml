@@ -13,6 +13,7 @@
       <RadioButton x:Name="Karsilastirma" Style="{StaticResource MenuYazi}" Content="Karşılaştır" Click="Sayfa_Click"/>
       <RadioButton x:Name="Yonetim" Style="{StaticResource MenuYazi}" Content="Yönetim" Click="Sayfa_Click"/>
       <Button x:Name="Giris" DockPanel.Dock="Right" Style="{StaticResource AltinDugme}" VerticalAlignment="Center" Content="Giriş yap" Click="Giris_Click"/>
+      <TextBlock x:Name="HesapAdi" DockPanel.Dock="Right" FontSize="14" Foreground="{DynamicResource Metin2}" VerticalAlignment="Center" MaxWidth="180" TextTrimming="CharacterEllipsis" Margin="0,0,18,0"/>
       <Border DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,28,0" Padding="3" CornerRadius="22" BorderThickness="1" BorderBrush="{DynamicResource Cizgi4}">
         <StackPanel Orientation="Horizontal">
           <RadioButton x:Name="Gunduz" Style="{StaticResource TemaDugme}" ToolTip="Gündüz modu" AutomationProperties.Name="Gündüz modu" Click="Tema_Click"

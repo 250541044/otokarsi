@@ -1,0 +1,73 @@
+using System.Security.Cryptography;
+
+namespace OtoKarsi.Veri;
+
+/// <summary>Programa giriş yapan herkesin ortak özellikleri. Neye izni olduğunu her hesap türü kendisi söyler.</summary>
+public abstract class Hesap
+{
+    public const int EnKisaSifre = 6;
+    private const int HashTekrari = 210_000;
+
+    public int Id { get; private set; }
+    public string KullaniciAdi { get; private set; } = "";
+
+    /// <summary>Kullanıcı adının sade hali: "Ayşe" ile "ayse" aynı hesap sayılır.</summary>
+    public string Anahtar { get; private set; } = "";
+
+    public DateTime KayitTarihi { get; private set; } = DateTime.UtcNow;
+
+    // Şifrenin kendisi saklanmaz, yalnızca tuzlanmış özeti (PBKDF2) saklanır
+    internal byte[] Tuz { get; private set; } = [];
+    internal byte[] Ozet { get; private set; } = [];
+
+    /// <summary>Menüde ve ilanlarda görünen ad.</summary>
+    public abstract string GorunenAd { get; }
+
+    public virtual bool IlanVerebilir => false;
+    public virtual bool AraclariYonetebilir => false;
+
+    public static string AnahtarYap(string kullaniciAdi) => AracDeposu.Sadelestir(kullaniciAdi.Trim());
+
+    public void GirisBilgisiVer(string kullaniciAdi, string sifre)
+    {
+        if (string.IsNullOrWhiteSpace(kullaniciAdi)) throw new HesapHatasi("Kullanıcı adını yaz.");
+        if (sifre.Length < EnKisaSifre) throw new HesapHatasi($"Şifre en az {EnKisaSifre} karakter olmalı.");
+        KullaniciAdi = kullaniciAdi.Trim();
+        Anahtar = AnahtarYap(kullaniciAdi);
+        Tuz = RandomNumberGenerator.GetBytes(16);
+        Ozet = OzetCikar(sifre, Tuz);
+    }
+
+    public bool SifreDogruMu(string sifre) => CryptographicOperations.FixedTimeEquals(OzetCikar(sifre, Tuz), Ozet);
+
+    private static byte[] OzetCikar(string sifre, byte[] tuz) =>
+        Rfc2898DeriveBytes.Pbkdf2(sifre, tuz, HashTekrari, HashAlgorithmName.SHA256, 32);
+}
+
+/// <summary>Araç arayan kişi.</summary>
+public class KullaniciHesabi : Hesap
+{
+    public string AdSoyad { get; set; } = "";
+    public override string GorunenAd => AdSoyad;
+}
+
+/// <summary>İlan veren galeri ya da kiralama şirketi. İlan verebilmesi için yöneticinin onaylaması gerekir.</summary>
+public class KurumHesabi : Hesap
+{
+    public string Unvan { get; set; } = "";
+    public string Telefon { get; set; } = "";
+    public string Sehir { get; set; } = "";
+    public bool Onayli { get; set; }
+    public override string GorunenAd => Unvan;
+    public override bool IlanVerebilir => Onayli;
+}
+
+/// <summary>Araç listesini ve kurum başvurularını yönetir.</summary>
+public class YoneticiHesabi : Hesap
+{
+    public override string GorunenAd => KullaniciAdi;
+    public override bool AraclariYonetebilir => true;
+}
+
+/// <summary>Kullanıcıya olduğu gibi gösterilebilecek hesap hatası.</summary>
+public class HesapHatasi(string mesaj) : Exception(mesaj);

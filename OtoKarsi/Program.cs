@@ -11,7 +11,7 @@ public static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Hazirla(Path.Combine(AppContext.BaseDirectory, "otokarsi.db"));
+        Hazirla(Path.Combine(AppContext.BaseDirectory, "otokarsi-veri.db"));
         Application.Run(new AnaForm());
     }
 
@@ -26,6 +26,6 @@ public static class Program
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 10F);
 
         Uygulama.Baslat(veritabaniYolu);
-        Tema.Uygula(Uygulama.Db.AyarOku("tema") != "gunduz");
+        Tema.Uygula(Uygulama.Db.Ayarlar.Oku("tema") != "gunduz");
     }
 }

@@ -92,6 +92,6 @@ public static class Tema
     public static void Degistir()
     {
         Uygula(!Gece);
-        Uygulama.Db.AyarYaz("tema", Gece ? "gece" : "gunduz");
+        Uygulama.Db.Ayarlar.Yaz("tema", Gece ? "gece" : "gunduz");
     }
 }

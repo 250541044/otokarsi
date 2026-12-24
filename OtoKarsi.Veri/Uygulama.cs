@@ -1,6 +1,6 @@
 namespace OtoKarsi.Veri;
 
-/// <summary>Ekranların ortak kullandığı bilgiler: araçlar, karşılaştırma listesi, giriş yapan kullanıcı.</summary>
+/// <summary>Ekranların ortak kullandığı bilgiler: araçlar, karşılaştırma listesi, giriş yapan hesap.</summary>
 public static class Uygulama
 {
     public const int EnFazlaKarsilastirma = 3;
@@ -8,23 +8,23 @@ public static class Uygulama
 
     public static Veritabani Db { get; private set; } = null!;
     public static AracDeposu Araclar { get; private set; } = null!;
-    public static string? Kullanici { get; private set; }
+    public static Hesap? Hesap { get; private set; }
 
     public static event Action? AraclarDegisti;
     public static event Action? KarsilastirmaDegisti;
-    public static event Action? KullaniciDegisti;
+    public static event Action? HesapDegisti;
 
     public static IReadOnlyList<int> Karsilastirma => _karsilastirma;
 
     public static void Baslat(string veritabaniYolu)
     {
         Db = new Veritabani(veritabaniYolu);
-        Araclar = new AracDeposu(Db.AraclariGetir());
+        Araclar = new AracDeposu(Db.Araclar.Hepsi());
     }
 
     public static void AraclariYenile()
     {
-        Araclar = new AracDeposu(Db.AraclariGetir());
+        Araclar = new AracDeposu(Db.Araclar.Hepsi());
         AraclarDegisti?.Invoke();
         if (_karsilastirma.RemoveAll(id => Araclar.Hepsi.All(a => a.Id != id)) > 0) KarsilastirmaDegisti?.Invoke();
     }
@@ -50,9 +50,10 @@ public static class Uygulama
         KarsilastirmaDegisti?.Invoke();
     }
 
-    public static void KullaniciAyarla(string? ad)
+    /// <summary>Giriş yapan hesabı değiştirir. null verilirse çıkış yapılır.</summary>
+    public static void HesapAyarla(Hesap? hesap)
     {
-        Kullanici = ad;
-        KullaniciDegisti?.Invoke();
+        Hesap = hesap;
+        HesapDegisti?.Invoke();
     }
 }

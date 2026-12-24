@@ -42,7 +42,7 @@ public class AnaForm : XtraForm
         _marka.KarsilastirIstendi += KarsilastirmayaEkle;
         Uygulama.AraclarDegisti += AraclarDegisti;
         Uygulama.KarsilastirmaDegisti += KarsilastirmaDegisti;
-        Uygulama.KullaniciDegisti += KullaniciDegisti;
+        Uygulama.HesapDegisti += HesapDegisti;
         AnaSayfayiAc();
     }
 
@@ -52,7 +52,7 @@ public class AnaForm : XtraForm
         {
             Uygulama.AraclarDegisti -= AraclarDegisti;
             Uygulama.KarsilastirmaDegisti -= KarsilastirmaDegisti;
-            Uygulama.KullaniciDegisti -= KullaniciDegisti;
+            Uygulama.HesapDegisti -= HesapDegisti;
         }
         base.Dispose(disposing);
     }
@@ -87,11 +87,22 @@ public class AnaForm : XtraForm
 
     public void KarsilastirmayiAc() => Goster(Sayfa.Karsilastirma, () => new KarsilastirmaEkrani());
 
-    /// <summary>Yönetim ekranı giriş ister.</summary>
+    /// <summary>Yönetim ekranını yalnızca yönetici açabilir. Hiç yönetici yoksa ilk hesap burada açılır.</summary>
     public void YonetimiAc()
     {
-        if (Uygulama.Kullanici is null && !GirisIste()) _menu.Yenile(_acik);
-        else Goster(Sayfa.Yonetim, () => new YonetimEkrani());
+        if (Uygulama.Hesap is null)
+        {
+            using HesapFormu giris = Uygulama.Db.Hesaplar.YoneticiVarMi() ? new GirisForm() : new YoneticiKurForm();
+            giris.ShowDialog(this);
+        }
+        if (Uygulama.Hesap is { AraclariYonetebilir: true })
+        {
+            ((YonetimEkrani)Goster(Sayfa.Yonetim, () => new YonetimEkrani())).Yenile();
+            return;
+        }
+        _menu.Yenile(_acik);
+        if (Uygulama.Hesap is not null)
+            XtraMessageBox.Show(this, "Bu sayfayı yalnızca yöneticiler açabilir.", "Yönetim", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     private void SayfayiAc(Sayfa sayfa)
@@ -133,12 +144,6 @@ public class AnaForm : XtraForm
                 "Karşılaştırma dolu", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
-    private bool GirisIste()
-    {
-        using var giris = new GirisForm();
-        return giris.ShowDialog(this) == DialogResult.OK;
-    }
-
     private void TemaSec(bool gece)
     {
         if (gece == Tema.Gece) return;
@@ -149,14 +154,19 @@ public class AnaForm : XtraForm
 
     private void GirisCikis()
     {
-        if (Uygulama.Kullanici is null) GirisIste();
-        else Uygulama.KullaniciAyarla(null);
+        if (Uygulama.Hesap is not null)
+        {
+            Uygulama.HesapAyarla(null);
+            return;
+        }
+        using var giris = new GirisForm();
+        giris.ShowDialog(this);
     }
 
-    private void KullaniciDegisti()
+    private void HesapDegisti()
     {
         // Çıkış yapılınca yönetim ekranı açık kalmasın
-        if (Uygulama.Kullanici is null && _acik == Sayfa.Yonetim) AnaSayfayiAc();
+        if (Uygulama.Hesap is null && _acik == Sayfa.Yonetim) AnaSayfayiAc();
         else _menu.Yenile(_acik);
     }
 

@@ -170,9 +170,9 @@ public class AracDuzenleForm : XtraForm
                 File.Copy(_yeniFoto, Path.Combine(AracDeposu.KaynakKlasoru, "Resimler", ad));
                 _arac.Resim = ad;
             }
-            Uygulama.Db.AracKaydet(_arac);
+            Uygulama.Db.Araclar.Kaydet(_arac);
         }
-        catch (Exception hata) when (hata is IOException or UnauthorizedAccessException or System.Data.Common.DbException)
+        catch (Exception hata) when (hata is IOException or UnauthorizedAccessException or System.Data.Common.DbException or Microsoft.EntityFrameworkCore.DbUpdateException)
         {
             XtraMessageBox.Show(this, $"Araç kaydedilemedi: {hata.Message}", "Kaydetme hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
             Uygulama.AraclariYenile(); // kaydedilemeyen değerler listede görünmesin

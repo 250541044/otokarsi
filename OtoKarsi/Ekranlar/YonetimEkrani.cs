@@ -1,11 +1,11 @@
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
+using DevExpress.XtraTab;
 using OtoKarsi.Pencereler;
-using OtoKarsi.Veri;
 
 namespace OtoKarsi.Ekranlar;
 
-/// <summary>Araç ekleme, düzenleme ve silme. Yalnızca giriş yapan kullanıcı görür.</summary>
+/// <summary>Araç listesi ve kurum başvuruları. Yalnızca yönetici görür.</summary>
 public class YonetimEkrani : XtraUserControl
 {
     private readonly PanelControl _icerik = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
@@ -13,6 +13,7 @@ public class YonetimEkrani : XtraUserControl
     private readonly TextEdit _metin = new() { Dock = DockStyle.Fill };
     private readonly SimpleButton _ekle = Dugme(""), _duzenle = Dugme("Düzenle"), _sil = Dugme("Sil");
     private readonly AracTablosu _tablo = new() { Dock = DockStyle.Fill };
+    private readonly KurumListesi _kurumlar = new() { Dock = DockStyle.Fill };
 
     public YonetimEkrani()
     {
@@ -33,7 +34,13 @@ public class YonetimEkrani : XtraUserControl
         serit.Controls.Add(_sil, 3, 0);
 
         _baslik.Appearance.Font = new Font("Segoe UI Semibold", 25F);
-        _icerik.Controls.AddRange([_tablo, serit, _baslik]);
+        var araclar = new XtraTabPage { Text = "Araçlar", Padding = new Padding(0, 10, 0, 0) };
+        araclar.Controls.AddRange([_tablo, serit]);
+        var kurumlar = new XtraTabPage { Text = "Kurumlar", Padding = new Padding(0, 10, 0, 0) };
+        kurumlar.Controls.Add(_kurumlar);
+        var sekmeler = new XtraTabControl { Dock = DockStyle.Fill };
+        sekmeler.TabPages.AddRange([araclar, kurumlar]);
+        _icerik.Controls.AddRange([sekmeler, _baslik]);
         Controls.Add(_icerik);
         ResumeLayout(false);
 
@@ -45,6 +52,9 @@ public class YonetimEkrani : XtraUserControl
         Uygulama.AraclarDegisti += Listele;
         Listele();
     }
+
+    /// <summary>Sayfa her açıldığında yeni kurum başvuruları görünsün.</summary>
+    public void Yenile() => _kurumlar.Listele();
 
     protected override void OnSizeChanged(EventArgs e)
     {
@@ -84,7 +94,7 @@ public class YonetimEkrani : XtraUserControl
         var cevap = XtraMessageBox.Show(FindForm(), $"{arac.TamAd} silinsin mi? Bu işlem geri alınamaz.", "Aracı sil",
             MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
         if (cevap != DialogResult.Yes) return;
-        Uygulama.Db.AracSil(arac.Id);
+        Uygulama.Db.Araclar.Sil(arac.Id);
         Uygulama.AraclariYenile();
     }
 
