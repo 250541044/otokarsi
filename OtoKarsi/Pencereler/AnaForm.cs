@@ -1,0 +1,175 @@
+using System.Windows.Forms.Integration;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using OtoKarsi.Ekranlar;
+using OtoKarsi.Vitrin;
+
+namespace OtoKarsi.Pencereler;
+
+/// <summary>Üstte sitedeki gibi menü, altında seçilen sayfa.</summary>
+public class AnaForm : XtraForm
+{
+    private readonly UstMenu _menu = new();
+    private readonly PanelControl _icerik = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
+    private readonly Dictionary<Sayfa, Control> _ekranlar = [];
+    private readonly AnaSayfa _ana = new();
+    private readonly MarkaSayfasi _marka = new();
+    private Sayfa _acik = Sayfa.Ana;
+
+    public AnaForm()
+    {
+        SuspendLayout();
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
+        Text = "otokarşı";
+        IconOptions.Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!);
+        ClientSize = new Size(1360, 800);
+        MinimumSize = new Size(1100, 640);
+        StartPosition = FormStartPosition.CenterScreen;
+        WindowState = FormWindowState.Maximized;
+        Controls.Add(_icerik);
+        Controls.Add(new ElementHost { Dock = DockStyle.Top, Height = 76, Child = _menu });
+        ResumeLayout(false);
+
+        _menu.SayfaSecildi += SayfayiAc;
+        _menu.TemaSecildi += TemaSec;
+        _menu.GirisTiklandi += GirisCikis;
+        _ana.AramaIstendi += AramayiAc;
+        _ana.MarkaIstendi += MarkayiAc;
+        _ana.KarsilastirIstendi += KarsilastirmayaEkle;
+        _marka.AnaSayfaIstendi += AnaSayfayiAc;
+        _marka.MarkalarIstendi += MarkalariAc;
+        _marka.KarsilastirIstendi += KarsilastirmayaEkle;
+        Uygulama.AraclarDegisti += AraclarDegisti;
+        Uygulama.KarsilastirmaDegisti += KarsilastirmaDegisti;
+        Uygulama.KullaniciDegisti += KullaniciDegisti;
+        AnaSayfayiAc();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Uygulama.AraclarDegisti -= AraclarDegisti;
+            Uygulama.KarsilastirmaDegisti -= KarsilastirmaDegisti;
+            Uygulama.KullaniciDegisti -= KullaniciDegisti;
+        }
+        base.Dispose(disposing);
+    }
+
+    // ---------- Sayfalar ----------
+
+    public void AnaSayfayiAc()
+    {
+        Goster(Sayfa.Ana, () => new ElementHost { Child = _ana });
+        _ana.BasaDon();
+    }
+
+    public void MarkalariAc()
+    {
+        Goster(Sayfa.Ana, () => new ElementHost { Child = _ana });
+        _ana.MarkalaraGit();
+        _menu.Yenile(Sayfa.Markalar);
+    }
+
+    public void MarkayiAc(string marka)
+    {
+        _marka.Goster(marka);
+        Goster(Sayfa.Markalar, () => new ElementHost { Child = _marka });
+    }
+
+    /// <summary>Metin verilirse önceki filtreler temizlenir ve o metin aranır.</summary>
+    public void AramayiAc(string? metin = null)
+    {
+        var ekran = (AramaEkrani)Goster(Sayfa.Arama, () => new AramaEkrani(MarkayiAc, KarsilastirmayaEkle));
+        if (metin is not null) ekran.MetinAra(metin);
+    }
+
+    public void KarsilastirmayiAc() => Goster(Sayfa.Karsilastirma, () => new KarsilastirmaEkrani());
+
+    /// <summary>Yönetim ekranı giriş ister.</summary>
+    public void YonetimiAc()
+    {
+        if (Uygulama.Kullanici is null && !GirisIste()) _menu.Yenile(_acik);
+        else Goster(Sayfa.Yonetim, () => new YonetimEkrani());
+    }
+
+    private void SayfayiAc(Sayfa sayfa)
+    {
+        switch (sayfa)
+        {
+            case Sayfa.Ana: AnaSayfayiAc(); break;
+            case Sayfa.Arama: AramayiAc(); break;
+            case Sayfa.Markalar: MarkalariAc(); break;
+            case Sayfa.Karsilastirma: KarsilastirmayiAc(); break;
+            case Sayfa.Yonetim: YonetimiAc(); break;
+        }
+    }
+
+    private Control Goster(Sayfa sayfa, Func<Control> olustur)
+    {
+        if (!_ekranlar.TryGetValue(sayfa, out var ekran))
+        {
+            _ekranlar[sayfa] = ekran = olustur();
+            ekran.Dock = DockStyle.Fill;
+            ekran.Visible = false;
+            _icerik.Controls.Add(ekran);
+        }
+        // Önce yeni sayfa görünür, sonra eskisi gizlenir; arada boş zemin görünmez
+        ekran.Visible = true;
+        ekran.BringToFront();
+        foreach (var diger in _ekranlar.Values) if (diger != ekran) diger.Visible = false;
+        _acik = sayfa;
+        _menu.Yenile(sayfa);
+        return ekran;
+    }
+
+    // ---------- Ortak işler ----------
+
+    public void KarsilastirmayaEkle(int aracId)
+    {
+        if (!Uygulama.KarsilastirmaDegistir(aracId))
+            XtraMessageBox.Show(this, $"En fazla {Uygulama.EnFazlaKarsilastirma} araç karşılaştırabilirsin. Önce birini çıkar.",
+                "Karşılaştırma dolu", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private bool GirisIste()
+    {
+        using var giris = new GirisForm();
+        return giris.ShowDialog(this) == DialogResult.OK;
+    }
+
+    private void TemaSec(bool gece)
+    {
+        if (gece == Tema.Gece) return;
+        Tema.Degistir();
+        _ana.TemaDegisti();
+        _menu.Yenile(_acik);
+    }
+
+    private void GirisCikis()
+    {
+        if (Uygulama.Kullanici is null) GirisIste();
+        else Uygulama.KullaniciAyarla(null);
+    }
+
+    private void KullaniciDegisti()
+    {
+        // Çıkış yapılınca yönetim ekranı açık kalmasın
+        if (Uygulama.Kullanici is null && _acik == Sayfa.Yonetim) AnaSayfayiAc();
+        else _menu.Yenile(_acik);
+    }
+
+    private void KarsilastirmaDegisti()
+    {
+        _menu.Yenile(_acik);
+        _ana.KarsilastirmayiYenile();
+        _marka.KarsilastirmayiYenile();
+    }
+
+    private void AraclarDegisti()
+    {
+        _ana.AraclariYenile();
+        if (_marka.MarkaAdi != "") _marka.Goster(_marka.MarkaAdi);
+    }
+}

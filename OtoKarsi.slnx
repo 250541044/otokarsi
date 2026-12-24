@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="OtoKarsi/OtoKarsi.csproj" />
+  <Project Path="OtoKarsi.Vitrin/OtoKarsi.Vitrin.csproj" />
+  <Project Path="OtoKarsi.Veri/OtoKarsi.Veri.csproj" />
+</Solution>
