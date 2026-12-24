@@ -3,7 +3,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors.DXErrorProvider;
 using DevExpress.XtraLayout;
-using OtoKarsi.Veri;
+using OtoKarsi.Ekranlar;
 
 namespace OtoKarsi.Pencereler;
 
@@ -15,9 +15,8 @@ public class AracDuzenleForm : XtraForm
     private readonly CheckedComboBoxEdit _yakit = new();
     private readonly TextEdit _model = new(), _uretimYeri = new(), _kunye = new();
     private readonly SpinEdit _fiyat = new(), _beygir = new(), _sifirYuz = new(), _menzil = new();
-    private readonly PictureEdit _foto = new() { Dock = DockStyle.Top, Height = 190, BorderStyle = BorderStyles.NoBorder };
+    private readonly FotoSecici _foto = new();
     private readonly DXErrorProvider _hatalar = new();
-    private string? _yeniFoto;
 
     public AracDuzenleForm(Arac arac)
     {
@@ -43,13 +42,14 @@ public class AracDuzenleForm : XtraForm
         {
             if (d.Hepsi.FirstOrDefault(a => a.Marka == _marka.Text) is { } ayni) _ulke.Text = ayni.Ulke;
         };
-        SayiKutusu(_fiyat, 10_000, 1_000_000_000, "₺ {0:N0}");
-        SayiKutusu(_beygir, 5, 3000, "{0:N0} hp");
-        SayiKutusu(_sifirYuz, 0.1m, 60, "{0:N1} sn");
-        SayiKutusu(_menzil, 10, 2000, "{0:N0} km");
+        Kutular.Sayi(_fiyat, 10_000, 1_000_000_000, "₺ {0:N0}");
+        Kutular.Sayi(_beygir, 5, 3000, "{0:N0} hp");
+        Kutular.Sayi(_sifirYuz, 0.1m, 60, "{0:N1} sn");
+        Kutular.Sayi(_menzil, 10, 2000, "{0:N0} km");
 
         Controls.Add(Alanlar());
-        Controls.Add(FotoPaneli());
+        Controls.Add(_foto);
+        _foto.Secildi += () => _kunye.Text = ""; // eski fotoğrafın künyesi yeni fotoğrafa yazılmasın
         ResumeLayout(false);
         Doldur();
     }
@@ -80,30 +80,6 @@ public class AracDuzenleForm : XtraForm
         return duzen;
     }
 
-    private PanelControl FotoPaneli()
-    {
-        _foto.Properties.SizeMode = PictureSizeMode.Zoom;
-        _foto.Properties.ShowMenu = false;
-        _foto.Properties.NullText = "Fotoğraf yok";
-        var sec = new SimpleButton { Text = "Fotoğraf seç", Dock = DockStyle.Top, Height = 40 };
-        sec.Click += (_, _) => FotoSec();
-        var panel = new PanelControl { Dock = DockStyle.Right, Width = 320, BorderStyle = BorderStyles.NoBorder, Padding = new Padding(12) };
-        panel.Controls.Add(sec);
-        panel.Controls.Add(_foto);
-        return panel;
-    }
-
-    private static void SayiKutusu(SpinEdit kutu, decimal artis, decimal enCok, string bicim)
-    {
-        var p = kutu.Properties;
-        p.Increment = artis;
-        p.MinValue = 0;
-        p.MaxValue = enCok;
-        p.IsFloatValue = artis % 1 != 0;
-        p.DisplayFormat.FormatType = FormatType.Numeric;
-        p.DisplayFormat.FormatString = bicim;
-    }
-
     private void Doldur()
     {
         _marka.Text = _arac.Marka;
@@ -117,21 +93,7 @@ public class AracDuzenleForm : XtraForm
         _menzil.Value = _arac.Menzil;
         _uretimYeri.Text = _arac.UretimYeri;
         _kunye.Text = _arac.FotografKunyesi;
-        _foto.Image = Resimler.Yukle(_arac.ResimYolu);
-    }
-
-    private void FotoSec()
-    {
-        using var pencere = new OpenFileDialog { Title = "Araç fotoğrafı seç", Filter = "Resimler|*.jpg;*.jpeg;*.png" };
-        if (pencere.ShowDialog(this) != DialogResult.OK) return;
-        if (Resimler.Yukle(pencere.FileName) is not { } resim)
-        {
-            XtraMessageBox.Show(this, "Bu dosya resim olarak açılamadı.", "Fotoğraf", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            return;
-        }
-        _yeniFoto = pencere.FileName;
-        _foto.Image = resim;
-        _kunye.Text = ""; // eski fotoğrafın künyesi yeni fotoğrafa yazılmasın
+        _foto.Goster(Resimler.Yukle(_arac.ResimYolu));
     }
 
     private void Kaydet()
@@ -163,11 +125,11 @@ public class AracDuzenleForm : XtraForm
 
         try
         {
-            if (_yeniFoto is not null)
+            if (_foto.YeniYol is { } yeniFoto)
             {
                 // Fotoğraf programın klasörüne benzersiz adla kopyalanır; asıl dosya silinse de kalır
-                var ad = $"{Guid.NewGuid():N}{Path.GetExtension(_yeniFoto).ToLowerInvariant()}";
-                File.Copy(_yeniFoto, Path.Combine(AracDeposu.KaynakKlasoru, "Resimler", ad));
+                var ad = $"{Guid.NewGuid():N}{Path.GetExtension(yeniFoto).ToLowerInvariant()}";
+                File.Copy(yeniFoto, Path.Combine(AracDeposu.KaynakKlasoru, "Resimler", ad));
                 _arac.Resim = ad;
             }
             Uygulama.Db.Araclar.Kaydet(_arac);

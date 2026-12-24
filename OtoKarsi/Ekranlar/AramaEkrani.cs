@@ -20,7 +20,7 @@ public class AramaEkrani : XtraUserControl
     private readonly LabelControl _baslik = new() { Text = "Araç ara" };
     private readonly TextEdit _metin = new() { Dock = DockStyle.Fill };
     private readonly PanelControl _metinCercevesi = Panel(DockStyle.None, 48);
-    private readonly ComboBoxEdit _marka = new(), _siralama = new();
+    private readonly ComboBoxEdit _marka = new(), _model = new(), _siralama = new();
     private readonly CipKutusu _ulke = new(), _kasa = new(), _yakit = new();
     private readonly SpinEdit _fiyatMin = new(), _fiyatMax = new(), _beygir = new(), _sifirYuz = new(), _menzil = new();
     private readonly LabelControl _altBaslik = new(), _sayi = new() { AllowHtmlString = true };
@@ -84,7 +84,7 @@ public class AramaEkrani : XtraUserControl
         var sonuc = Uygulama.Araclar.Ara(new AracFiltre
         {
             Metin = _metin.Text,
-            Marka = _marka.SelectedIndex <= 0 ? null : _marka.Text,
+            Marka = Kutular.Secim(_marka), Model = Kutular.Secim(_model),
             Ulkeler = SeciliUlkeler(), Kasalar = [.. _kasa.Secili], Yakitlar = [.. _yakit.Secili],
             FiyatMin = Sayi(_fiyatMin), FiyatMax = Sayi(_fiyatMax),
             BeygirMin = (int?)Sayi(_beygir), SifirYuzMax = (double?)Sayi(_sifirYuz), MenzilMin = (int?)Sayi(_menzil),
@@ -177,8 +177,9 @@ public class AramaEkrani : XtraUserControl
         var kaydirma = new XtraScrollableControl { Dock = DockStyle.Fill };
         var y = 16;
 
-        _marka.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
-        _marka.Properties.DropDownRows = 14;
+        Kutular.Liste(_marka, [Kutular.TumMarkalar], 14);
+        Kutular.ModeliMarkayaBagla(_marka, _model);
+        _model.SelectedIndexChanged += (_, _) => Ara();
         _marka.SelectedIndexChanged += (_, _) => Ara();
         SayiKutusu(_fiyatMin, 100_000, 100_000_000, "₺ {0:N0}", "En az");
         SayiKutusu(_fiyatMax, 100_000, 100_000_000, "₺ {0:N0}", "En çok");
@@ -189,7 +190,8 @@ public class AramaEkrani : XtraUserControl
         var temizle = new SimpleButton { Text = "Filtreleri temizle" };
         temizle.Click += (_, _) => Temizle();
 
-        Yerlestir("Marka", 36, _marka);
+        Yerlestir("Marka ve model", 36, _marka);
+        Yerlestir(null, 36, _model);
         Yerlestir("Markanın ülkesi", 186, _ulke);
         Yerlestir("Kasa tipi", 150, _kasa);
         Yerlestir("Yakıt", 76, _yakit);
@@ -231,15 +233,9 @@ public class AramaEkrani : XtraUserControl
 
     private void SayiKutusu(SpinEdit kutu, decimal artis, decimal enCok, string bicim, string ipucu)
     {
-        var p = kutu.Properties;
-        p.Increment = artis;
-        p.MinValue = 0;
-        p.MaxValue = enCok;
-        p.AllowNullInput = DefaultBoolean.True;
-        p.NullValuePrompt = ipucu;
-        p.IsFloatValue = artis % 1 != 0;
-        p.DisplayFormat.FormatType = FormatType.Numeric;
-        p.DisplayFormat.FormatString = bicim;
+        Kutular.Sayi(kutu, artis, enCok, bicim);
+        kutu.Properties.AllowNullInput = DefaultBoolean.True;
+        kutu.Properties.NullValuePrompt = ipucu;
         kutu.EditValue = null;
         kutu.EditValueChanged += (_, _) => Ara();
     }
@@ -251,11 +247,7 @@ public class AramaEkrani : XtraUserControl
         _dolduruluyor = true;
         var d = Uygulama.Araclar;
         _altBaslik.Text = $"{d.Hepsi.Count} model arasından marka, ülke, kasa, yakıt, fiyat ve teknik değerlere göre seç.";
-        var marka = _marka.Text;
-        _marka.Properties.Items.Clear();
-        _marka.Properties.Items.Add("Tüm markalar");
-        _marka.Properties.Items.AddRange(d.Markalar());
-        _marka.SelectedIndex = Math.Max(0, _marka.Properties.Items.IndexOf(marka));
+        Kutular.Doldur(_marka, [Kutular.TumMarkalar, .. d.Markalar()]);
 
         if (_ulke.HtmlImages is null)
         {
