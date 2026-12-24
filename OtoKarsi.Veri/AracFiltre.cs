@@ -7,6 +7,7 @@ public class AracFiltre
 {
     public string Metin { get; set; } = "";
     public string? Marka { get; set; }
+    public string? Model { get; set; }
     public HashSet<string> Ulkeler { get; set; } = [];
     public HashSet<string> Kasalar { get; set; } = [];
     public HashSet<string> Yakitlar { get; set; } = [];

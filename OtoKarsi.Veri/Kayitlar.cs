@@ -17,6 +17,7 @@ public interface IHesapKayitlari
     void Ekle(Hesap hesap);
     /// <summary>Ad ya da şifre yanlışsa null döner.</summary>
     Hesap? GirisYap(string kullaniciAdi, string sifre);
+    Hesap? Getir(int id);
     List<KurumHesabi> Kurumlar();
     void KurumOnayla(int kurumId, bool onay);
 }
@@ -62,7 +63,11 @@ public class AracKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IAracKayitl
         arac.Id = kayit.Id;
     }
 
-    public void Sil(int id) => Yaz(db => db.Araclar.Remove(db.Araclar.Single(a => a.Id == id)));
+    public void Sil(int id) => Yaz(db =>
+    {
+        if (db.Ilanlar.Any(i => i.AracId == id)) throw new KayitHatasi("Bu modelin ilanları var, bu yüzden silinemez.");
+        db.Araclar.Remove(db.Araclar.Single(a => a.Id == id));
+    });
 
     /// <summary>Hazır listeyi tek seferde ekler.</summary>
     internal static void TopluEkle(OtoKarsiBaglami db, IEnumerable<Arac> araclar)
@@ -112,6 +117,8 @@ public class HesapKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IHesapKayi
         var hesap = Oku(db => db.Hesaplar.AsNoTracking().FirstOrDefault(h => h.Anahtar == anahtar));
         return hesap?.SifreDogruMu(sifre) == true ? hesap : null;
     }
+
+    public Hesap? Getir(int id) => Oku(db => db.Hesaplar.AsNoTracking().FirstOrDefault(h => h.Id == id));
 
     public List<KurumHesabi> Kurumlar() =>
         Oku(db => db.Hesaplar.OfType<KurumHesabi>().AsNoTracking().OrderBy(k => k.Onayli).ThenBy(k => k.KayitTarihi).ToList());

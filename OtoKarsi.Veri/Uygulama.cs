@@ -50,6 +50,12 @@ public static class Uygulama
         KarsilastirmaDegisti?.Invoke();
     }
 
+    /// <summary>Hesabın son durumunu veritabanından okur: kurum bu sırada onaylanmış olabilir.</summary>
+    public static void HesabiTazele()
+    {
+        if (Hesap is not null) Hesap = Db.Hesaplar.Getir(Hesap.Id);
+    }
+
     /// <summary>Giriş yapan hesabı değiştirir. null verilirse çıkış yapılır.</summary>
     public static void HesapAyarla(Hesap? hesap)
     {

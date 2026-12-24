@@ -50,6 +50,8 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
     public DbSet<YakitKaydi> Yakitlar => Set<YakitKaydi>();
     public DbSet<AracKaydi> Araclar => Set<AracKaydi>();
     public DbSet<Hesap> Hesaplar => Set<Hesap>();
+    public DbSet<Ilan> Ilanlar => Set<Ilan>();
+    public DbSet<IlanFotografi> IlanFotograflari => Set<IlanFotografi>();
     public DbSet<AyarKaydi> Ayarlar => Set<AyarKaydi>();
 
     protected override void OnModelCreating(ModelBuilder model)
@@ -80,6 +82,21 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
             h.Property(x => x.Ozet);
             h.HasDiscriminator<string>("tur")
                 .HasValue<KullaniciHesabi>("kullanici").HasValue<KurumHesabi>("kurum").HasValue<YoneticiHesabi>("yonetici");
+        });
+        model.Entity<Ilan>(i =>
+        {
+            i.ToTable("ilanlar");
+            i.Property(x => x.Fiyat).HasConversion<long>();
+            i.Property(x => x.Tur).HasConversion<string>();
+            i.Property(x => x.Vites).HasConversion<string>();
+            i.HasOne<AracKaydi>().WithMany().HasForeignKey(x => x.AracId).OnDelete(DeleteBehavior.Restrict);
+            i.HasOne(x => x.Kurum).WithMany().HasForeignKey(x => x.KurumId).OnDelete(DeleteBehavior.Cascade);
+            i.HasOne(x => x.Fotograf).WithOne().HasForeignKey<IlanFotografi>(f => f.IlanId).OnDelete(DeleteBehavior.Cascade);
+        });
+        model.Entity<IlanFotografi>(f =>
+        {
+            f.ToTable("ilan_fotograflari");
+            f.HasKey(x => x.IlanId);
         });
         model.Entity<AyarKaydi>(a =>
         {

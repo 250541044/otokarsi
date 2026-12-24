@@ -10,6 +10,7 @@ public class Veritabani
 
     public IAracKayitlari Araclar { get; }
     public IHesapKayitlari Hesaplar { get; }
+    public IIlanKayitlari Ilanlar { get; }
     public IAyarKayitlari Ayarlar { get; }
 
     public Veritabani(string dosyaYolu)
@@ -19,6 +20,7 @@ public class Veritabani
         Kur();
         Araclar = new AracKayitlari(Ac);
         Hesaplar = new HesapKayitlari(Ac);
+        Ilanlar = new IlanKayitlari(Ac);
         Ayarlar = new AyarKayitlari(Ac);
     }
 

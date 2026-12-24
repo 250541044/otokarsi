@@ -10,8 +10,15 @@ public class AracDeposu
     public static string KaynakKlasoru => Path.Combine(AppContext.BaseDirectory, "Kaynak");
 
     private readonly List<Arac> _araclar;
+    private readonly Dictionary<int, Arac> _numarayla;
 
-    public AracDeposu(IEnumerable<Arac> araclar) => _araclar = araclar.ToList();
+    public AracDeposu(IEnumerable<Arac> araclar)
+    {
+        _araclar = araclar.ToList();
+        _numarayla = _araclar.ToDictionary(a => a.Id);
+    }
+
+    public Arac? Bul(int id) => _numarayla.GetValueOrDefault(id);
 
     public IReadOnlyList<Arac> Hepsi => _araclar;
 
@@ -24,6 +31,7 @@ public class AracDeposu
     }
 
     public List<string> Markalar() => Secenekler(a => [a.Marka]);
+    public List<string> Modeller(string marka) => _araclar.Where(a => a.Marka == marka).Select(a => a.Model).Distinct().ToList();
     public List<string> Ulkeler() => Secenekler(a => [a.Ulke]);
     public List<string> Kasalar() => Secenekler(a => [a.Kasa]);
     public List<string> Yakitlar() => Secenekler(a => a.Yakitlar);
@@ -35,6 +43,7 @@ public class AracDeposu
 
         var sonuc = _araclar.Where(a =>
             (string.IsNullOrEmpty(f.Marka) || a.Marka == f.Marka) &&
+            (string.IsNullOrEmpty(f.Model) || a.Model == f.Model) &&
             (f.Ulkeler.Count == 0 || f.Ulkeler.Contains(a.Ulke)) &&
             (f.Kasalar.Count == 0 || f.Kasalar.Contains(a.Kasa)) &&
             (f.Yakitlar.Count == 0 || a.Yakitlar.Any(f.Yakitlar.Contains)) &&

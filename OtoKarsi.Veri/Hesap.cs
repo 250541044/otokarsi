@@ -69,5 +69,7 @@ public class YoneticiHesabi : Hesap
     public override bool AraclariYonetebilir => true;
 }
 
-/// <summary>Kullanıcıya olduğu gibi gösterilebilecek hesap hatası.</summary>
-public class HesapHatasi(string mesaj) : Exception(mesaj);
+/// <summary>Kullanıcıya olduğu gibi gösterilebilecek hata.</summary>
+public class KayitHatasi(string mesaj) : Exception(mesaj);
+
+public class HesapHatasi(string mesaj) : KayitHatasi(mesaj);
