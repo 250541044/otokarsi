@@ -12,6 +12,7 @@ public static class Uygulama
     public static YerelVeritabani Yerel { get; private set; } = null!;
     public static AracDeposu Araclar { get; private set; } = null!;
     public static Hesap? Hesap { get; private set; }
+    public static IHavaDurumu HavaDurumu { get; set; } = new OpenMeteo();
 
     public static event Action? AraclarDegisti;
     public static event Action? KarsilastirmaDegisti;

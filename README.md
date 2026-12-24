@@ -11,6 +11,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Markalar:** 40 markanın sayfası ve modelleri
 - **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer
 - **İlanlar:** onaylı kurumlar ilan verir; rent a car yalnızca kiralar, galeri satar ve kiralar. Marka ve model listeden seçilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
+- **Şehrine göre öneri:** 81 ilin canlı hava durumu, yedi günlük tahmini ve son iki yılın iklim verisine göre araç önerisi
 - **Yönetim:** yönetici için araç ekleme, düzenleme, silme ve kurum başvuruları
 - **Ortak veritabanı:** hesaplar ve ilanlar internetteki PostgreSQL veritabanında tutulabilir; internet yoksa program bilgisayardaki kayıtlarla açılır
 - Gece ve gündüz modu
@@ -27,7 +28,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 
 - [x] Kurumların ilan verebilmesi
 - [ ] Yapay zeka ile bütçeye ve ilanlara göre araç önerisi (Google Gemini)
-- [ ] Şehrin gerçek hava durumuna göre öneri
+- [x] Şehrin gerçek hava durumuna göre öneri
 - [ ] Haritada araç kiralama yerleri
 - [ ] Türkçe ve İngilizce dil seçeneği
 
@@ -84,6 +85,7 @@ erDiagram
 
 - Fiyatlar ve teknik değerler **örnektir**, gerçek satış bilgisi değildir.
 - Araç fotoğrafları Wikimedia Commons'tandır. Her fotoğrafın sahibi ve lisansı kartında yazar.
+- Hava durumu ve iklim verisi [Open-Meteo.com](https://open-meteo.com) servisinden gelir (CC BY 4.0). Yalnızca seçilen ilin koordinatı gönderilir.
 - Şehir fotoğrafları Unsplash, videolar Pexels'tendir.
 - Marka adları ve logolar sahiplerine aittir. Bu proje markalarla bağlantılı değildir.
 
