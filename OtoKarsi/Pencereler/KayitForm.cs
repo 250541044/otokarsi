@@ -7,44 +7,36 @@ namespace OtoKarsi.Pencereler;
 /// <summary>Yeni kullanıcı ya da kurum hesabı açar.</summary>
 public class KayitForm : HesapFormu
 {
-    private readonly RadioGroup _tur = new() { Height = 34 };
     private readonly TextEdit _adSoyad = new(), _unvan = new(), _telefon = new(), _ad = new();
     private readonly ComboBoxEdit _sehir = new();
     private readonly TextEdit _sifre = SifreKutusu(), _tekrar = SifreKutusu();
-    private readonly LabelControl _bilgi = new() { Text = " " };
     private readonly LayoutControlItem _kisiAlani;
     private readonly LayoutControlItem[] _kurumAlanlari;
 
-    private bool Kurum => _tur.SelectedIndex == 1;
+    private bool Kurum => Tur == HesapTuru.Kurum;
 
-    public KayitForm() : base("Üye ol", "Üye ol")
+    public KayitForm(HesapTuru tur = HesapTuru.Kullanici) : base("Üye ol", "Üye ol", HesapTuru.Kullanici, HesapTuru.Kurum)
     {
-        _tur.Properties.Items.AddRange([new RadioGroupItem(0, "Kullanıcı"), new RadioGroupItem(1, "Kurum")]);
-        _tur.Properties.BorderStyle = BorderStyles.NoBorder;
-        _tur.SelectedIndex = 0;
         _sehir.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
         _sehir.Properties.DropDownRows = 12;
         _sehir.Properties.Items.AddRange(Iller.Hepsi.ToArray());
         _telefon.Properties.MaskSettings.Configure<DevExpress.XtraEditors.Mask.MaskSettings.Simple>(m => m.MaskExpression = "0000 000 00 00");
 
-        Satir(_tur, 40);
-        Satir(_bilgi, 26);
         _kisiAlani = Alan("Ad soyad", _adSoyad);
         _kurumAlanlari = [Alan("Kurum adı", _unvan), Alan("Telefon", _telefon), Alan("Şehir", _sehir)];
         Alan("Kullanıcı adı", _ad);
         Alan("Şifre", _sifre);
         Alan("Şifre (tekrar)", _tekrar);
-        Bitir();
-
-        _tur.SelectedIndexChanged += (_, _) => TuruUygula();
-        TuruUygula();
+        Bitir(tur, 6);
     }
 
-    private void TuruUygula()
+    protected override void TurDegisti()
     {
+        base.TurDegisti();
+        HatalariTemizle();
         Goster(!Kurum, _kisiAlani);
         Goster(Kurum, _kurumAlanlari);
-        _bilgi.Text = Kurum ? "Yönetici onaylayınca ilan verebilirsin." : "Araçları kendi hesabınla ara ve karşılaştır.";
+        Aciklama(Kurum ? "Yönetici onaylayınca ilan verebilirsin." : "Araçları kendi hesabınla ara ve karşılaştır.");
     }
 
     protected override Hesap? HesabiAl()
@@ -76,11 +68,11 @@ public class YoneticiKurForm : HesapFormu
 
     public YoneticiKurForm() : base("Yönetici hesabı oluştur", "Hesabı oluştur")
     {
-        Satir(new LabelControl { Text = "Araçları ve kurumları yönetmek için bir yönetici hesabı gerekiyor.\r\nŞifreni unutma, programdan sıfırlanamaz." }, 48);
+        Aciklama("Araçları ve kurumları bu hesapla yöneteceksin. Şifreni unutma, programdan sıfırlanamaz.");
         Alan("Kullanıcı adı", _ad);
         Alan("Şifre", _sifre);
         Alan("Şifre (tekrar)", _tekrar);
-        Bitir();
+        Bitir(HesapTuru.Yonetici, 3, 126);
     }
 
     protected override Hesap? HesabiAl()

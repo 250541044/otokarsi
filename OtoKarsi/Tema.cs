@@ -79,8 +79,8 @@ public static class Tema
     /// <summary>Penceredeki asıl işi yapan düğme: altın zemin, siyah yazı.</summary>
     public static void AnaDugme(SimpleButton dugme, string yazi)
     {
-        // Hazır düğme biçimi yazı rengini kendisi seçip beyaz yapıyor; düz biçim bizim rengimizi kullanır
-        dugme.ButtonStyle = BorderStyles.UltraFlat;
+        // Hazır düğme biçimi yazı rengini kendisi seçip beyaz yapıyor; çerçevesiz biçim bizim rengimizi kullanır
+        dugme.ButtonStyle = BorderStyles.NoBorder;
         dugme.Appearance.BackColor = Altin;
         dugme.AppearanceHovered.BackColor = ColorTranslator.FromHtml("#E6C45C");
         dugme.AppearancePressed.BackColor = ColorTranslator.FromHtml("#B8962E");

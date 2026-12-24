@@ -1,0 +1,41 @@
+<UserControl x:Class="OtoKarsi.Vitrin.HesapBasligi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Zemin}">
+  <UserControl.Resources>
+    <Style x:Key="TurDugme" TargetType="RadioButton" BasedOn="{StaticResource DugmeTemel}">
+      <Setter Property="GroupName" Value="HesapTuru"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Kutu" Background="{TemplateBinding Background}" CornerRadius="8">
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Width="17" Height="17" Stretch="Uniform" Margin="0,0,8,0"/>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <MultiTrigger>
+                <MultiTrigger.Conditions><Condition Property="IsMouseOver" Value="True"/><Condition Property="IsChecked" Value="False"/></MultiTrigger.Conditions>
+                <Setter TargetName="Kutu" Property="Background" Value="{DynamicResource Yuzey3}"/>
+              </MultiTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter Property="Background" Value="{DynamicResource Vurgu}"/>
+          <Setter Property="Foreground" Value="{DynamicResource Siyah}"/>
+          <Setter Property="FontWeight" Value="SemiBold"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+  </UserControl.Resources>
+  <StackPanel Margin="32,28,32,0">
+    <TextBlock x:Name="Baslik" Style="{StaticResource Baslik}" FontSize="28"/>
+    <Border x:Name="Secici" Height="50" Margin="0,16,0,0" Padding="4" CornerRadius="11" Background="{DynamicResource Yuzey}" BorderBrush="{DynamicResource Cizgi4}" BorderThickness="1">
+      <UniformGrid x:Name="Turler" Rows="1"/>
+    </Border>
+    <TextBlock x:Name="Aciklama" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource Metin3}" Margin="0,12,0,0"/>
+  </StackPanel>
+</UserControl>

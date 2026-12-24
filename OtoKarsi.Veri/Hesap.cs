@@ -2,6 +2,17 @@ using System.Security.Cryptography;
 
 namespace OtoKarsi.Veri;
 
+public enum HesapTuru { Kullanici, Kurum, Yonetici }
+
+public static class HesapTurleri
+{
+    /// <summary>Ekranda görünen adı.</summary>
+    public static string Ad(this HesapTuru tur) => tur switch
+    {
+        HesapTuru.Kurum => "Kurum", HesapTuru.Yonetici => "Yönetici", _ => "Kullanıcı"
+    };
+}
+
 /// <summary>Programa giriş yapan herkesin ortak özellikleri. Neye izni olduğunu her hesap türü kendisi söyler.</summary>
 public abstract class Hesap
 {
@@ -19,6 +30,8 @@ public abstract class Hesap
     // Şifrenin kendisi saklanmaz, yalnızca tuzlanmış özeti (PBKDF2) saklanır
     internal byte[] Tuz { get; private set; } = [];
     internal byte[] Ozet { get; private set; } = [];
+
+    public abstract HesapTuru Tur { get; }
 
     /// <summary>Menüde ve ilanlarda görünen ad.</summary>
     public abstract string GorunenAd { get; }
@@ -48,6 +61,7 @@ public abstract class Hesap
 public class KullaniciHesabi : Hesap
 {
     public string AdSoyad { get; set; } = "";
+    public override HesapTuru Tur => HesapTuru.Kullanici;
     public override string GorunenAd => AdSoyad;
 }
 
@@ -58,6 +72,7 @@ public class KurumHesabi : Hesap
     public string Telefon { get; set; } = "";
     public string Sehir { get; set; } = "";
     public bool Onayli { get; set; }
+    public override HesapTuru Tur => HesapTuru.Kurum;
     public override string GorunenAd => Unvan;
     public override bool IlanVerebilir => Onayli;
 }
@@ -65,6 +80,7 @@ public class KurumHesabi : Hesap
 /// <summary>Araç listesini ve kurum başvurularını yönetir.</summary>
 public class YoneticiHesabi : Hesap
 {
+    public override HesapTuru Tur => HesapTuru.Yonetici;
     public override string GorunenAd => KullaniciAdi;
     public override bool AraclariYonetebilir => true;
 }
