@@ -1,0 +1,69 @@
+<UserControl x:Class="OtoKarsi.Vitrin.MarkaSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:OtoKarsi.Vitrin" Background="{DynamicResource Zemin}">
+  <ScrollViewer x:Name="Kaydirma" VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel>
+
+      <!-- Şehir fotoğrafı, parlayan logo, dalgalanan bayrak -->
+      <Border BorderBrush="{DynamicResource Cizgi}" BorderThickness="0,0,0,1">
+        <Grid Height="600">
+          <v:KapakFoto x:Name="SehirFotosu"/>
+          <Rectangle Fill="{DynamicResource PerdeAlt}"/>
+          <Rectangle Fill="{DynamicResource PerdeSol}"/>
+          <Grid MaxWidth="1336" Margin="32,28">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+              <Button Style="{StaticResource YaziDugme}" FontSize="13" Content="Ana sayfa" Click="AnaSayfa_Click"/>
+              <TextBlock FontSize="13" Foreground="{DynamicResource Metin2}" Text="  /  "/>
+              <Button Style="{StaticResource YaziDugme}" FontSize="13" Content="Markalar" Click="Markalar_Click"/>
+              <TextBlock x:Name="Konum" FontSize="13" Foreground="{DynamicResource Metin2}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Grid Width="236" Height="236">
+                <Ellipse Fill="{DynamicResource Vurgu}" Margin="4">
+                  <Ellipse.Effect><DropShadowEffect x:Name="Hale" Color="#D4AF37" ShadowDepth="0" BlurRadius="60" Opacity="1"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse Fill="White" Stroke="{DynamicResource Vurgu}" StrokeThickness="5"/>
+                <Image x:Name="Logo" Width="150" Height="150" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <Grid Margin="5">
+                  <Grid.Clip><EllipseGeometry Center="113,113" RadiusX="113" RadiusY="113"/></Grid.Clip>
+                  <Rectangle x:Name="Isilti" Width="78" Height="380" Margin="0,-80" HorizontalAlignment="Left" RenderTransformOrigin=".5,.5" Visibility="Collapsed">
+                    <Rectangle.Fill>
+                      <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#00FFFFFF"/><GradientStop Color="#E0FFFAE6" Offset=".5"/><GradientStop Color="#00FFFFFF" Offset="1"/>
+                      </LinearGradientBrush>
+                    </Rectangle.Fill>
+                    <Rectangle.RenderTransform><TransformGroup><RotateTransform Angle="24"/><TranslateTransform x:Name="IsiltiKayma" X="-160"/></TransformGroup></Rectangle.RenderTransform>
+                  </Rectangle>
+                </Grid>
+              </Grid>
+              <StackPanel VerticalAlignment="Center" Margin="44,0,0,0">
+                <TextBlock x:Name="Ad" Style="{StaticResource Baslik}" FontSize="78" LineHeight="88" LineStackingStrategy="BlockLineHeight" TextWrapping="NoWrap"/>
+                <TextBlock FontSize="19" Foreground="{DynamicResource Metin}" Margin="4,10,0,0"><Run x:Name="Sehir"/><Run x:Name="Ulke" Foreground="{DynamicResource VurguYazi}" FontWeight="SemiBold"/></TextBlock>
+                <TextBlock x:Name="Kurulus" FontSize="15" Foreground="{DynamicResource Metin2}" Margin="4,6,0,0"/>
+              </StackPanel>
+            </StackPanel>
+            <v:DalgaliBayrak x:Name="Bayrak" Width="400" Height="310" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <v:DalgaliBayrak.RenderTransform><SkewTransform AngleY="-2" CenterX="200"/></v:DalgaliBayrak.RenderTransform>
+            </v:DalgaliBayrak>
+          </Grid>
+          <TextBlock x:Name="Kunye" FontSize="11" Foreground="{DynamicResource Soluk}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,12"/>
+        </Grid>
+      </Border>
+
+      <StackPanel MaxWidth="1356" Margin="22,44,22,70">
+        <DockPanel Margin="10,0,10,18">
+          <ItemsControl x:Name="Kasalar" DockPanel.Dock="Right">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate><RadioButton Style="{StaticResource Cip}" GroupName="Kasa" Content="{Binding Ad}" IsChecked="{Binding Secili, Mode=OneTime}" Click="Kasa_Click"/></DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Style="{StaticResource Baslik}" FontSize="34" Text="Modeller"/>
+        </DockPanel>
+        <ItemsControl x:Name="Modeller" ItemTemplate="{StaticResource AracKarti}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Loaded="Izgara_Loaded" SizeChanged="Izgara_SizeChanged"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        </ItemsControl>
+        <TextBlock Margin="10,22,0,0" FontSize="12" Foreground="{DynamicResource Soluk}" Text="Fotoğraflar Wikimedia Commons'tan. Fiyat ve teknik değerler örnektir."/>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,201 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using OtoKarsi.Veri;
+
+namespace OtoKarsi.Vitrin;
+
+/// <summary>Karşılama sayfası: video, arama, ülkelere göre markalar, şehre göre öneri, kayan araç şeridi.</summary>
+public partial class AnaSayfa : UserControl
+{
+    private record UlkeSekmesi(UlkeGrubu Grup, ImageSource? Bayrak, bool Secili);
+    private record MarkaKutusu(Marka Marka, ImageSource? Logo);
+    private record OneriSatiri(string Sira, Arac Arac, string Neden);
+
+    private const double KartGenisligi = 330;
+
+    private static readonly Dictionary<Iklim, string> Simgeler = new()
+    {
+        [Iklim.SertKis] = "M12,2 V22 M3.3,7 L20.7,17 M20.7,7 L3.3,17 M9,3.5 L12,6 L15,3.5 M9,20.5 L12,18 L15,20.5",
+        [Iklim.Sicak] = "M12,7.5 A4.5,4.5 0 1 1 11.99,7.5 M12,2 v2.5 M12,19.5 V22 M2,12 h2.5 M19.5,12 H22 M4.9,4.9 l1.8,1.8 M17.3,17.3 l1.8,1.8 M4.9,19.1 l1.8,-1.8 M17.3,6.7 l1.8,-1.8",
+        [Iklim.BuyukSehir] = "M3,21 H21 M5,21 V9 H11 V21 M11,21 V4 H19 V21 M7.5,13 h1 M7.5,17 h1 M14,8 h2 M14,12 h2 M14,16 h2",
+        [Iklim.Yagisli] = "M7,15 A4.5,4.5 0 0 1 7.5,6 A6,6 0 0 1 18.5,8 A3.6,3.6 0 0 1 18,15 Z M8,18 l-1,3 M12.5,18 l-1,3 M17,18 l-1,3"
+    };
+
+    private readonly FrameworkElement[] _bolumler;
+    private AnimationClock? _seritSaati;
+    private bool _geceVideosu, _videoHazir;
+
+    public event Action<string>? AramaIstendi;
+    public event Action<string>? MarkaIstendi;
+    public event Action<int>? KarsilastirIstendi;
+
+    public AnaSayfa()
+    {
+        InitializeComponent();
+        VitrinTema.Bagla(this);
+        _bolumler = [MarkaBolumu, SehirBolumu, SeritBolumu, AiBolumu];
+        if (VitrinTema.Hareketli) foreach (var b in _bolumler) b.Opacity = 0; // ekrana girince belirir
+
+        Ulkeler.ItemsSource = MarkaListesi.Gruplar.Select(g => new UlkeSekmesi(g, FotoYukle.Ac(MarkaListesi.BayrakYolu(g.Kod), 60), g.Kod == "jp")).ToList();
+        GrubuGoster(MarkaListesi.Gruplar[0]);
+        Sehir.ItemsSource = SehirOnerisi.Sehirler.Keys;
+        Sehir.SelectedItem = "Kars";
+        AraclariYenile();
+        NoktalariOynat();
+
+        TemaDegisti();
+        IsVisibleChanged += (_, _) => VideoyuAyarla();
+    }
+
+    /// <summary>Araç eklenip silinince şerit ve öneriler yenilenir.</summary>
+    public void AraclariYenile()
+    {
+        var kartlar = Uygulama.Araclar.Hepsi.DistinctBy(a => a.Marka).Where(a => a.Resim != "")
+            .Select(a => new AracKarti(a, true, id => KarsilastirIstendi?.Invoke(id)) { FotoYuksekligi = 190, FotoPiksel = 520 }).ToList();
+        // Aynı şerit iki kez yan yana durur; ilki tamamen kayınca başa dönülür ve geçiş belli olmaz
+        foreach (var serit in new[] { Serit1, Serit2 })
+        {
+            serit.ItemTemplate = (DataTemplate)FindResource("AracKarti");
+            serit.ItemContainerStyle ??= new Style(typeof(ContentPresenter)) { Setters = { new Setter(WidthProperty, KartGenisligi) } };
+            serit.ItemsSource = kartlar;
+        }
+        OnerileriYenile();
+
+        if (!VitrinTema.Hareketli || kartlar.Count == 0) return;
+        var genislik = kartlar.Count * KartGenisligi;
+        var kayma = new DoubleAnimation(0, -genislik, TimeSpan.FromSeconds(genislik / 45)) { RepeatBehavior = RepeatBehavior.Forever };
+        _seritSaati = kayma.CreateClock();
+        SeritKayma.ApplyAnimationClock(TranslateTransform.XProperty, _seritSaati);
+    }
+
+    public void KarsilastirmayiYenile()
+    {
+        foreach (var kart in Serit1.Items.OfType<AracKarti>()) kart.DugmeyiYenile();
+    }
+
+    public void TemaDegisti()
+    {
+        VideoKunyesi.Text = Renkler.Gece ? "Video: Nelemson G · Pexels · Tokyo" : "Video: Mohith Reddy · Pexels · Japonya";
+        Kapak.Source = Renkler.Gece ? FotoYukle.Ac(VideoYolu("gece.jpg")) : null;
+        VideoyuAyarla();
+    }
+
+    public void BasaDon() => Kaydirma.ScrollToTop();
+
+    public void MarkalaraGit()
+    {
+        UpdateLayout();
+        Belir(MarkaBolumu);
+        Kaydirma.ScrollToVerticalOffset(MarkaBolumu.TranslatePoint(new Point(0, Kaydirma.VerticalOffset), Kaydirma).Y - 32);
+    }
+
+    /// <summary>Bütün bölümleri beklemeden gösterir (ekran görüntüsü almak için).</summary>
+    public void HepsiniGoster()
+    {
+        foreach (var b in _bolumler)
+        {
+            b.BeginAnimation(OpacityProperty, null);
+            b.Opacity = 1;
+            b.RenderTransform = Transform.Identity;
+        }
+    }
+
+    // ---------- Video ----------
+
+    private static string VideoYolu(string dosya) => Path.Combine(AracDeposu.KaynakKlasoru, "Video", dosya);
+
+    /// <summary>Sayfa görünürken temaya uygun videoyu oynatır, gizlenince durdurur.</summary>
+    private void VideoyuAyarla()
+    {
+        if (!IsVisible || !VitrinTema.Hareketli)
+        {
+            if (_videoHazir) Video.Pause();
+            return;
+        }
+        if (!_videoHazir || _geceVideosu != Renkler.Gece)
+        {
+            _videoHazir = true;
+            _geceVideosu = Renkler.Gece;
+            Video.Source = new Uri(VideoYolu(Renkler.Gece ? "gece.mp4" : "gunduz.mp4"));
+        }
+        Video.Play();
+    }
+
+    private void Video_MediaEnded(object gonderen, RoutedEventArgs e)
+    {
+        Video.Position = TimeSpan.Zero;
+        Video.Play();
+    }
+
+    // ---------- Arama ----------
+
+    private void Ara_Click(object gonderen, RoutedEventArgs e) => AramaIstendi?.Invoke(Arama.Text);
+    private void Hepsi_Click(object gonderen, RoutedEventArgs e) => AramaIstendi?.Invoke("");
+    private void Arama_TextChanged(object gonderen, TextChangedEventArgs e) => Ipucu.Visibility = Arama.Text == "" ? Visibility.Visible : Visibility.Hidden;
+
+    private void Arama_KeyDown(object gonderen, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter) AramaIstendi?.Invoke(Arama.Text);
+    }
+
+    // ---------- Markalar ve şehir ----------
+
+    private void Ulke_Click(object gonderen, RoutedEventArgs e) => GrubuGoster(((UlkeSekmesi)((FrameworkElement)gonderen).DataContext).Grup);
+
+    private void GrubuGoster(UlkeGrubu grup)
+    {
+        GrupBasligi.Text = grup.Baslik;
+        Markalar.ItemsSource = MarkaListesi.Hepsi.Where(m => m.Grup == grup.Kod).Select(m => new MarkaKutusu(m, FotoYukle.Ac(m.LogoYolu, 160))).ToList();
+    }
+
+    private void Marka_Click(object gonderen, RoutedEventArgs e) => MarkaIstendi?.Invoke(((MarkaKutusu)((FrameworkElement)gonderen).DataContext).Marka.Ad);
+    private void Oneri_Click(object gonderen, RoutedEventArgs e) => AramaIstendi?.Invoke(((OneriSatiri)((FrameworkElement)gonderen).DataContext).Arac.TamAd);
+    private void Sehir_SelectionChanged(object gonderen, SelectionChangedEventArgs e) => OnerileriYenile();
+
+    private void OnerileriYenile()
+    {
+        if (Sehir.SelectedItem is not string sehir) return;
+        var profil = SehirOnerisi.ProfilGetir(sehir);
+        SehirAdi.Text = $"{sehir} · genel iklim";
+        IklimBasligi.Text = profil.Baslik;
+        IklimEtiketi.Text = profil.Etiket;
+        IklimSimgesi.Data = Geometry.Parse(Simgeler[SehirOnerisi.Sehirler[sehir]]);
+        Oneriler.ItemsSource = SehirOnerisi.Oner(sehir, Uygulama.Araclar.Hepsi)
+            .Select((a, i) => new OneriSatiri($"0{i + 1}", a, $"{profil.Neden} · {a.YakitMetni}")).ToList();
+    }
+
+    // ---------- Hareketler ----------
+
+    private void Serit_MouseEnter(object gonderen, MouseEventArgs e) => _seritSaati?.Controller?.Pause();
+    private void Serit_MouseLeave(object gonderen, MouseEventArgs e) => _seritSaati?.Controller?.Resume();
+
+    private void Kaydirma_ScrollChanged(object gonderen, ScrollChangedEventArgs e)
+    {
+        if (_bolumler is null) return;
+        foreach (var b in _bolumler)
+            if (b.Opacity == 0 && b.TranslatePoint(new Point(), Kaydirma).Y < Kaydirma.ViewportHeight - 60) Belir(b);
+    }
+
+    private static void Belir(FrameworkElement bolum)
+    {
+        if (bolum.Opacity > 0) return;
+        var yumusak = new CubicEase { EasingMode = EasingMode.EaseOut };
+        var kayma = new TranslateTransform();
+        bolum.RenderTransform = kayma;
+        kayma.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(48, 0, TimeSpan.FromSeconds(.6)) { EasingFunction = yumusak });
+        bolum.BeginAnimation(OpacityProperty, new DoubleAnimation(.01, 1, TimeSpan.FromSeconds(.6)) { EasingFunction = yumusak });
+    }
+
+    private void NoktalariOynat()
+    {
+        if (!VitrinTema.Hareketli) return;
+        for (var i = 0; i < Noktalar.Children.Count; i++)
+        {
+            var yanSon = new DoubleAnimation(.25, 1, TimeSpan.FromSeconds(.6)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, BeginTime = TimeSpan.FromSeconds(i * .2) };
+            Noktalar.Children[i].BeginAnimation(OpacityProperty, yanSon);
+        }
+    }
+}

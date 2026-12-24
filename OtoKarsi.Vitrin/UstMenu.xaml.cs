@@ -1,0 +1,39 @@
+using System.Windows;
+using System.Windows.Controls;
+using OtoKarsi.Veri;
+
+namespace OtoKarsi.Vitrin;
+
+public enum Sayfa { Ana, Arama, Markalar, Karsilastirma, Yonetim }
+
+public partial class UstMenu : UserControl
+{
+    public event Action<Sayfa>? SayfaSecildi;
+    public event Action<bool>? TemaSecildi;
+    public event Action? GirisTiklandi;
+
+    public UstMenu()
+    {
+        InitializeComponent();
+        VitrinTema.Bagla(this);
+    }
+
+    /// <summary>Açık sayfayı, karşılaştırma sayısını, temayı ve giriş durumunu menüye yansıtır.</summary>
+    public void Yenile(Sayfa acik)
+    {
+        Arama.IsChecked = acik == Sayfa.Arama;
+        Markalar.IsChecked = acik == Sayfa.Markalar;
+        Karsilastirma.IsChecked = acik == Sayfa.Karsilastirma;
+        Yonetim.IsChecked = acik == Sayfa.Yonetim;
+        var sayi = Uygulama.Karsilastirma.Count;
+        Karsilastirma.Content = sayi == 0 ? "Karşılaştır" : $"Karşılaştır ({sayi})";
+        Gece.IsChecked = Renkler.Gece;
+        Gunduz.IsChecked = !Renkler.Gece;
+        Giris.Content = Uygulama.Kullanici is null ? "Giriş yap" : $"Çıkış yap ({Uygulama.Kullanici})";
+    }
+
+    private void Logo_Click(object gonderen, RoutedEventArgs e) => SayfaSecildi?.Invoke(Sayfa.Ana);
+    private void Sayfa_Click(object gonderen, RoutedEventArgs e) => SayfaSecildi?.Invoke(Enum.Parse<Sayfa>(((RadioButton)gonderen).Name));
+    private void Tema_Click(object gonderen, RoutedEventArgs e) => TemaSecildi?.Invoke(gonderen == Gece);
+    private void Giris_Click(object gonderen, RoutedEventArgs e) => GirisTiklandi?.Invoke();
+}
