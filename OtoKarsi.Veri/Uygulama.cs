@@ -6,20 +6,36 @@ public static class Uygulama
     public const int EnFazlaKarsilastirma = 3;
     private static readonly List<int> _karsilastirma = [];
 
+    /// <summary>Araçların, hesapların ve ilanların okunduğu veritabanı: ortak ya da yerel.</summary>
     public static Veritabani Db { get; private set; } = null!;
+    /// <summary>Bu bilgisayarın dosyası. Tema gibi kişisel ayarlar her zaman buradadır.</summary>
+    public static YerelVeritabani Yerel { get; private set; } = null!;
     public static AracDeposu Araclar { get; private set; } = null!;
     public static Hesap? Hesap { get; private set; }
 
     public static event Action? AraclarDegisti;
     public static event Action? KarsilastirmaDegisti;
     public static event Action? HesapDegisti;
+    public static event Action? VeritabaniDegisti;
 
     public static IReadOnlyList<int> Karsilastirma => _karsilastirma;
 
     public static void Baslat(string veritabaniYolu)
     {
-        Db = new Veritabani(veritabaniYolu);
+        Db = Yerel = new YerelVeritabani(veritabaniYolu);
         Araclar = new AracDeposu(Db.Araclar.Hepsi());
+    }
+
+    /// <summary>Kayıtların okunduğu yeri değiştirir. Numaralar öbür veritabanında başka kayıtları gösterdiği için hesap ve karşılaştırma sıfırlanır.</summary>
+    public static void VeritabaniniDegistir(Veritabani yeni)
+    {
+        var araclar = new AracDeposu(yeni.Araclar.Hepsi()); // okunamazsa hiçbir şey değişmesin
+        HesapAyarla(null);
+        KarsilastirmaAyarla([]);
+        Db = yeni;
+        Araclar = araclar;
+        AraclarDegisti?.Invoke();
+        VeritabaniDegisti?.Invoke();
     }
 
     public static void AraclariYenile()

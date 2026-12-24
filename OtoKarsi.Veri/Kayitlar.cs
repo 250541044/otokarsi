@@ -33,15 +33,30 @@ public abstract class Kayitlar(Func<OtoKarsiBaglami> ac)
 {
     protected T Oku<T>(Func<OtoKarsiBaglami, T> is_)
     {
-        using var db = ac();
-        return is_(db);
+        try { return Dene(is_); }
+        catch (Exception hata) when (BaglantiHatasi.Cevir(hata) is not null) { } // uzun süre boş duran bağlantı kopmuş olabilir, bir kez daha denenir
+        try { return Dene(is_); }
+        catch (Exception hata) when (BaglantiHatasi.Cevir(hata) is { } anlasilir) { throw anlasilir; }
     }
 
+    /// <summary>Okumanın tersine yeniden denenmez: ilk deneme yazılmış olabilir, kayıt iki kez eklenmesin.</summary>
     protected void Yaz(Action<OtoKarsiBaglami> is_)
     {
+        try
+        {
+            Dene(db =>
+            {
+                is_(db);
+                return db.SaveChanges();
+            });
+        }
+        catch (Exception hata) when (BaglantiHatasi.Cevir(hata) is { } anlasilir) { throw anlasilir; }
+    }
+
+    private T Dene<T>(Func<OtoKarsiBaglami, T> is_)
+    {
         using var db = ac();
-        is_(db);
-        db.SaveChanges();
+        return is_(db);
     }
 }
 

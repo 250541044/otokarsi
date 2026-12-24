@@ -34,6 +34,8 @@ public class AnaForm : XtraForm
         _menu.SayfaSecildi += SayfayiAc;
         _menu.TemaSecildi += TemaSec;
         _menu.GirisTiklandi += GirisCikis;
+        _menu.BaglantiIstendi += YenidenBaglan;
+        _menu.OrtakBekleniyor = () => GizliAyar.Oku(GizliAyar.OrtakBaglanti) is not null;
         _ana.AramaIstendi += AramayiAc;
         _ana.MarkaIstendi += MarkayiAc;
         _ana.KarsilastirIstendi += KarsilastirmayaEkle;
@@ -43,6 +45,7 @@ public class AnaForm : XtraForm
         Uygulama.AraclarDegisti += AraclarDegisti;
         Uygulama.KarsilastirmaDegisti += KarsilastirmaDegisti;
         Uygulama.HesapDegisti += HesapDegisti;
+        Uygulama.VeritabaniDegisti += VeritabaniDegisti;
         AnaSayfayiAc();
     }
 
@@ -53,6 +56,7 @@ public class AnaForm : XtraForm
             Uygulama.AraclarDegisti -= AraclarDegisti;
             Uygulama.KarsilastirmaDegisti -= KarsilastirmaDegisti;
             Uygulama.HesapDegisti -= HesapDegisti;
+            Uygulama.VeritabaniDegisti -= VeritabaniDegisti;
         }
         base.Dispose(disposing);
     }
@@ -159,6 +163,14 @@ public class AnaForm : XtraForm
         _menu.Yenile(_acik);
     }
 
+    /// <summary>Menüdeki "Çevrimdışı" yazısına basılınca ortak veritabanını yeniden dener.</summary>
+    private async void YenidenBaglan()
+    {
+        if (GizliAyar.Oku(GizliAyar.OrtakBaglanti) is not { } baglanti) return;
+        try { Uygulama.VeritabaniniDegistir(await Task.Run(() => new OrtakVeritabani(baglanti))); }
+        catch (BaglantiHatasi hata) { XtraMessageBox.Show(this, hata.Message, "Ortak veritabanı", MessageBoxButtons.OK, MessageBoxIcon.Information); }
+    }
+
     private void GirisCikis()
     {
         if (Uygulama.Hesap is not null)
@@ -177,6 +189,12 @@ public class AnaForm : XtraForm
         // Çıkış yapılınca yönetim ekranı açık kalmasın
         if (Uygulama.Hesap is null && _acik == Sayfa.Yonetim) AnaSayfayiAc();
         else _menu.Yenile(_acik);
+    }
+
+    private void VeritabaniDegisti()
+    {
+        Resimler.IlanlariUnut();
+        _menu.Yenile(_acik);
     }
 
     private void KarsilastirmaDegisti()

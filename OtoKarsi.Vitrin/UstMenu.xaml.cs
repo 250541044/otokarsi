@@ -11,6 +11,10 @@ public partial class UstMenu : UserControl
     public event Action<Sayfa>? SayfaSecildi;
     public event Action<bool>? TemaSecildi;
     public event Action? GirisTiklandi;
+    public event Action? BaglantiIstendi;
+
+    /// <summary>Bu bilgisayar ortak veritabanına bağlanacak biçimde ayarlı mı?</summary>
+    public Func<bool> OrtakBekleniyor { get; set; } = () => false;
 
     public UstMenu()
     {
@@ -33,6 +37,7 @@ public partial class UstMenu : UserControl
         Giris.Content = Uygulama.Hesap is null ? "Giriş yap" : "Çıkış yap";
         HesapAdi.Text = Uygulama.Hesap?.GorunenAd ?? "";
         HesapAdi.Visibility = Uygulama.Hesap is null ? Visibility.Collapsed : Visibility.Visible;
+        Cevrimdisi.Visibility = !Uygulama.Db.Ortak && OrtakBekleniyor() ? Visibility.Visible : Visibility.Collapsed;
         // Kullanıcı ve kurum hesapları yönetim sayfasını görmez
         Yonetim.Visibility = Uygulama.Hesap is null or { AraclariYonetebilir: true } ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -40,5 +45,6 @@ public partial class UstMenu : UserControl
     private void Logo_Click(object gonderen, RoutedEventArgs e) => SayfaSecildi?.Invoke(Sayfa.Ana);
     private void Sayfa_Click(object gonderen, RoutedEventArgs e) => SayfaSecildi?.Invoke(Enum.Parse<Sayfa>(((RadioButton)gonderen).Name));
     private void Tema_Click(object gonderen, RoutedEventArgs e) => TemaSecildi?.Invoke(gonderen == Gece);
+    private void Cevrimdisi_Click(object gonderen, RoutedEventArgs e) => BaglantiIstendi?.Invoke();
     private void Giris_Click(object gonderen, RoutedEventArgs e) => GirisTiklandi?.Invoke();
 }

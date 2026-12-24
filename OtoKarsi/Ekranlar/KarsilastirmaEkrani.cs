@@ -27,7 +27,7 @@ public class KarsilastirmaEkrani : XtraUserControl
     {
         var hepsi = Uygulama.Araclar.Hepsi;
         var enUcuz = secilenler.Min(a => a.Fiyat);
-        var ilanlar = Uygulama.Db.Ilanlar.Yayindakiler();
+        var ilanlar = YayindakiIlanlar();
         return
         [
             new(Fiyat, "Fiyat (örnek)", a => $"₺ {a.Fiyat:N0}", a => (double)a.Fiyat, -1),
@@ -56,9 +56,17 @@ public class KarsilastirmaEkrani : XtraUserControl
 
         string IlanMetni(Arac a, IlanTuru tur)
         {
+            if (ilanlar is null) return "Bağlantı yok";
             var uyan = ilanlar.Where(i => i.AracId == a.Id && i.Tur == tur).OrderBy(i => i.Fiyat).ToList();
             return uyan.Count == 0 ? "İlan yok" : $"{uyan.Count} ilan, en ucuzu {uyan[0].FiyatMetni}";
         }
+    }
+
+    /// <summary>İnternet kesilirse null döner, karşılaştırmanın kalanı yine çalışır.</summary>
+    private static List<Ilan>? YayindakiIlanlar()
+    {
+        try { return Uygulama.Db.Ilanlar.Yayindakiler(); }
+        catch (BaglantiHatasi) { return null; }
     }
 
     private readonly AracSutunu[] _sutunlar = Enumerable.Range(0, Uygulama.EnFazlaKarsilastirma).Select(_ => new AracSutunu()).ToArray();

@@ -142,7 +142,7 @@ public abstract class HesapFormu : XtraForm
         {
             if (HesabiAl() is { } hesap && !_hatalar.HasErrors) Tamamla(hesap);
         }
-        catch (HesapHatasi hata) { _mesaj.Text = hata.Message; }
+        catch (KayitHatasi hata) { _mesaj.Text = hata.Message; }
         catch (Exception hata) when (hata is DbException or DbUpdateException) { _mesaj.Text = "Veritabanına ulaşılamadı, biraz sonra yeniden dene."; }
     }
 

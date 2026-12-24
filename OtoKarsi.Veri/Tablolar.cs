@@ -56,6 +56,7 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
 
     protected override void OnModelCreating(ModelBuilder model)
     {
+        if (Database.IsNpgsql()) model.HasDefaultSchema(OrtakVeritabani.Sema); // SQLite'ta şema yoktur
         model.Entity<MarkaKaydi>(m =>
         {
             m.ToTable("markalar");

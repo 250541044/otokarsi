@@ -12,6 +12,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer
 - **İlanlar:** onaylı kurumlar ilan verir; rent a car yalnızca kiralar, galeri satar ve kiralar. Marka ve model listeden seçilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
 - **Yönetim:** yönetici için araç ekleme, düzenleme, silme ve kurum başvuruları
+- **Ortak veritabanı:** hesaplar ve ilanlar internetteki PostgreSQL veritabanında tutulabilir; internet yoksa program bilgisayardaki kayıtlarla açılır
 - Gece ve gündüz modu
 
 | Araç ara | Karşılaştır |
@@ -38,13 +39,17 @@ Visual Studio 2026 ile `OtoKarsi.slnx` dosyasını açıp F5'e bas ya da `Progra
 
 Veritabanı ilk açılışta kendiliğinden oluşur. Yönetim ekranı ilk girişte bir yönetici hesabı açmanı ister.
 
+**Ortak veritabanına bağlanmak (isteğe bağlı):** [Supabase](https://supabase.com) üzerinde ücretsiz bir proje aç, Connect bölümünden Session pooler adresini kopyala. Programda Yönetim → Veritabanı sekmesine adresi ve veritabanı şifresini yaz. Tablolar ilk bağlantıda kurulur. Bağlantı bilgisi koda ya da bu depoya yazılmaz, bilgisayarda Windows hesabına bağlı olarak şifrelenir (DPAPI).
+
+Program veritabanına doğrudan bağlandığı için bu bilgiyi yalnızca güvendiğin bilgisayarlara gir. Herkese açık bir sürümde araya bir sunucu (API) konması gerekir.
+
 ## Teknolojiler
 
 | Alan | Kullanılan |
 | --- | --- |
 | Dil ve platform | C#, .NET 11, Windows Forms |
 | Arayüz | DevExpress WinForms 26.2 (GridControl, TileView, LayoutControl, ChartControl); ana sayfa ve marka sayfalarında WPF |
-| Veritabanı | SQLite, Entity Framework Core 11 |
+| Veritabanı | Entity Framework Core 11; ortak kayıtlar PostgreSQL (Supabase), yerel kayıtlar ve ayarlar SQLite |
 
 ## Yapı
 

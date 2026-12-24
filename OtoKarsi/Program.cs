@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Windows.Threading;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using OtoKarsi.Pencereler;
@@ -11,6 +12,12 @@ public static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
+        Application.ThreadException += (_, e) => HataGoster(e.Exception);
+        Dispatcher.CurrentDispatcher.UnhandledException += (_, e) => // WPF sayfalarından gelenler
+        {
+            HataGoster(e.Exception);
+            e.Handled = true;
+        };
         Hazirla(Path.Combine(AppContext.BaseDirectory, "otokarsi-veri.db"));
         Application.Run(new AnaForm());
     }
@@ -26,6 +33,20 @@ public static class Program
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 10F);
 
         Uygulama.Baslat(veritabaniYolu);
-        Tema.Uygula(Uygulama.Db.Ayarlar.Oku("tema") != "gunduz");
+        Tema.Uygula(Uygulama.Yerel.Ayarlar.Oku("tema") != "gunduz");
+        OrtagaBaglan();
     }
+
+    /// <summary>Kayıtlı bağlantı varsa ortak veritabanını açar. Ulaşılamazsa program yerel kayıtlarla çalışır, menüde "Çevrimdışı" yazar.</summary>
+    private static void OrtagaBaglan()
+    {
+        if (GizliAyar.Oku(GizliAyar.OrtakBaglanti) is not { } baglanti) return;
+        try { Uygulama.VeritabaniniDegistir(new OrtakVeritabani(baglanti)); }
+        catch (BaglantiHatasi) { }
+    }
+
+    /// <summary>Hiçbir ekranın yakalamadığı hata programı kapatmasın.</summary>
+    private static void HataGoster(Exception hata) =>
+        XtraMessageBox.Show(Form.ActiveForm, hata is KayitHatasi ? hata.Message : $"Beklenmeyen bir sorun oldu: {hata.Message}", "otokarşı",
+            MessageBoxButtons.OK, MessageBoxIcon.Warning);
 }

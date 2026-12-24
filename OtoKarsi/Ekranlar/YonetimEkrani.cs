@@ -5,7 +5,7 @@ using OtoKarsi.Pencereler;
 
 namespace OtoKarsi.Ekranlar;
 
-/// <summary>Araç listesi ve kurum başvuruları. Yalnızca yönetici görür.</summary>
+/// <summary>Araç listesi, kurum başvuruları ve veritabanı bağlantısı. Yalnızca yönetici görür.</summary>
 public class YonetimEkrani : XtraUserControl
 {
     private readonly PanelControl _icerik = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
@@ -14,6 +14,7 @@ public class YonetimEkrani : XtraUserControl
     private readonly SimpleButton _ekle = Dugme(""), _duzenle = Dugme("Düzenle"), _sil = Dugme("Sil");
     private readonly AracTablosu _tablo = new() { Dock = DockStyle.Fill };
     private readonly KurumListesi _kurumlar = new() { Dock = DockStyle.Fill };
+    private readonly VeritabaniAyari _veritabani = new() { Dock = DockStyle.Fill };
 
     public YonetimEkrani()
     {
@@ -39,7 +40,9 @@ public class YonetimEkrani : XtraUserControl
         var kurumlar = new XtraTabPage { Text = "Kurumlar", Padding = new Padding(0, 10, 0, 0) };
         kurumlar.Controls.Add(_kurumlar);
         var sekmeler = new XtraTabControl { Dock = DockStyle.Fill };
-        sekmeler.TabPages.AddRange([araclar, kurumlar]);
+        var veritabani = new XtraTabPage { Text = "Veritabanı", Padding = new Padding(0, 10, 0, 0) };
+        veritabani.Controls.Add(_veritabani);
+        sekmeler.TabPages.AddRange([araclar, kurumlar, veritabani]);
         _icerik.Controls.AddRange([sekmeler, _baslik]);
         Controls.Add(_icerik);
         ResumeLayout(false);
@@ -54,7 +57,11 @@ public class YonetimEkrani : XtraUserControl
     }
 
     /// <summary>Sayfa her açıldığında yeni kurum başvuruları görünsün.</summary>
-    public void Yenile() => _kurumlar.Listele();
+    public void Yenile()
+    {
+        _veritabani.Yenile();
+        _kurumlar.Listele();
+    }
 
     protected override void OnSizeChanged(EventArgs e)
     {

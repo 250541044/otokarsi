@@ -87,11 +87,11 @@ public class IlanlarEkrani : XtraUserControl
     /// <summary>İlanları veritabanından yeniden okur. Sayfa her açıldığında çağrılır.</summary>
     public void Yenile()
     {
+        _ilanlar = Uygulama.Db.Ilanlar.Yayindakiler();
         var kurumMu = Uygulama.Hesap is KurumHesabi;
         _dolduruluyor = true;
         _ver.Visible = _benim.Visible = kurumMu;
         if (!kurumMu) _benim.Checked = false;
-        _ilanlar = Uygulama.Db.Ilanlar.Yayindakiler();
         Kutular.Doldur(_marka, [Kutular.TumMarkalar, .. Uygulama.Araclar.Markalar()]);
         Kutular.Doldur(_sehir, [TumSehirler, .. Iller.Hepsi]);
         _dolduruluyor = false;

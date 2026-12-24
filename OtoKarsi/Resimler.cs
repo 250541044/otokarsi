@@ -17,6 +17,12 @@ public static class Resimler
         catch (ArgumentException) { return null; } // bozuk ya da resim olmayan dosya
     }
 
+    /// <summary>Veritabanı değişince ilan numaraları başka ilanları gösterir, eski fotoğraflar kalmasın.</summary>
+    public static void IlanlariUnut()
+    {
+        foreach (var anahtar in _kucukler.Keys.Where(k => k.StartsWith("ilan")).ToList()) _kucukler.Remove(anahtar);
+    }
+
     /// <summary>Fotoğrafı verilen ölçüyü dolduracak biçimde kırparak küçültür.</summary>
     public static Image? Kucuk(Arac a, int genislik, int yukseklik)
     {
@@ -35,7 +41,10 @@ public static class Resimler
         if (ilan.FotografNo == 0) return arac is null ? null : Kucuk(arac, genislik, yukseklik);
         var anahtar = $"ilan{ilan.Id}.{ilan.FotografNo}|{genislik}x{yukseklik}";
         if (_kucukler.TryGetValue(anahtar, out var hazir)) return hazir;
-        if (Uygulama.Db.Ilanlar.Fotograf(ilan.Id) is not { } veri) return null;
+        byte[]? veri;
+        try { veri = Uygulama.Db.Ilanlar.Fotograf(ilan.Id); }
+        catch (BaglantiHatasi) { return arac is null ? null : Kucuk(arac, genislik, yukseklik); }
+        if (veri is null) return null;
         using var asil = Image.FromStream(new MemoryStream(veri));
         return _kucukler[anahtar] = Kirp(asil, genislik, yukseklik);
     }
