@@ -7,9 +7,12 @@ namespace OtoKarsi.Vitrin;
 /// <summary>Resim dosyalarını kilitlemeden ve gereken boyutta açar.</summary>
 public static class FotoYukle
 {
-    public static ImageSource? Ac(string yol, int genislik = 0)
+    public static ImageSource? Ac(string yol, int genislik = 0) => File.Exists(yol) ? Ac(r => r.UriSource = new Uri(yol), genislik) : null;
+
+    public static ImageSource? Ac(byte[] veri, int genislik = 0) => Ac(r => r.StreamSource = new MemoryStream(veri), genislik);
+
+    private static ImageSource? Ac(Action<BitmapImage> kaynak, int genislik)
     {
-        if (!File.Exists(yol)) return null;
         try
         {
             var resim = new BitmapImage();
@@ -17,7 +20,7 @@ public static class FotoYukle
             resim.CacheOption = BitmapCacheOption.OnLoad;
             resim.CreateOptions = BitmapCreateOptions.IgnoreColorProfile;
             resim.DecodePixelWidth = genislik;
-            resim.UriSource = new Uri(yol);
+            kaynak(resim);
             resim.EndInit();
             resim.Freeze();
             return resim;

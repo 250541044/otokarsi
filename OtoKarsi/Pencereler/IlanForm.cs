@@ -13,9 +13,6 @@ namespace OtoKarsi.Pencereler;
 /// <summary>Kurumun yeni ilan verdiği ya da ilanını değiştirdiği pencere. Marka ve model listeden seçilir.</summary>
 public class IlanForm : XtraForm
 {
-    private static readonly string[] RenkAdlari =
-        ["Bej", "Beyaz", "Bordo", "Gri", "Gümüş", "Kahverengi", "Kırmızı", "Lacivert", "Mavi", "Mor", "Sarı", "Siyah", "Turuncu", "Yeşil"];
-
     private readonly Ilan _ilan;
     private readonly KurumHesabi _kurum;
     private readonly RadioGroup _tur = new();
@@ -88,7 +85,7 @@ public class IlanForm : XtraForm
         _donanim.Properties.NullValuePrompt = "İsteğe bağlı. Örneğin: Dream, Elegance";
         Kutular.Liste(_yakit, []);
         Kutular.Liste(_vites, Enum.GetNames<Vites>());
-        Kutular.Liste(_renk, RenkAdlari, 14);
+        Kutular.Liste(_renk, Ilan.Renkler, 14);
         Kutular.Liste(_sehir, Iller.Hepsi, 14);
         Kutular.Sayi(_yil, 1, DateTime.Now.Year + 1, "{0:0}");
         Kutular.Sayi(_kilometre, 1000, 2_000_000, "{0:N0} km");

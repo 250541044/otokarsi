@@ -7,6 +7,8 @@ public enum Vites { Manuel, Otomatik }
 public class Ilan
 {
     public const int EnEskiYil = 1980;
+    public static readonly IReadOnlyList<string> Renkler =
+        ["Bej", "Beyaz", "Bordo", "Gri", "Gümüş", "Kahverengi", "Kırmızı", "Lacivert", "Mavi", "Mor", "Sarı", "Siyah", "Turuncu", "Yeşil"];
 
     public int Id { get; set; }
     public int AracId { get; set; }

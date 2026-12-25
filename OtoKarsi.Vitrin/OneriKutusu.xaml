@@ -61,11 +61,18 @@
                 <Button Style="{StaticResource YaziDugme}" HorizontalContentAlignment="Stretch" Padding="0,12" Click="Arac_Click" AutomationProperties.Name="{Binding Ad}">
                   <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                    <Border Width="112" Height="72" CornerRadius="8" Margin="0,2,16,0" VerticalAlignment="Top"><Border.Background><ImageBrush ImageSource="{Binding Foto}" Stretch="UniformToFill"/></Border.Background></Border>
+                    <StackPanel Margin="0,2,16,0" VerticalAlignment="Top">
+                      <Border Width="112" Height="72" CornerRadius="8"><Border.Background><ImageBrush ImageSource="{Binding Foto}" Stretch="UniformToFill"/></Border.Background></Border>
+                      <TextBlock Text="{Binding FotoYazisi}" FontSize="11" Foreground="{DynamicResource Soluk}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                    </StackPanel>
                     <StackPanel Grid.Column="1">
                       <TextBlock Text="{Binding Ad}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" TextWrapping="Wrap"/>
-                      <TextBlock Text="{Binding Fiyat}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap" Margin="0,2,0,4"/>
-                      <TextBlock Text="{Binding Neden}" FontSize="13" LineHeight="19" Foreground="{DynamicResource Metin2}" TextWrapping="Wrap"/>
+                      <TextBlock Text="{Binding Fiyat}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                      <TextBlock Text="{Binding Bilgi}" FontSize="13" Foreground="{DynamicResource Metin}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                      <TextBlock Text="{Binding Uymayan}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap" Margin="0,2,0,0">
+                        <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers></Style></TextBlock.Style>
+                      </TextBlock>
+                      <TextBlock Text="{Binding Neden}" FontSize="13" LineHeight="19" Foreground="{DynamicResource Metin2}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                       <TextBlock Text="{Binding Baglanti}" FontSize="13" Foreground="{DynamicResource VurguYazi}" Margin="0,6,0,0"/>
                     </StackPanel>
                   </Grid>
@@ -73,7 +80,7 @@
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
-          <TextBlock FontSize="12" Foreground="{DynamicResource Soluk}" TextWrapping="Wrap" Margin="0,6,0,8" Text="Öneriyi Google Gemini yazdı, yanılabilir. Fiyatlar programdaki kayıtlardan gelir."/>
+          <TextBlock x:Name="Kaynak" FontSize="12" Foreground="{DynamicResource Soluk}" TextWrapping="Wrap" Margin="0,6,0,8"/>
         </StackPanel>
       </Border>
     </StackPanel>

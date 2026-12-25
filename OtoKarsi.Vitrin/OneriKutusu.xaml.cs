@@ -9,7 +9,7 @@ namespace OtoKarsi.Vitrin;
 /// <summary>Bütçe ve ihtiyaca göre yapay zekâdan araç önerisi alınan kutu.</summary>
 public partial class OneriKutusu : UserControl
 {
-    private record OneriKarti(Aday Aday, string Ad, string Fiyat, string Neden, string Baglanti, ImageSource? Foto);
+    private record OneriKarti(Aday Aday, string Ad, string Fiyat, string Bilgi, string Uymayan, string Neden, string Baglanti, ImageSource? Foto, string FotoYazisi);
 
     private const string SehirYok = "Fark etmez", DugmeYazisi = "Araç öner";
     private static readonly string[] Turler = ["Satılık araç", "Kiralık araç"]; // sırası IlanTuru ile aynı
@@ -56,12 +56,13 @@ public partial class OneriKutusu : UserControl
         MesajYaz("İlanlara bakıyorum, birkaç saniye sürebilir...");
         BekleniyorGoster(true);
         OneriSonucu? sonuc = null;
+        Dictionary<int, byte[]> fotolar = [];
         string mesaj;
         try
         {
             var (db, araclar, onerici) = (Uygulama.Db, Uygulama.Araclar, Uygulama.Onerici);
-            var adaylar = await Task.Run(() => AdaySecici.Sec(istek, db.Ilanlar.Yayindakiler(), araclar)).ConfigureAwait(false);
-            if (adaylar.Count > 0) sonuc = await onerici.Oner(istek, adaylar).ConfigureAwait(false);
+            sonuc = await Task.Run(() => AracDanismani.Oner(istek, db.Ilanlar.Yayindakiler(), araclar, onerici)).ConfigureAwait(false);
+            if (sonuc is not null) fotolar = Fotograflar(db, sonuc);
             mesaj = sonuc is not null ? "" : UygunYok(istek);
         }
         catch (KayitHatasi hata) { mesaj = hata.Message; } // yapay zekâ ya da veritabanı bağlantısı
@@ -70,8 +71,21 @@ public partial class OneriKutusu : UserControl
             if (no != _istekNo) return;
             BekleniyorGoster(false);
             MesajYaz(mesaj);
-            if (sonuc is not null) SonucuGoster(sonuc);
+            if (sonuc is not null) SonucuGoster(sonuc, fotolar);
         });
+    }
+
+    /// <summary>Önerilen ilanların kendi fotoğrafları. Bağlantı koparsa öneri fotoğrafsız da gösterilir.</summary>
+    private static Dictionary<int, byte[]> Fotograflar(Veritabani db, OneriSonucu sonuc)
+    {
+        var fotolar = new Dictionary<int, byte[]>();
+        try
+        {
+            foreach (var ilan in sonuc.Araclar.Select(o => o.Aday.Ilan).OfType<Ilan>().Where(i => i.FotografNo > 0))
+                if (db.Ilanlar.Fotograf(ilan.Id) is { } veri) fotolar[ilan.Id] = veri;
+        }
+        catch (BaglantiHatasi) { }
+        return fotolar;
     }
 
     private static string UygunYok(OneriIstegi istek) => (istek.Tur, istek.Butce) switch
@@ -82,15 +96,19 @@ public partial class OneriKutusu : UserControl
         _ => "Önerilecek araç yok."
     };
 
-    private void SonucuGoster(OneriSonucu sonuc)
+    private void SonucuGoster(OneriSonucu sonuc, Dictionary<int, byte[]> fotolar)
     {
         Ozet.Text = sonuc.Ozet;
+        Kaynak.Text = sonuc.YapayZeka ? "Seçimi Google Gemini yaptı, nedenlerde yanılabilir. Fiyat, renk ve şartları program kayıtlardan denetler." : "Bilgiler programdaki kayıtlardan gelir.";
         Araclar.ItemsSource = sonuc.Araclar.Select(o =>
         {
             var (a, ilan) = (o.Aday.Arac, o.Aday.Ilan);
-            return ilan is null
-                ? new OneriKarti(o.Aday, a.TamAd, $"₺ {a.Fiyat:N0} · örnek fiyat, ilanı yok", o.Neden, "Katalogda gör →", FotoYukle.Ac(a.ResimYolu, 240))
-                : new OneriKarti(o.Aday, $"{a.TamAd} · {ilan.Yil}", $"{ilan.FiyatMetni} · {ilan.Kurum?.Unvan}, {ilan.Sehir}", o.Neden, "İlanı aç →", FotoYukle.Ac(a.ResimYolu, 240));
+            var uymayan = string.Join(Environment.NewLine, o.Aday.Uymayan);
+            if (ilan is null)
+                return new OneriKarti(o.Aday, a.TamAd, $"₺ {a.Fiyat:N0} · örnek fiyat, ilanı yok", $"{a.Kasa} · {a.YakitMetni} · {a.Beygir} hp", uymayan, o.Neden, "Katalogda gör →", FotoYukle.Ac(a.ResimYolu, 240), "Temsili fotoğraf");
+            var kendi = fotolar.TryGetValue(ilan.Id, out var veri) ? FotoYukle.Ac(veri, 240) : null;
+            return new OneriKarti(o.Aday, $"{a.TamAd} · {ilan.Yil}", $"{ilan.FiyatMetni} · {ilan.Kurum?.Unvan}, {ilan.Sehir}", $"{ilan.Renk} · {ilan.Vites} · {ilan.Yakit} · {ilan.Kilometre:N0} km",
+                uymayan, o.Neden, "İlanı aç →", kendi ?? FotoYukle.Ac(a.ResimYolu, 240), kendi is null ? "Temsili fotoğraf" : "İlan fotoğrafı");
         }).ToList();
         Sonuc.Visibility = Visibility.Visible;
     }
