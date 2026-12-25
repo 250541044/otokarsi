@@ -46,8 +46,8 @@ public static class AracDanismani
     public static async Task<OneriSonucu?> Oner(OneriIstegi istek, IEnumerable<Ilan> ilanlar, AracDeposu araclar, IAracOnerici onerici)
     {
         var okuyucu = new OzellikOkuyucu(araclar.Hepsi);
-        var sartlar = new OneriSartlari(istek.Ihtiyac, okuyucu);
-        istek = istek with { Butce = istek.Butce ?? sartlar.Butce };
+        var sartlar = await SartlariOku(istek.Ihtiyac, okuyucu, onerici).ConfigureAwait(false);
+        istek = istek with { Butce = istek.Butce ?? sartlar.Butce, Sehir = istek.Sehir ?? sartlar.Sehir };
         var (adaylar, uyum) = AdaySecici.Sec(istek, sartlar, ilanlar, araclar);
         if (adaylar.Count == 0) return null;
 
@@ -62,6 +62,14 @@ public static class AracDanismani
             secilen = adaylar.OrderBy(a => a.Ilan is null).ThenByDescending(a => a.Ilan is null ? a.Arac.Fiyat : 0).Take(EnCokOneri).Select(a => new Onerilen(a, "")).ToList();
         secilen = secilen.Select(o => denetim.Uygun(o.Neden, o.Aday, istek) ? o : o with { Neden = NedenDenetimi.Yaz(o.Aday, istek) }).ToList();
         return new OneriSonucu(OzetYaz(istek, sartlar, uyum, adaylar, secilen, cevapYok), secilen, yapayZeka);
+    }
+
+    /// <summary>Yazıyı yapay zekâ okur. Cevap vermezse programın sözcük listesi kullanılır.</summary>
+    private static async Task<OneriSartlari> SartlariOku(string ihtiyac, OzellikOkuyucu okuyucu, IAracOnerici onerici)
+    {
+        if (ihtiyac == "") return new OneriSartlari("", okuyucu);
+        try { return new OneriSartlari(await onerici.IstegiOku(ihtiyac, okuyucu).ConfigureAwait(false), okuyucu); }
+        catch (YapayZekaHatasi hata) when (hata.Gecici) { return new OneriSartlari(ihtiyac, okuyucu); }
     }
 
     private static string OzetYaz(OneriIstegi istek, OneriSartlari sartlar, Uyum uyum, IReadOnlyList<Aday> adaylar, IReadOnlyList<Onerilen> secilen, bool cevapYok)
@@ -79,7 +87,9 @@ public static class AracDanismani
             _ => $"Şunlara uyan {tur} araçlardan seçtim: {hepsi}."
         };
         if (istek.Sehir is { } sehir && secilen.Any(o => o.Aday.Ilan is not null) && !adaylar.Any(a => a.Ilan?.Sehir == sehir))
-            ozet += $" Seçtiğin şehirde ({sehir}) uygun ilan yok, başka şehirlerdekilere baktım.";
+            ozet += $" {sehir} için uygun ilan yok, başka şehirlerdekilere baktım.";
+        if (sartlar.Bakilamayan.Count > 0) ozet += $" Kayıtlarda bulunmadığı için bakamadıklarım: {string.Join(", ", sartlar.Bakilamayan)}.";
+        if (sartlar.Tur is { } yazilan && yazilan != istek.Tur) ozet += $" Yazında {(yazilan == IlanTuru.Kiralik ? "kiralık" : "satılık")} diyorsun ama üstte {tur} seçili.";
         if (cevapYok) ozet += " Yapay zekâ şu an cevap vermedi, bu yüzden seçimi program yaptı.";
         return ozet;
     }

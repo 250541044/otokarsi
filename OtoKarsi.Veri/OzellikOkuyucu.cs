@@ -2,12 +2,12 @@ using System.Text.RegularExpressions;
 
 namespace OtoKarsi.Veri;
 
-public enum OzellikTuru { Renk, Vites, Yakit, Kasa, Arac }
+public enum OzellikTuru { Renk, Vites, Yakit, Kasa, Ulke, Arac }
 
 /// <summary>Bir yazıda geçen özellik. Örneğin "kırmızı" sözcüğü Renk ve Kırmızı olur.</summary>
 public record Ozellik(OzellikTuru Tur, string Deger);
 
-/// <summary>Yazıdaki renk, vites, yakıt, kasa, marka ve modelleri bulur. Küçük yazım hatalarını ve ekleri tanır: "kırmız", "otomatiği".</summary>
+/// <summary>Yazıdaki renk, vites, yakıt, kasa, ülke, marka ve modelleri bulur. Küçük yazım hatalarını ve ekleri tanır: "kırmız", "otomatiği".</summary>
 public partial class OzellikOkuyucu
 {
     /// <param name="Anlam">Olumlu: isteniyor. Olumsuz: istenmiyor. Onemsiz: "fark etmez" gibi.</param>
@@ -28,7 +28,11 @@ public partial class OzellikOkuyucu
         ("station", OzellikTuru.Kasa, "Station wagon"), ("station wagon", OzellikTuru.Kasa, "Station wagon"),
         ("pikap", OzellikTuru.Kasa, "Pikap"), ("pickup", OzellikTuru.Kasa, "Pikap"), ("roadster", OzellikTuru.Kasa, "Roadster"),
         ("spor araba", OzellikTuru.Kasa, "Spor"), ("spor arac", OzellikTuru.Kasa, "Spor"), ("spor otomobil", OzellikTuru.Kasa, "Spor"),
-        ("ticari", OzellikTuru.Kasa, "Ticari"), ("vw", OzellikTuru.Arac, "Volkswagen"), ("reno", OzellikTuru.Arac, "Renault"), ("mercedes", OzellikTuru.Arac, "Mercedes-Benz")
+        ("ticari", OzellikTuru.Kasa, "Ticari"),
+        ("alman", OzellikTuru.Ulke, "Almanya"), ("amerikan", OzellikTuru.Ulke, "ABD"), ("fransiz", OzellikTuru.Ulke, "Fransa"), ("japon", OzellikTuru.Ulke, "Japonya"),
+        ("koreli", OzellikTuru.Ulke, "Güney Kore"), ("kore", OzellikTuru.Ulke, "Güney Kore"), ("italyan", OzellikTuru.Ulke, "İtalya"), ("ingiliz", OzellikTuru.Ulke, "İngiltere"),
+        ("ispanyol", OzellikTuru.Ulke, "İspanya"), ("cin mali", OzellikTuru.Ulke, "Çin"), ("cin arabasi", OzellikTuru.Ulke, "Çin"), ("yerli", OzellikTuru.Ulke, "Türkiye"),
+        ("vw", OzellikTuru.Arac, "Volkswagen"), ("reno", OzellikTuru.Arac, "Renault"), ("mercedes", OzellikTuru.Arac, "Mercedes-Benz")
     ];
 
     // Tek başına yazılınca başka anlama da gelen adlar yalnızca markasıyla birlikte tanınır ("Ferrari Roma", "VW Golf")
@@ -43,6 +47,10 @@ public partial class OzellikOkuyucu
 
     private readonly Dictionary<string, List<Ozellik>> _sozluk = [];
     private readonly HashSet<string> _markalar;
+    private readonly HashSet<Ozellik> _bilinen = [];
+
+    /// <summary>Kayıtlarda karşılığı olan değerler: renkler, vitesler, yakıtlar, kasalar, ülkeler, markalar ve modeller.</summary>
+    public IEnumerable<string> Degerler(OzellikTuru tur) => _bilinen.Where(o => o.Tur == tur).Select(o => o.Deger);
 
     public OzellikOkuyucu(IEnumerable<Arac> araclar)
     {
@@ -50,6 +58,9 @@ public partial class OzellikOkuyucu
         _markalar = araclar.Select(a => a.Marka).ToHashSet();
         foreach (var renk in Ilan.Renkler) Ekle(renk, new(OzellikTuru.Renk, renk));
         foreach (var (sozcuk, tur, deger) in Sabitler) Ekle(sozcuk, new(tur, deger));
+        _bilinen.UnionWith(_sozluk.Values.SelectMany(o => o).Where(o => o.Tur is OzellikTuru.Renk or OzellikTuru.Vites));
+        foreach (var a in araclar)
+            _bilinen.UnionWith([new(OzellikTuru.Kasa, a.Kasa), new(OzellikTuru.Ulke, a.Ulke), new(OzellikTuru.Arac, a.Marka), new(OzellikTuru.Arac, a.TamAd), .. a.Yakitlar.Select(y => new Ozellik(OzellikTuru.Yakit, y))]);
         foreach (var a in araclar)
         {
             if (!Belirsiz.Contains(Yalin(a.Marka))) Ekle(a.Marka, new(OzellikTuru.Arac, a.Marka));
@@ -87,6 +98,19 @@ public partial class OzellikOkuyucu
             }
         return sonuc;
     }
+
+    /// <summary>Tek bir değerin kayıtlardaki karşılığı: "mercedes c serisi" → Mercedes-Benz C-Serisi. Karşılığı yoksa boş döner.</summary>
+    public List<Ozellik> Coz(OzellikTuru tur, string deger)
+    {
+        var tam = _bilinen.Where(o => o.Tur == tur && Yalin(o.Deger) == Yalin(deger)).ToList();
+        return tam.Count > 0 ? tam : MarkayiEle(Oku(deger).Select(b => b.Ozellik).Where(o => o.Tur == tur).Distinct().ToList());
+    }
+
+    /// <summary>"Mercedes C Serisi" yazılmışsa istenen o modeldir, markanın bütün araçları değil.</summary>
+    internal List<Ozellik> MarkayiEle(List<Ozellik> liste) =>
+        liste.Where(o => !(o.Tur == OzellikTuru.Arac && _markalar.Contains(o.Deger) && liste.Any(m => m.Tur == o.Tur && m.Deger.StartsWith(o.Deger + " ")))).ToList();
+
+    internal bool YalnizMarka(Ozellik o, string yazilan) => o.Tur == OzellikTuru.Arac && _markalar.Contains(o.Deger) && Yalin(yazilan).Split(' ').Length > Yalin(o.Deger).Split(' ').Length;
 
     private List<Ozellik>? Bul(string soz)
     {
