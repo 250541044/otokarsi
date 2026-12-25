@@ -52,8 +52,16 @@ public partial class GeminiOnerici(Func<string?> anahtariOku, HttpMessageHandler
 {
     private const string Adres = "https://generativelanguage.googleapis.com/v1beta/models";
     private const int EnCokOneri = 3;
-    // İlk model doluysa ya da kapatıldıysa sıradaki denenir
-    private static readonly string[] Modeller = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+
+    /// <param name="Beklemeler">Her deneme için, denemeden önce kaç saniye bekleneceği.</param>
+    private record Model(string Ad, string Dusunme, double Sure, double[] Beklemeler);
+    // Ücretsiz planda Google sık sık "yoğunum" (503) der ama çoğu zaman bir iki saniye sonra cevap verir.
+    // Bu yüzden önce hızlı model birkaç kez denenir, olmazsa ikinciye geçilir.
+    private static readonly Model[] Modeller =
+    [
+        new("gemini-3.5-flash-lite", "MINIMAL", 10, [0, 0.7, 1.5, 2.5]),
+        new("gemini-3.8-flash", "LOW", 10, [0]) // MINIMAL desteklemiyor
+    ];
 
     private const string Gorev = """
         Sen otokarşı adlı araç programının danışmanısın. Kullanıcının ihtiyacına en uygun araçları yalnızca verilen listeden seçersin.
@@ -82,7 +90,7 @@ public partial class GeminiOnerici(Func<string?> anahtariOku, HttpMessageHandler
         required = new[] { "ozet", "araclar" }
     };
 
-    private readonly HttpClient _istemci = new(baglanti ?? new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(45) };
+    private readonly HttpClient _istemci = new(baglanti ?? new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = Timeout.InfiniteTimeSpan };
 
     // İlan açıklamasına yazılmış telefon numaraları gönderilmez
     [GeneratedRegex(@"\+?\d[\d\s()\-]{8,}\d")]
@@ -91,19 +99,26 @@ public partial class GeminiOnerici(Func<string?> anahtariOku, HttpMessageHandler
     public async Task<OneriSonucu> Oner(OneriIstegi istek, IReadOnlyList<Aday> adaylar)
     {
         var anahtar = anahtariOku() ?? throw new YapayZekaHatasi("Yapay zekâ anahtarı girilmemiş. Yönetici, Yönetim sayfasının Yapay zekâ bölümünden ekleyebilir.");
-        var govde = new
-        {
-            systemInstruction = new { parts = new[] { new { text = Gorev } } },
-            contents = new[] { new { role = "user", parts = new[] { new { text = SoruYaz(istek, adaylar) } } } },
-            generationConfig = new { responseMimeType = "application/json", responseJsonSchema = CevapBicimi, thinkingConfig = new { thinkingLevel = "LOW" } }
-        };
+        var soru = SoruYaz(istek, adaylar);
         YapayZekaHatasi? sonHata = null;
         foreach (var model in Modeller)
         {
-            var (kod, metin) = await Gonder(HttpMethod.Post, $"{Adres}/{model}:generateContent", anahtar, JsonContent.Create(govde));
-            if (kod == HttpStatusCode.OK) return Oku(metin, adaylar);
-            sonHata = HatayiCevir(kod, metin);
-            if (kod is not (HttpStatusCode.TooManyRequests or HttpStatusCode.NotFound) && (int)kod < 500) break; // başka model de aynı hatayı verir
+            var govde = new
+            {
+                systemInstruction = new { parts = new[] { new { text = Gorev } } },
+                contents = new[] { new { role = "user", parts = new[] { new { text = soru } } } },
+                generationConfig = new { responseMimeType = "application/json", responseJsonSchema = CevapBicimi, thinkingConfig = new { thinkingLevel = model.Dusunme } }
+            };
+            foreach (var bekleme in model.Beklemeler)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(bekleme)).ConfigureAwait(false);
+                var (kod, metin) = await Gonder(HttpMethod.Post, $"{Adres}/{model.Ad}:generateContent", anahtar, JsonContent.Create(govde), TimeSpan.FromSeconds(model.Sure)).ConfigureAwait(false);
+                if (kod == HttpStatusCode.OK) return Oku(metin, adaylar);
+                sonHata = HatayiCevir(kod, metin);
+                if ((int)kod >= 500) continue;
+                if (kod is HttpStatusCode.RequestTimeout or HttpStatusCode.TooManyRequests or HttpStatusCode.NotFound) break; // sıradaki model
+                throw sonHata; // geçersiz anahtar gibi hatalarda başka model de aynı cevabı verir
+            }
         }
         throw sonHata!;
     }
@@ -112,20 +127,22 @@ public partial class GeminiOnerici(Func<string?> anahtariOku, HttpMessageHandler
     {
         if (anahtar == "") throw new YapayZekaHatasi("Anahtarı yapıştır.");
         if (anahtar.Any(c => c is < '!' or > '~')) throw new YapayZekaHatasi("Anahtarda boşluk ya da Türkçe harf olamaz. Google AI Studio'dan yeniden kopyala.");
-        var (kod, metin) = await Gonder(HttpMethod.Get, $"{Adres}?pageSize=1", anahtar, null);
+        var (kod, metin) = await Gonder(HttpMethod.Get, $"{Adres}?pageSize=1", anahtar, null, TimeSpan.FromSeconds(15));
         if (kod != HttpStatusCode.OK) throw HatayiCevir(kod, metin);
     }
 
-    private async Task<(HttpStatusCode Kod, string Metin)> Gonder(HttpMethod yontem, string adres, string anahtar, HttpContent? govde)
+    /// <summary>Süresinde cevap gelmezse RequestTimeout döner.</summary>
+    private async Task<(HttpStatusCode Kod, string Metin)> Gonder(HttpMethod yontem, string adres, string anahtar, HttpContent? govde, TimeSpan sure)
     {
+        using var zaman = new CancellationTokenSource(sure);
         try
         {
             using var istek = new HttpRequestMessage(yontem, adres) { Content = govde };
             istek.Headers.Add("x-goog-api-key", anahtar); // adrese yazılmaz, kayıtlarda görünmesin
-            using var cevap = await _istemci.SendAsync(istek).ConfigureAwait(false);
-            return (cevap.StatusCode, await cevap.Content.ReadAsStringAsync().ConfigureAwait(false));
+            using var cevap = await _istemci.SendAsync(istek, zaman.Token).ConfigureAwait(false);
+            return (cevap.StatusCode, await cevap.Content.ReadAsStringAsync(zaman.Token).ConfigureAwait(false));
         }
-        catch (TaskCanceledException) { throw new YapayZekaHatasi("Yapay zekâ zamanında cevap vermedi. Biraz sonra yeniden dene."); }
+        catch (OperationCanceledException) { return (HttpStatusCode.RequestTimeout, ""); }
         catch (Exception hata) when (hata is HttpRequestException or IOException) { throw new YapayZekaHatasi("Yapay zekâya ulaşılamadı. İnternetini denetleyip yeniden dene."); }
     }
 
@@ -134,6 +151,7 @@ public partial class GeminiOnerici(Func<string?> anahtariOku, HttpMessageHandler
         HttpStatusCode.Unauthorized => "Yapay zekâ anahtarı geçersiz. Google AI Studio'dan yeniden kopyala.",
         HttpStatusCode.BadRequest when metin.Contains("API_KEY_INVALID") => "Yapay zekâ anahtarı geçersiz. Google AI Studio'dan yeniden kopyala.",
         HttpStatusCode.Forbidden => "Google bu anahtara izin vermiyor. Google AI Studio'da anahtarın ve projenin durumunu denetle.",
+        HttpStatusCode.RequestTimeout => "Yapay zekâ zamanında cevap vermedi. Biraz sonra yeniden dene.",
         HttpStatusCode.TooManyRequests => "Yapay zekânın ücretsiz kullanım sınırı doldu. Biraz sonra yeniden dene.",
         >= HttpStatusCode.InternalServerError => "Yapay zekâ şu an çok yoğun. Biraz sonra yeniden dene.",
         _ => $"Yapay zekâ isteği kabul etmedi (hata {(int)kod})."
