@@ -28,61 +28,134 @@
         </Setter.Value>
       </Setter>
     </Style>
+    <Style x:Key="Balon" TargetType="Border">
+      <Setter Property="Background" Value="{DynamicResource Zemin}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Cizgi4}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="18"/>
+    </Style>
+    <!-- Balonun logoya bakan ucu -->
+    <Style x:Key="BalonUcu" TargetType="Path">
+      <Setter Property="Data" Value="M 13,0 L 0,10 L 13,20"/>
+      <Setter Property="Fill" Value="{DynamicResource Zemin}"/>
+      <Setter Property="Stroke" Value="{DynamicResource Cizgi4}"/>
+      <Setter Property="StrokeThickness" Value="1"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="VerticalAlignment" Value="Top"/>
+      <Setter Property="IsHitTestVisible" Value="False"/>
+    </Style>
   </UserControl.Resources>
-  <Border Background="{DynamicResource Zemin}" BorderBrush="{DynamicResource Cizgi3}" BorderThickness="1" CornerRadius="16">
-    <StackPanel>
-      <StackPanel Margin="24,22,24,24">
-        <Grid>
-          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
-          <StackPanel>
-            <TextBlock Style="{StaticResource Etiket}" Text="Ne arıyorsun?"/>
-            <ComboBox x:Name="Tur" Style="{StaticResource Secim}" AutomationProperties.Name="Ne arıyorsun?" SelectionChanged="Tur_SelectionChanged"/>
-          </StackPanel>
-          <StackPanel Grid.Column="2">
-            <TextBlock Style="{StaticResource Etiket}" Text="Yaşadığın şehir"/>
-            <ComboBox x:Name="Sehir" Style="{StaticResource Secim}" AutomationProperties.Name="Yaşadığın şehir"/>
-          </StackPanel>
-        </Grid>
-        <TextBlock x:Name="ButceEtiketi" Style="{StaticResource Etiket}" Margin="0,16,0,6"/>
-        <TextBox x:Name="Butce" Style="{StaticResource Yazma}" Height="48" VerticalContentAlignment="Center" MaxLength="13" Tag="Boş bırakabilirsin"
-                 AutomationProperties.Name="Bütçe" TextChanged="Butce_TextChanged" KeyDown="Kutu_KeyDown"/>
-        <TextBlock Style="{StaticResource Etiket}" Text="Aracı nasıl kullanacaksın?" Margin="0,16,0,6"/>
-        <TextBox x:Name="Ihtiyac" Style="{StaticResource Yazma}" Height="92" Padding="0,12" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
-                 Tag="Örneğin: Ailem için, çoğunlukla şehir içi. Bagajı geniş olsun, az yaksın." AutomationProperties.Name="Aracı nasıl kullanacaksın?" KeyDown="Kutu_KeyDown"/>
-        <Button x:Name="OneriAl" Style="{StaticResource AltinDugme}" Height="48" Margin="0,18,0,0" FontSize="15" Click="OneriAl_Click"/>
-        <TextBlock x:Name="Mesaj" FontSize="14" LineHeight="21" TextWrapping="Wrap" Foreground="{DynamicResource Metin2}" Margin="0,14,0,0" Visibility="Collapsed"/>
-      </StackPanel>
-      <Border x:Name="Sonuc" BorderBrush="{DynamicResource Cizgi2}" BorderThickness="0,1,0,0" Padding="24,20,24,12" Visibility="Collapsed">
+  <StackPanel>
+    <!-- AI'ın ilk balonu: basınca bilgi girişi açılır -->
+    <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="92"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Rozet}" Width="70" Height="70" CornerRadius="35" BorderThickness="2.5" HorizontalAlignment="Left" VerticalAlignment="Top"><Image Source="{StaticResource AltinYol}" Height="32"/></Border>
+      <Border x:Name="IlkBalon" Grid.Column="1" Style="{StaticResource Balon}">
         <StackPanel>
-          <TextBlock x:Name="Ozet" FontSize="15" LineHeight="23" TextWrapping="Wrap" Foreground="{DynamicResource Metin}"/>
-          <ItemsControl x:Name="Araclar" Focusable="False" Margin="0,8,0,0">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate>
-                <Button Style="{StaticResource YaziDugme}" HorizontalContentAlignment="Stretch" Padding="0,12" Click="Arac_Click" AutomationProperties.Name="{Binding Ad}">
-                  <Grid>
-                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                    <StackPanel Margin="0,2,16,0" VerticalAlignment="Top">
-                      <Border Width="112" Height="72" CornerRadius="8"><Border.Background><ImageBrush ImageSource="{Binding Foto}" Stretch="UniformToFill"/></Border.Background></Border>
-                      <TextBlock Text="{Binding FotoYazisi}" FontSize="11" Foreground="{DynamicResource Soluk}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="1">
-                      <TextBlock Text="{Binding Ad}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" TextWrapping="Wrap"/>
-                      <TextBlock Text="{Binding Fiyat}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                      <TextBlock Text="{Binding Bilgi}" FontSize="13" Foreground="{DynamicResource Metin}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                      <TextBlock Text="{Binding Uymayan}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap" Margin="0,2,0,0">
-                        <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers></Style></TextBlock.Style>
-                      </TextBlock>
-                      <TextBlock Text="{Binding Neden}" FontSize="13" LineHeight="19" Foreground="{DynamicResource Metin2}" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                      <TextBlock Text="{Binding Baglanti}" FontSize="13" Foreground="{DynamicResource VurguYazi}" Margin="0,6,0,0"/>
-                    </StackPanel>
-                  </Grid>
-                </Button>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-          <TextBlock x:Name="Kaynak" FontSize="12" Foreground="{DynamicResource Soluk}" TextWrapping="Wrap" Margin="0,6,0,8"/>
+          <Button x:Name="Karsila" Style="{StaticResource YaziDugme}" HorizontalContentAlignment="Stretch" Padding="26,20,26,22" Click="Karsila_Click" AutomationProperties.Name="otokarşı AI ile konuş">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="{StaticResource BaslikTipi}" FontWeight="Bold" FontSize="17" VerticalAlignment="Center"><Run Text="oto" Foreground="{DynamicResource Metin}"/><Run Text="karşı" Foreground="{DynamicResource VurguYazi}"/></TextBlock>
+                <Border Background="{DynamicResource Vurgu}" CornerRadius="5" Padding="7,1" Margin="8,0,0,0" VerticalAlignment="Center"><TextBlock Text="AI" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Siyah}"/></Border>
+              </StackPanel>
+              <TextBlock FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource Metin}" Margin="0,8,0,0" Text="Merhaba! Nasıl bir araç arıyorsun?"/>
+              <StackPanel x:Name="Davet">
+                <TextBlock FontSize="15" LineHeight="23" TextWrapping="Wrap" Foreground="{DynamicResource Metin3}" Margin="0,6,0,16" Text="Bütçeni ve aracı nasıl kullanacağını anlat, programdaki ilanlara bakıp sana uygun olanları nedenleriyle önereyim."/>
+                <Border x:Name="DavetKutusu" Background="{DynamicResource Yuzey2}" BorderThickness="1" CornerRadius="26" Height="52" Padding="22,0,7,0">
+                  <Border.Style>
+                    <Style TargetType="Border">
+                      <Setter Property="BorderBrush" Value="{DynamicResource Cizgi4}"/>
+                      <Style.Triggers><DataTrigger Binding="{Binding IsMouseOver, ElementName=Karsila}" Value="True"><Setter Property="BorderBrush" Value="{DynamicResource VurguYazi}"/></DataTrigger></Style.Triggers>
+                    </Style>
+                  </Border.Style>
+                  <DockPanel>
+                    <Border DockPanel.Dock="Right" Width="38" Height="38" CornerRadius="19" Background="{DynamicResource Vurgu}">
+                      <Path Data="M 0,7 L 7,0 L 14,7 M 7,0 L 7,15" Stroke="{DynamicResource Siyah}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Buraya bas ve anlat..." FontSize="15" Foreground="{DynamicResource Soluk}" VerticalAlignment="Center"/>
+                  </DockPanel>
+                </Border>
+              </StackPanel>
+            </StackPanel>
+          </Button>
+          <StackPanel x:Name="Form" Margin="26,0,26,24" Visibility="Collapsed" KeyDown="Form_KeyDown">
+            <TextBlock Style="{StaticResource Etiket}" Text="Aracı nasıl kullanacaksın?"/>
+            <TextBox x:Name="Ihtiyac" Style="{StaticResource Yazma}" Height="92" Padding="0,12" MaxLength="500" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                     Tag="Örneğin: Ailem için, çoğunlukla şehir içi. Otomatik olsun, az yaksın." AutomationProperties.Name="Aracı nasıl kullanacaksın?" KeyDown="Kutu_KeyDown"/>
+            <Grid Margin="0,16,0,0">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Style="{StaticResource Etiket}" Text="Ne arıyorsun?"/>
+                <ComboBox x:Name="Tur" Style="{StaticResource Secim}" AutomationProperties.Name="Ne arıyorsun?" SelectionChanged="Tur_SelectionChanged"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock x:Name="ButceEtiketi" Style="{StaticResource Etiket}"/>
+                <TextBox x:Name="Butce" Style="{StaticResource Yazma}" Height="48" VerticalContentAlignment="Center" MaxLength="13" Tag="İsteğe bağlı"
+                         AutomationProperties.Name="Bütçe" TextChanged="Butce_TextChanged" KeyDown="Kutu_KeyDown"/>
+              </StackPanel>
+              <StackPanel Grid.Column="4">
+                <TextBlock Style="{StaticResource Etiket}" Text="Yaşadığın şehir"/>
+                <ComboBox x:Name="Sehir" Style="{StaticResource Secim}" AutomationProperties.Name="Yaşadığın şehir"/>
+              </StackPanel>
+            </Grid>
+            <TextBlock x:Name="FormHatasi" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource VurguYazi}" Margin="0,14,0,0" Visibility="Collapsed"/>
+            <DockPanel Margin="0,18,0,0">
+              <Button DockPanel.Dock="Right" Style="{StaticResource CizgiDugme}" Height="48" Padding="22,0" Margin="12,0,0,0" Content="Kapat" Click="Kapat_Click"/>
+              <Button x:Name="OneriAl" Style="{StaticResource AltinDugme}" Height="48" FontSize="15" Click="OneriAl_Click"/>
+            </DockPanel>
+          </StackPanel>
         </StackPanel>
       </Border>
-    </StackPanel>
-  </Border>
+      <Path Grid.Column="1" Style="{StaticResource BalonUcu}" Margin="-12,25,0,0"/>
+    </Grid>
+
+    <!-- Kullanıcının sorusu -->
+    <Border x:Name="SoruBalonu" Background="{DynamicResource Vurgu}" CornerRadius="18,18,4,18" Padding="20,13" Margin="160,18,0,0" HorizontalAlignment="Right" Visibility="Collapsed">
+      <TextBlock x:Name="Soru" FontSize="15" LineHeight="22" TextWrapping="Wrap" Foreground="{DynamicResource Siyah}"/>
+    </Border>
+
+    <!-- AI'ın cevabı -->
+    <Grid x:Name="CevapSatiri" Margin="0,18,0,0" Visibility="Collapsed">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="92"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Rozet}" Width="46" Height="46" CornerRadius="23" BorderThickness="2" HorizontalAlignment="Right" Margin="0,0,22,0" VerticalAlignment="Top"><Image Source="{StaticResource AltinYol}" Height="21"/></Border>
+      <Border Grid.Column="1" Style="{StaticResource Balon}" Padding="26,18">
+        <StackPanel>
+          <TextBlock x:Name="Mesaj" FontSize="15" LineHeight="23" TextWrapping="Wrap" Foreground="{DynamicResource Metin2}" Visibility="Collapsed"/>
+          <Border x:Name="Sonuc" Visibility="Collapsed">
+            <StackPanel>
+              <TextBlock x:Name="Ozet" FontSize="15" LineHeight="23" TextWrapping="Wrap" Foreground="{DynamicResource Metin}"/>
+              <ItemsControl x:Name="Araclar" Focusable="False" Margin="0,8,0,0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Style="{StaticResource YaziDugme}" HorizontalContentAlignment="Stretch" Padding="0,12" Click="Arac_Click" AutomationProperties.Name="{Binding Ad}">
+                      <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,2,16,0" VerticalAlignment="Top">
+                          <Border Width="112" Height="72" CornerRadius="8"><Border.Background><ImageBrush ImageSource="{Binding Foto}" Stretch="UniformToFill"/></Border.Background></Border>
+                          <TextBlock Text="{Binding FotoYazisi}" FontSize="11" Foreground="{DynamicResource Soluk}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                          <TextBlock Text="{Binding Ad}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" TextWrapping="Wrap"/>
+                          <TextBlock Text="{Binding Fiyat}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                          <TextBlock Text="{Binding Bilgi}" FontSize="13" Foreground="{DynamicResource Metin}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                          <TextBlock Text="{Binding Uymayan}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap" Margin="0,2,0,0">
+                            <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers></Style></TextBlock.Style>
+                          </TextBlock>
+                          <TextBlock Text="{Binding Neden}" FontSize="13" LineHeight="19" Foreground="{DynamicResource Metin2}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                          <TextBlock Text="{Binding Baglanti}" FontSize="13" Foreground="{DynamicResource VurguYazi}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                      </Grid>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock x:Name="Kaynak" FontSize="12" Foreground="{DynamicResource Soluk}" TextWrapping="Wrap" Margin="0,6,0,4"/>
+            </StackPanel>
+          </Border>
+          <Button x:Name="YenidenSor" Style="{StaticResource CizgiDugme}" HorizontalAlignment="Left" Padding="18,9" Margin="0,12,0,2" Content="Değiştir ya da yeniden sor" Click="YenidenSor_Click"/>
+        </StackPanel>
+      </Border>
+      <Path Grid.Column="1" Style="{StaticResource BalonUcu}" Margin="-12,13,0,0"/>
+    </Grid>
+  </StackPanel>
 </UserControl>

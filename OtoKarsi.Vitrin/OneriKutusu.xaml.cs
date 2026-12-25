@@ -2,16 +2,19 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Threading;
 using OtoKarsi.Veri;
 
 namespace OtoKarsi.Vitrin;
 
-/// <summary>Bütçe ve ihtiyaca göre yapay zekâdan araç önerisi alınan kutu.</summary>
+/// <summary>otokarşı AI ile sohbet: ilk balona basınca bilgi girişi açılır, soru ve cevap ayrı balonlarda görünür.</summary>
 public partial class OneriKutusu : UserControl
 {
     private record OneriKarti(Aday Aday, string Ad, string Fiyat, string Bilgi, string Uymayan, string Neden, string Baglanti, ImageSource? Foto, string FotoYazisi);
 
     private const string SehirYok = "Fark etmez", DugmeYazisi = "Araç öner";
+    private const double KaydirmaPayi = 20, KaydirmaYuksekligi = 460;
     private static readonly string[] Turler = ["Satılık araç", "Kiralık araç"]; // sırası IlanTuru ile aynı
 
     private int _istekNo; // yeni istek ya da temizleme, yoldaki eski cevabı geçersiz kılar
@@ -33,12 +36,63 @@ public partial class OneriKutusu : UserControl
     public void Temizle()
     {
         _istekNo++;
-        Mesaj.Visibility = Sonuc.Visibility = Visibility.Collapsed;
+        Mesaj.Visibility = Sonuc.Visibility = SoruBalonu.Visibility = CevapSatiri.Visibility = Visibility.Collapsed;
         BekleniyorGoster(false);
     }
 
     private OneriIstegi Istek => new(Ihtiyac.Text.Trim(), Rakamlar(Butce.Text) is { Length: > 0 } r ? decimal.Parse(r) : null,
         (IlanTuru)Tur.SelectedIndex, Sehir.SelectedIndex <= 0 ? null : (string)Sehir.SelectedItem);
+
+    private void FormuGoster(bool acik)
+    {
+        Form.Visibility = acik ? Visibility.Visible : Visibility.Collapsed;
+        Davet.Visibility = acik ? Visibility.Collapsed : Visibility.Visible;
+        FormHatasi.Visibility = Visibility.Collapsed;
+        if (!acik) return;
+        if (VitrinTema.Hareketli) Form.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(.25)));
+        Dispatcher.InvokeAsync(() =>
+        {
+            Ihtiyac.Focus();
+            Ihtiyac.CaretIndex = Ihtiyac.Text.Length;
+        }, DispatcherPriority.Input);
+        Kaydir(IlkBalon);
+    }
+
+    /// <summary>Sayfayı balonun başı görünecek kadar kaydırır. Yeni açılan içerik ölçüldükten sonra çalışır.</summary>
+    private void Kaydir(FrameworkElement balon) => Dispatcher.InvokeAsync(() =>
+    {
+        UpdateLayout();
+        balon.BringIntoView(new Rect(0, -KaydirmaPayi, balon.ActualWidth, KaydirmaYuksekligi));
+    }, DispatcherPriority.Background);
+
+    private void Karsila_Click(object gonderen, RoutedEventArgs e) => FormuGoster(Form.Visibility != Visibility.Visible);
+
+    private void YenidenSor_Click(object gonderen, RoutedEventArgs e) => FormuGoster(true);
+
+    private void Kapat_Click(object gonderen, RoutedEventArgs e) => FormuKapat();
+
+    private void FormuKapat()
+    {
+        FormuGoster(false);
+        Karsila.Focus();
+    }
+
+    private void Form_KeyDown(object gonderen, KeyEventArgs e)
+    {
+        if (e.Key != Key.Escape) return;
+        e.Handled = true;
+        FormuKapat();
+    }
+
+    private static string SoruMetni(OneriIstegi istek)
+    {
+        var secimler = string.Join(" · ", new[]
+        {
+            Turler[(int)istek.Tur], istek.Sehir ?? "",
+            istek.Butce is { } b ? $"{(istek.Tur == IlanTuru.Kiralik ? "günlük " : "")}en çok ₺ {b:N0}" : ""
+        }.Where(s => s != ""));
+        return istek.Ihtiyac == "" ? secimler : $"{istek.Ihtiyac}{Environment.NewLine}{secimler}";
+    }
 
     private async void OneriAl_Click(object gonderen, RoutedEventArgs e) => await Oner();
 
@@ -48,9 +102,13 @@ public partial class OneriKutusu : UserControl
         var istek = Istek;
         if (istek.Ihtiyac == "" && istek.Butce is null)
         {
-            MesajYaz("Bütçeni ya da aracı nasıl kullanacağını yaz.");
+            FormHatasi.Text = "Bütçeni ya da aracı nasıl kullanacağını yaz.";
+            FormHatasi.Visibility = Visibility.Visible;
             return;
         }
+        Soru.Text = SoruMetni(istek);
+        SoruBalonu.Visibility = CevapSatiri.Visibility = Visibility.Visible;
+        FormuGoster(false);
         var no = ++_istekNo;
         Sonuc.Visibility = Visibility.Collapsed;
         MesajYaz("İlanlara bakıyorum, birkaç saniye sürebilir...");
@@ -72,6 +130,7 @@ public partial class OneriKutusu : UserControl
             BekleniyorGoster(false);
             MesajYaz(mesaj);
             if (sonuc is not null) SonucuGoster(sonuc, fotolar);
+            Kaydir(SoruBalonu);
         });
     }
 
@@ -118,6 +177,8 @@ public partial class OneriKutusu : UserControl
         OneriAl.IsEnabled = !bekleniyor;
         OneriAl.Opacity = bekleniyor ? .55 : 1;
         OneriAl.Content = bekleniyor ? "Düşünüyor..." : DugmeYazisi;
+        Karsila.IsEnabled = !bekleniyor;
+        YenidenSor.Visibility = bekleniyor ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void MesajYaz(string mesaj)

@@ -1,10 +1,6 @@
 <UserControl x:Class="OtoKarsi.Vitrin.AnaSayfa" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:OtoKarsi.Vitrin"
              Background="{DynamicResource Zemin}">
   <UserControl.Resources>
-    <Style x:Key="Rozet" TargetType="Border">
-      <Setter Property="Background" Value="#0A0A0A"/>
-      <Setter Property="BorderBrush" Value="{DynamicResource Vurgu}"/>
-    </Style>
     <ItemsPanelTemplate x:Key="YanYana"><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
     <ItemsPanelTemplate x:Key="OrtaliSatirlar"><WrapPanel HorizontalAlignment="Center"/></ItemsPanelTemplate>
   </UserControl.Resources>
@@ -162,20 +158,11 @@
 
       <!-- otokarşı AI: Gemini ile araç önerisi -->
       <Border x:Name="AiBolumu" MaxWidth="1264" Margin="32,40,32,88" CornerRadius="20" BorderThickness="1" BorderBrush="{DynamicResource Cizgi3}" Background="{DynamicResource Yuzey}">
-        <Grid Margin="60,56">
-          <Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="6*"/></Grid.ColumnDefinitions>
-          <StackPanel VerticalAlignment="Center" Margin="0,0,56,0">
-            <StackPanel Orientation="Horizontal">
-              <Border Style="{StaticResource Rozet}" Width="70" Height="70" CornerRadius="35" BorderThickness="2.5"><Image Source="{StaticResource AltinYol}" Height="32"/></Border>
-              <TextBlock FontFamily="{StaticResource BaslikTipi}" FontWeight="Bold" FontSize="27" VerticalAlignment="Center" Margin="16,0,10,0"><Run Text="oto" Foreground="{DynamicResource Metin}"/><Run Text="karşı" Foreground="{DynamicResource VurguYazi}"/></TextBlock>
-              <Border Background="{DynamicResource Vurgu}" CornerRadius="6" Padding="9,3" VerticalAlignment="Center"><TextBlock Text="AI" FontWeight="Bold" Foreground="{DynamicResource Siyah}"/></Border>
-            </StackPanel>
-            <TextBlock Style="{StaticResource Baslik}" FontSize="42" Text="Hâlâ ne istediğini bilmiyor musun?" Margin="0,26,0,16"/>
-            <TextBlock FontSize="16" LineHeight="26" TextWrapping="Wrap" Foreground="{DynamicResource Metin3}" Text="Bütçeni, aracı nasıl kullanacağını ve yaşadığın şehri anlat. otokarşı AI, programdaki ilanlara bakıp sana uygun araçları nedenleriyle önersin."/>
-            <TextBlock FontSize="13" LineHeight="20" TextWrapping="Wrap" Foreground="{DynamicResource Soluk}" Margin="0,22,0,0" Text="Yazdıkların Google Gemini'ye gönderilir. Ad, telefon gibi kişisel bilgi yazma."/>
-          </StackPanel>
-          <v:OneriKutusu x:Name="Oneri" Grid.Column="1" VerticalAlignment="Center"/>
-        </Grid>
+        <StackPanel Margin="60,52">
+          <TextBlock Style="{StaticResource Baslik}" FontSize="38" Text="Hâlâ ne istediğini bilmiyor musun?"/>
+          <v:OneriKutusu x:Name="Oneri" Margin="0,30,0,0"/>
+          <TextBlock FontSize="13" LineHeight="20" TextWrapping="Wrap" Foreground="{DynamicResource Soluk}" Margin="92,18,0,0" Text="Yazdıkların Google Gemini'ye gönderilir. Ad, telefon gibi kişisel bilgi yazma."/>
+        </StackPanel>
       </Border>
 
       <Border BorderBrush="{DynamicResource Cizgi}" BorderThickness="0,1,0,0" Padding="32,30">

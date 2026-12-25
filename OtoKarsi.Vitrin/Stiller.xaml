@@ -58,6 +58,11 @@
     <Setter Property="Foreground" Value="{DynamicResource Metin2}"/>
   </Style>
 
+  <Style x:Key="Rozet" TargetType="Border">
+    <Setter Property="Background" Value="#0A0A0A"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vurgu}"/>
+  </Style>
+
   <Style x:Key="AltinDugme" TargetType="Button" BasedOn="{StaticResource DugmeTemel}">
     <Setter Property="Background" Value="{DynamicResource Vurgu}"/>
     <Setter Property="Foreground" Value="{DynamicResource Siyah}"/>
