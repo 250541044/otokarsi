@@ -34,6 +34,7 @@ public static class Program
 
         Uygulama.Baslat(veritabaniYolu);
         Tema.Uygula(Uygulama.Yerel.Ayarlar.Oku("tema") != "gunduz");
+        Uygulama.Onerici = new GeminiOnerici(() => GizliAyar.Oku(GizliAyar.GeminiAnahtari));
         OrtagaBaglan();
     }
 

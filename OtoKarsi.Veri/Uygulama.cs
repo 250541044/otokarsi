@@ -14,6 +14,7 @@ public static class Uygulama
     public static Hesap? Hesap { get; private set; }
     /// <summary>Modellerin yayındaki ilan sayıları, katalogda gösterilir.</summary>
     public static IReadOnlyDictionary<int, int> IlanSayilari { get; set; } = new Dictionary<int, int>();
+    public static IAracOnerici Onerici { get; set; } = new GeminiOnerici(() => null);
     public static IHavaDurumu HavaDurumu { get; set; } = new OpenMeteo();
 
     public static event Action? AraclarDegisti;

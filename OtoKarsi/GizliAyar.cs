@@ -6,7 +6,7 @@ namespace OtoKarsi;
 /// <summary>Bağlantı bilgisi gibi gizli ayarları bu bilgisayarda şifreli saklar. Yalnızca aynı Windows kullanıcısı çözebilir.</summary>
 public static class GizliAyar
 {
-    public const string OrtakBaglanti = "ortak-baglanti";
+    public const string OrtakBaglanti = "ortak-baglanti", GeminiAnahtari = "gemini-anahtari";
 
     public static string? Oku(string anahtar)
     {

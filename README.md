@@ -12,7 +12,8 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer
 - **İlanlar:** onaylı kurumlar ilan verir; rent a car yalnızca kiralar, galeri satar ve kiralar. Marka ve model listeden seçilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
 - **Şehrine göre öneri:** 81 ilin canlı hava durumu, yedi günlük tahmini ve son iki yılın iklim verisine göre araç önerisi
-- **Yönetim:** yönetici için araç ekleme, düzenleme, silme ve kurum başvuruları
+- **otokarşı AI:** bütçe, şehir ve ihtiyaca göre Google Gemini ile araç önerisi. Adayları tür ve bütçeye göre program seçer, Gemini yalnızca bu listeden önerebilir; fiyatlar hep programın kayıtlarından gösterilir
+- **Yönetim:** yönetici için araç ekleme, düzenleme, silme, kurum başvuruları, veritabanı ve yapay zeka ayarları
 - **Ortak veritabanı:** hesaplar ve ilanlar internetteki PostgreSQL veritabanında tutulabilir; internet yoksa program bilgisayardaki kayıtlarla açılır
 - Gece ve gündüz modu
 
@@ -27,7 +28,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 ## Sırada ne var?
 
 - [x] Kurumların ilan verebilmesi
-- [ ] Yapay zeka ile bütçeye ve ilanlara göre araç önerisi (Google Gemini)
+- [x] Yapay zeka ile bütçeye ve ilanlara göre araç önerisi (Google Gemini)
 - [x] Şehrin gerçek hava durumuna göre öneri
 - [ ] Haritada araç kiralama yerleri
 - [ ] Türkçe ve İngilizce dil seçeneği
@@ -44,12 +45,15 @@ Veritabanı ilk açılışta kendiliğinden oluşur. Yönetim ekranı ilk giriş
 
 Program veritabanına doğrudan bağlandığı için bu bilgiyi yalnızca güvendiğin bilgisayarlara gir. Herkese açık bir sürümde araya bir sunucu (API) konması gerekir.
 
+**Yapay zeka önerisi (isteğe bağlı):** [Google AI Studio](https://aistudio.google.com) üzerinde ücretsiz bir Gemini API anahtarı al ve Yönetim → Yapay zekâ sekmesine yapıştır. Anahtar kaydedilmeden önce denenir ve o da şifreli saklanır. Gemini'ye yalnızca yazılan ihtiyaç, bütçe, şehir ve aday araçların bilgileri gider; kurum adı ve telefonu gitmez.
+
 ## Teknolojiler
 
 | Alan | Kullanılan |
 | --- | --- |
 | Dil ve platform | C#, .NET 11, Windows Forms |
 | Arayüz | DevExpress WinForms 26.2 (GridControl, TileView, LayoutControl, ChartControl); ana sayfa ve marka sayfalarında WPF |
+| Yapay zeka | Google Gemini API (HttpClient ile, JSON şemalı cevap) |
 | Veritabanı | Entity Framework Core 11; ortak kayıtlar PostgreSQL (Supabase), yerel kayıtlar ve ayarlar SQLite |
 
 ## Yapı

@@ -39,6 +39,7 @@ public class AnaForm : XtraForm
         _ana.AramaIstendi += AramayiAc;
         _ana.MarkaIstendi += MarkayiAc;
         _ana.KarsilastirIstendi += KarsilastirmayaEkle;
+        _ana.IlanIstendi += IlaniAc;
         _marka.AnaSayfaIstendi += AnaSayfayiAc;
         _marka.MarkalarIstendi += MarkalariAc;
         _marka.KarsilastirIstendi += KarsilastirmayaEkle;
@@ -163,6 +164,13 @@ public class AnaForm : XtraForm
                 "Karşılaştırma dolu", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
+    private void IlaniAc(Ilan ilan)
+    {
+        if (Uygulama.Araclar.Bul(ilan.AracId) is not { } arac) return;
+        using var form = new IlanDetayForm(ilan, arac);
+        if (form.ShowDialog(this) == DialogResult.OK) _ana.OneriyiTemizle(); // ilan değişti ya da silindi
+    }
+
     private void TemaSec(bool gece)
     {
         if (gece == Tema.Gece) return;
@@ -202,6 +210,7 @@ public class AnaForm : XtraForm
     private void VeritabaniDegisti()
     {
         Resimler.IlanlariUnut();
+        _ana.OneriyiTemizle();
         _menu.Yenile(_acik);
     }
 

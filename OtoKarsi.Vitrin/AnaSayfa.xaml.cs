@@ -44,6 +44,7 @@ public partial class AnaSayfa : UserControl
     public event Action<string>? AramaIstendi;
     public event Action<string>? MarkaIstendi;
     public event Action<int>? KarsilastirIstendi;
+    public event Action<Ilan>? IlanIstendi;
 
     public AnaSayfa()
     {
@@ -57,7 +58,8 @@ public partial class AnaSayfa : UserControl
         Sehir.ItemsSource = Iller.Hepsi;
         Sehir.SelectedItem = Uygulama.Yerel.Ayarlar.Oku(SehirAyari) is { } kayitli && SehirOnerisi.Sehirler.ContainsKey(kayitli) ? kayitli : IlkSehir;
         AraclariYenile();
-        NoktalariOynat();
+        Oneri.IlanIstendi += ilan => IlanIstendi?.Invoke(ilan);
+        Oneri.ModelIstendi += arac => AramaIstendi?.Invoke(arac.TamAd);
 
         TemaDegisti();
         IsVisibleChanged += (_, _) =>
@@ -80,6 +82,7 @@ public partial class AnaSayfa : UserControl
             serit.ItemsSource = kartlar;
         }
         OnerileriYenile();
+        Oneri.Temizle();
 
         if (!VitrinTema.Hareketli || kartlar.Count == 0) return;
         var genislik = kartlar.Count * KartGenisligi;
@@ -99,6 +102,9 @@ public partial class AnaSayfa : UserControl
         Kapak.Source = Renkler.Gece ? FotoYukle.Ac(VideoYolu("gece.jpg")) : null;
         VideoyuAyarla();
     }
+
+    /// <summary>İlan ya da veritabanı değişince eski yapay zekâ önerisi kaldırılır.</summary>
+    public void OneriyiTemizle() => Oneri.Temizle();
 
     public void BasaDon() => Kaydirma.ScrollToTop();
 
@@ -246,15 +252,5 @@ public partial class AnaSayfa : UserControl
         bolum.RenderTransform = kayma;
         kayma.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(48, 0, TimeSpan.FromSeconds(.6)) { EasingFunction = yumusak });
         bolum.BeginAnimation(OpacityProperty, new DoubleAnimation(.01, 1, TimeSpan.FromSeconds(.6)) { EasingFunction = yumusak });
-    }
-
-    private void NoktalariOynat()
-    {
-        if (!VitrinTema.Hareketli) return;
-        for (var i = 0; i < Noktalar.Children.Count; i++)
-        {
-            var yanSon = new DoubleAnimation(.25, 1, TimeSpan.FromSeconds(.6)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, BeginTime = TimeSpan.FromSeconds(i * .2) };
-            Noktalar.Children[i].BeginAnimation(OpacityProperty, yanSon);
-        }
     }
 }

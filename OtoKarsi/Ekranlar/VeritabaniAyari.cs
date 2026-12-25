@@ -1,43 +1,33 @@
-using DevExpress.Utils;
 using DevExpress.XtraEditors;
-using DevExpress.XtraEditors.Controls;
 
 namespace OtoKarsi.Ekranlar;
 
 /// <summary>Yönetim sayfasında ortak veritabanına bağlanılan bölüm.</summary>
-public class VeritabaniAyari : PanelControl
+public class VeritabaniAyari : AyarBolumu
 {
     private const string BaglanYazisi = "Bağlan";
 
-    private readonly LabelControl _durum = Yazi(58), _mesaj = Yazi(48);
     private readonly TextEdit _adres = new() { Dock = DockStyle.Top }, _sifre = new() { Dock = DockStyle.Top };
     private readonly SimpleButton _baglan = new() { Dock = DockStyle.Left, Width = 170 };
     private readonly SimpleButton _yerel = new() { Dock = DockStyle.Left, Width = 250, Text = "Yalnızca bu bilgisayarı kullan" };
 
     public VeritabaniAyari()
     {
-        BorderStyle = BorderStyles.NoBorder;
         Tema.AnaDugme(_baglan, BaglanYazisi);
         _sifre.Properties.UseSystemPasswordChar = true;
         _adres.Properties.NullValuePrompt = "postgresql://...";
         _baglan.Click += async (_, _) => await Baglan();
         _yerel.Click += (_, _) => YereleDon();
 
-        var dugmeler = new PanelControl { Dock = DockStyle.Top, Height = 44, BorderStyle = BorderStyles.NoBorder };
-        dugmeler.Controls.AddRange([_yerel, new PanelControl { Dock = DockStyle.Left, Width = 10, BorderStyle = BorderStyles.NoBorder }, _baglan]);
-        var aciklama = Yazi(60);
-        aciklama.Text = "Adres, Supabase'de Connect düğmesinin altındaki Session pooler bölümündedir. Adres ve şifre yalnızca bu bilgisayarda, şifrelenmiş olarak saklanır.";
-        var kutu = new PanelControl { Dock = DockStyle.Left, Width = 684, BorderStyle = BorderStyles.NoBorder, Padding = new Padding(24, 14, 0, 0) };
-        // Üste yaslanan denetimlerde son eklenen en üstte durur
-        kutu.Controls.AddRange([_mesaj, dugmeler, aciklama, _sifre, Etiket("Veritabanı şifresi"), _adres, Etiket("Bağlantı adresi"), _durum]);
-        Controls.Add(kutu);
-        Yenile();
+        Diz(Etiket("Bağlantı adresi"), _adres, Etiket("Veritabanı şifresi"), _sifre,
+            Aciklama("Adres, Supabase'de Connect düğmesinin altındaki Session pooler bölümündedir. Adres ve şifre yalnızca bu bilgisayarda, şifrelenmiş olarak saklanır."),
+            Dugmeler(_baglan, _yerel));
     }
 
-    public void Yenile()
+    public override void Yenile()
     {
         var kayitli = GizliAyar.Oku(GizliAyar.OrtakBaglanti);
-        _durum.Text = Uygulama.Db.Ortak ? "Ortak veritabanına bağlı. Hesapları ve ilanları bağlanan bütün bilgisayarlar görür."
+        Durum.Text = Uygulama.Db.Ortak ? "Ortak veritabanına bağlı. Hesapları ve ilanları bağlanan bütün bilgisayarlar görür."
             : kayitli is null ? "Kayıtlar yalnızca bu bilgisayarda. İlanları başka bilgisayarlarla paylaşmak için ortak veritabanına bağlan."
             : "Ortak veritabanına şu an ulaşılamıyor, bu bilgisayardaki kayıtlar kullanılıyor.";
         _yerel.Visible = kayitli is not null;
@@ -79,27 +69,5 @@ public class VeritabaniAyari : PanelControl
         GizliAyar.Yaz(GizliAyar.OrtakBaglanti, null);
         if (Uygulama.Db.Ortak) Uygulama.VeritabaniniDegistir(Uygulama.Yerel);
         Yenile();
-    }
-
-    private void Bildir(string mesaj, bool hata)
-    {
-        _mesaj.Text = mesaj;
-        _mesaj.Appearance.ForeColor = hata ? DevExpress.LookAndFeel.DXSkinColors.ForeColors.Critical : Color.Empty;
-    }
-
-    private static LabelControl Etiket(string yazi)
-    {
-        var etiket = Yazi(32);
-        etiket.Text = yazi;
-        etiket.Appearance.TextOptions.VAlignment = VertAlignment.Bottom;
-        return etiket;
-    }
-
-    private static LabelControl Yazi(int yukseklik)
-    {
-        var yazi = new LabelControl { Dock = DockStyle.Top, AutoSizeMode = LabelAutoSizeMode.None, Height = yukseklik };
-        yazi.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
-        yazi.Appearance.TextOptions.VAlignment = VertAlignment.Center;
-        return yazi;
     }
 }
