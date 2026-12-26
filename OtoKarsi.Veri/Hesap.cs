@@ -81,6 +81,10 @@ public class KurumHesabi : Hesap
     public string Telefon { get; set; } = "";
     public string Sehir { get; set; } = "";
     public bool Onayli { get; set; }
+    // Kurumun haritada işaretlediği yer. İşaretlenmemişse boştur.
+    public double? Enlem { get; internal set; }
+    public double? Boylam { get; internal set; }
+    public Konum? Konum => Enlem is { } e && Boylam is { } b ? new Konum(e, b) : null;
     public override HesapTuru Tur => HesapTuru.Kurum;
     public override string GorunenAd => Unvan;
     public override bool IlanVerebilir => Onayli;

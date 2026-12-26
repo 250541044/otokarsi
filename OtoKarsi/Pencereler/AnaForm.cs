@@ -105,6 +105,21 @@ public class AnaForm : XtraForm
 
     public void TurkiyeyiAc() => Goster(Sayfa.Turkiye, () => new ElementHost { Child = new TurkiyeSayfasi() });
 
+    public async void RentACariAc()
+    {
+        var ekran = (RentACarEkrani)Goster(Sayfa.RentACar, () =>
+        {
+            var yeni = new RentACarEkrani();
+            yeni.IlanlarIstendi += y =>
+            {
+                IlanlariAc();
+                ((IlanlarEkrani)_ekranlar[Sayfa.Ilanlar]).KurumuGoster(y);
+            };
+            return yeni;
+        });
+        await ekran.Yenile();
+    }
+
     /// <summary>Yönetim ekranını yalnızca yönetici açabilir. Hiç yönetici yoksa ilk hesap burada açılır.</summary>
     public void YonetimiAc()
     {
@@ -137,6 +152,7 @@ public class AnaForm : XtraForm
             case Sayfa.Markalar: MarkalariAc(); break;
             case Sayfa.Karsilastirma: KarsilastirmayiAc(); break;
             case Sayfa.Turkiye: TurkiyeyiAc(); break;
+            case Sayfa.RentACar: RentACariAc(); break;
             case Sayfa.Yonetim: YonetimiAc(); break;
         }
     }

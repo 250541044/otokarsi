@@ -69,9 +69,24 @@ public static class Tema
         var gorunum = UserLookAndFeel.Default;
         gorunum.SetSkinStyle("WXI", gece ? "Darkness" : Skin.DefaultSkinPaletteName);
 
+        PaletiKoy();
+        Koseler.TemayaIsle(gorunum);
+        LookAndFeelHelper.ForceDefaultLookAndFeelChanged();
+    }
+
+    /// <summary>Harita bileşeni pencereye eklenirken paletimizi siler ve kutular beyaza döner. Silinmişse geri koyar.</summary>
+    public static void PaletiKoru()
+    {
+        if (Palet.CustomPalette is null) PaletiKoy();
+    }
+
+    private static SvgPalette Palet => CommonSkins.GetSkin(UserLookAndFeel.Default).SvgPalettes[Skin.DefaultSkinPaletteName];
+
+    private static void PaletiKoy()
+    {
         // Etkin palet her zaman bu anahtarın altındadır; CustomPalette onun renklerini değiştirir
-        var asil = CommonSkins.GetSkin(gorunum).SvgPalettes[Skin.DefaultSkinPaletteName];
-        var zemin = gece ? GeceRenkleri : GunduzRenkleri;
+        var asil = Palet;
+        var zemin = Gece ? GeceRenkleri : GunduzRenkleri;
         var bizim = new SvgPalette();
         foreach (var renk in asil.Colors)
         {
@@ -79,8 +94,6 @@ public static class Tema
             bizim.Colors.Add(new SvgColor(renk.Name, yeni is null ? renk.Value : ColorTranslator.FromHtml(yeni)));
         }
         asil.CustomPalette = bizim;
-        Koseler.TemayaIsle(gorunum);
-        LookAndFeelHelper.ForceDefaultLookAndFeelChanged();
     }
 
     /// <summary>Penceredeki asıl işi yapan düğme: altın zemin, siyah yazı.</summary>

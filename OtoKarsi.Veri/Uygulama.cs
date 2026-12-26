@@ -4,6 +4,8 @@ namespace OtoKarsi.Veri;
 public static class Uygulama
 {
     public const int EnFazlaKarsilastirma = 3;
+    /// <summary>Harita sunucuları isteği yapan programın kendini tanıtmasını ister. Kişisel bilgi yazılmaz.</summary>
+    public const string InternetAdi = "student-desktop-app/1.0 (generic client)";
     private static readonly List<int> _karsilastirma = [];
 
     /// <summary>Araçların, hesapların ve ilanların okunduğu veritabanı: ortak ya da yerel.</summary>
@@ -15,6 +17,7 @@ public static class Uygulama
     /// <summary>Modellerin yayındaki ilan sayıları, katalogda gösterilir.</summary>
     public static IReadOnlyDictionary<int, int> IlanSayilari { get; set; } = new Dictionary<int, int>();
     public static IAracOnerici Onerici { get; set; } = new GeminiOnerici(() => null);
+    public static IKiralamaYerleri KiralamaYerleri { get; set; } = new OsmYerleri(() => Yerel.Ayarlar);
     public static IHavaDurumu HavaDurumu { get; set; } = new OpenMeteo();
 
     public static event Action? AraclarDegisti;

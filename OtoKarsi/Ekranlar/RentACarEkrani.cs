@@ -1,0 +1,371 @@
+using System.Diagnostics;
+using System.Windows.Forms.Integration;
+using DevExpress.LookAndFeel;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.XtraMap;
+using OtoKarsi.Vitrin;
+
+namespace OtoKarsi.Ekranlar;
+
+/// <summary>Araç kiralama yerlerinin haritası: OpenStreetMap'teki yerler ve yerini işaretleyen kurumlar.</summary>
+public class RentACarEkrani : XtraUserControl
+{
+    private const string TumIller = "Bütün Türkiye";
+    /// <summary>OpenStreetMap kuralı: harita isteyen program kendi adını söylemelidir. Adı olmayan programlar engellenir.</summary>
+    private const string HaritaAdi = "otokarsi/1.0";
+    private const double SokakYakinligi = 16;
+    private static readonly GeoPoint TurkiyeOrtasi = new(39.0, 35.3);
+
+    private readonly PanelControl _bant = new() { Dock = DockStyle.Top, Height = 150, BorderStyle = BorderStyles.NoBorder };
+    private readonly PanelControl _govde = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
+    private readonly LabelControl _baslik = new() { Text = "Rent a car", Top = 14 };
+    private readonly LabelControl _altBaslik = new() { Top = 64 };
+    private readonly FlowLayoutPanel _filtreler = new() { Top = 98, Height = 44, WrapContents = false };
+    private readonly ComboBoxEdit _il = new();
+    private readonly TextEdit _ara = new();
+    private readonly CheckEdit _kayitli = new() { Text = "Yalnızca otokarşı'ya kayıtlılar" };
+    private readonly SimpleButton _isaretle = new() { Size = new Size(190, 42), Top = 26 }, _vazgec = new() { Text = "Vazgeç", Size = new Size(110, 42), Top = 26, Visible = false };
+    private readonly KiralamaListesi _liste = new();
+    private readonly MapControl _harita = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
+    private readonly MapItemStorage _noktalar = new(), _igneler = new();
+    private readonly IgneResmi _igne = new();
+    private readonly HyperlinkLabelControl _kaynak;
+
+    private IReadOnlyList<KiralamaYeri> _osm = [], _kurumlar = [], _gorunen = [];
+    private KiralamaYeri? _secili;
+    private DateTime? _alindi;
+    private bool _indiriliyor, _doluyor, _acildi;
+    /// <summary>Kurum kendi yerini işaretlerken seçtiği nokta. İşaretleme kapalıyken null.</summary>
+    private Konum? _yeniYer;
+    private bool _isaretleniyor;
+    private Point _basilan;
+
+    public RentACarEkrani()
+    {
+        SuspendLayout();
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
+
+        _baslik.Appearance.Font = new Font("Segoe UI Semibold", 25F);
+        _altBaslik.Appearance.Font = new Font("Segoe UI", 11F);
+        Kutular.Liste(_il, [TumIller, .. Iller.Hepsi], 14);
+        _ara.Properties.NullValuePrompt = "Ad, ilçe ya da sokak ara";
+        foreach (var (kutu, genislik) in new (BaseEdit, int)[] { (_il, 200), (_ara, 260), (_kayitli, 270) })
+        {
+            kutu.Properties.AutoHeight = false;
+            kutu.Size = new Size(genislik, 36);
+            kutu.Margin = new Padding(0, 0, 10, 0);
+            _filtreler.Controls.Add(kutu);
+        }
+        _bant.Controls.AddRange([_baslik, _altBaslik, _isaretle, _vazgec, _filtreler]);
+
+        HaritayiKur();
+        _kaynak = new HyperlinkLabelControl { Text = "Harita ve yerler © OpenStreetMap katkıda bulunanlar", Dock = DockStyle.Bottom, Padding = new Padding(0, 6, 0, 8) };
+        _kaynak.Click += (_, _) => TarayicidaAc("https://www.openstreetmap.org/copyright");
+        var sag = new PanelControl { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
+        sag.Controls.AddRange([_harita, _kaynak]);
+        _govde.Controls.AddRange([sag, new ElementHost { Dock = DockStyle.Left, Width = 390, Child = _liste }]);
+        Controls.AddRange([_govde, _bant]);
+        Size = new Size(1360, 760);
+        ResumeLayout(false);
+
+        _il.SelectedIndexChanged += (_, _) => Listele(true);
+        _kayitli.CheckedChanged += (_, _) => Listele(true);
+        _ara.EditValueChanged += (_, _) => Listele(false);
+        _isaretle.Click += (_, _) => IsaretleTiklandi();
+        _vazgec.Click += (_, _) => IsaretlemeyiBitir();
+        _liste.Secildi += y => Sec(y, true);
+        _liste.YolIstendi += y => TarayicidaAc(y.Konum.YolTarifi);
+        _liste.SiteIstendi += y => TarayicidaAc(y.Site!);
+        _liste.IlanlarIstendi += y => IlanlarIstendi?.Invoke(y);
+        Uygulama.HesapDegisti += HesapDegisti;
+        UserLookAndFeel.Default.StyleChanged += TemaDegisti;
+        TemaDegisti(null, EventArgs.Empty);
+    }
+
+    /// <summary>Kayıtlı bir kurumun ilanları istenince haber verir.</summary>
+    public event Action<KiralamaYeri>? IlanlarIstendi;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Uygulama.HesapDegisti -= HesapDegisti;
+            UserLookAndFeel.Default.StyleChanged -= TemaDegisti;
+            _igne.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    // ---------- Veri ----------
+
+    /// <summary>Kurumları veritabanından okur, OpenStreetMap listesi eskiyse internetten yeniler. Sayfa her açıldığında çağrılır.</summary>
+    public async Task Yenile()
+    {
+        if (!_acildi) Odakla(null); // pencerenin boyu ilk kez şimdi belli
+        _acildi = true;
+        KurumlariOku();
+        if (_alindi is null && Uygulama.KiralamaYerleri.Kayitli() is { } kayitli) (_osm, _alindi) = (kayitli.Yerler, kayitli.Alindi);
+        IsaretlemeyiBitir();
+        var guncel = _alindi is { } an && DateTime.UtcNow - an < OsmYerleri.Gecerlilik;
+        if (guncel || _indiriliyor)
+        {
+            Listele(false);
+            return;
+        }
+        _indiriliyor = true;
+        Listele(false);
+        var yeni = await Uygulama.KiralamaYerleri.Indir();
+        _indiriliyor = false;
+        if (IsDisposed) return;
+        if (yeni is not null) (_osm, _alindi) = (yeni.Yerler, yeni.Alindi);
+        Listele(false);
+    }
+
+    private void KurumlariOku()
+    {
+        var sayilar = Uygulama.Db.Ilanlar.Yayindakiler().Where(i => i.Tur == IlanTuru.Kiralik).CountBy(i => i.KurumId).ToDictionary();
+        _kurumlar = Uygulama.Db.Hesaplar.Kurumlar().Where(k => k is { Onayli: true, Konum: not null })
+            .Select(k => KiralamaYeri.KurumdanYap(k, sayilar.GetValueOrDefault(k.Id))).ToList();
+    }
+
+    private void Listele(bool haritayiOdakla)
+    {
+        if (_doluyor) return;
+        var il = Kutular.Secim(_il);
+        var sozcukler = AracDeposu.Sadelestir(_ara.Text).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        // Kurumun kendi işaretlediği yer, aynı yerin OpenStreetMap kaydının önüne geçer
+        var osm = _kayitli.Checked ? [] : _osm.Where(o => !_kurumlar.Any(k => k.Konum.Uzaklik(o.Konum) < 150 && AracDeposu.Sadelestir(k.Ad) == AracDeposu.Sadelestir(o.Ad)));
+        _gorunen = _kurumlar.Concat(osm).Where(y => (il is null || y.Il == il)
+            && sozcukler.All(AracDeposu.Sadelestir($"{y.Ad} {y.Il} {y.Adres}").Contains)).ToList();
+
+        _doluyor = true;
+        _liste.Goster(_gorunen, BosYazisi());
+        _doluyor = false;
+        NoktalariCiz();
+        Sec(_gorunen.FirstOrDefault(y => y == _secili), false);
+        if (haritayiOdakla) Odakla(il);
+        AltBasligiYaz();
+    }
+
+    private string BosYazisi() =>
+        _indiriliyor ? "Yerler alınıyor…"
+        : _osm.Count == 0 && !_kayitli.Checked ? "Yer listesi alınamadı. İnternetini denetleyip sayfayı yeniden aç."
+        : _kayitli.Checked && _kurumlar.Count == 0 ? "Henüz haritada yerini işaretleyen kurum yok."
+        : "Burada kayıtlı yer bulunamadı. Başka bir il ya da ad dene.";
+
+    private void AltBasligiYaz()
+    {
+        _altBaslik.Text = _isaretleniyor
+            ? _yeniYer is null ? "Haritayı yakınlaştır ve işyerinin tam yerine tıkla." : "Yer doğruysa kaydet, değilse başka bir noktaya tıkla."
+            : _indiriliyor && _osm.Count == 0 ? "Araç kiralama yerleri OpenStreetMap'ten alınıyor…"
+            : $"{_gorunen.Count:N0} yer{(_alindi is { } an ? $" · Liste tarihi {an.ToLocalTime():d MMMM yyyy}, gitmeden önce arayıp sormak iyi olur" : "")}";
+    }
+
+    // ---------- Harita ----------
+
+    private void HaritayiKur()
+    {
+        // Yakınlık önce ayarlanır, yoksa bütün dünya boşuna yüklenir
+        _harita.MaxZoomLevel = 19;
+        _harita.ZoomLevel = 6;
+        _harita.MinZoomLevel = 5;
+        _harita.CenterPoint = TurkiyeOrtasi;
+        // {1} yakınlık, {2} ve {3} karonun yeridir; {0} (sunucu adı) kullanılmaz
+        var karolar = new OpenStreetMapDataProvider { TileUriTemplate = "https://tile.openstreetmap.org/{1}/{2}/{3}.png" };
+        karolar.WebRequest += (_, e) =>
+        {
+            e.UserAgent = HaritaAdi;
+            // Bileşen isteği openstreetmap.org sayfasından geliyormuş gibi gösterir; masaüstü programlarında bu yasaktır
+            e.Referer = null;
+        };
+        // Görülen yerler bilgisayarda saklanır: hem sunucu yorulmaz hem de internet yokken harita boş kalmaz
+        karolar.CacheOptions.DiskFolder = Path.Combine(AppContext.BaseDirectory, "harita-onbellek");
+        karolar.CacheOptions.DiskLimit = 200;
+        karolar.CacheOptions.DiskExpireTime = TimeSpan.FromDays(30);
+        _harita.Layers.Add(new ImageLayer { DataProvider = karolar });
+        _harita.Layers.Add(new VectorItemsLayer { Data = _noktalar });
+        _harita.Layers.Add(new VectorItemsLayer { Data = _igneler });
+        _harita.SelectionMode = ElementSelectionMode.None;
+        _harita.NavigationPanelOptions.ShowCoordinates = false;
+        _harita.NavigationPanelOptions.ShowMilesScale = false;
+        _harita.HandleCreated += (_, _) => Tema.PaletiKoru();
+        _harita.MapItemClick += (_, e) =>
+        {
+            if (!_isaretleniyor && e.Item.Tag is KiralamaYeri yer) _liste.Sec(yer);
+        };
+        _harita.MouseDown += (_, e) => _basilan = e.Location;
+        _harita.MouseUp += HaritayaTiklandi;
+    }
+
+    private void NoktalariCiz()
+    {
+        _noktalar.Items.BeginUpdate();
+        _noktalar.Items.Clear();
+        // Kayıtlı kurumlar büyük ve en üstte çizilir
+        foreach (var yer in _gorunen.Reverse())
+        {
+            var nokta = new MapDot
+            {
+                Location = Nokta(yer.Konum), Size = yer.Kayitli ? 20 : 13, Tag = yer, ToolTipPattern = "{ad}",
+                Fill = yer.Kayitli ? Tema.Altin : Tema.AltinUstu, Stroke = yer.Kayitli ? Tema.AltinUstu : Tema.Altin, StrokeWidth = 2,
+                HighlightedFill = Tema.AltinAcik, HighlightedStroke = Tema.AltinUstu
+            };
+            nokta.Attributes.Add(new MapItemAttribute { Name = "ad", Type = typeof(string), Value = yer.Ad });
+            _noktalar.Items.Add(nokta);
+        }
+        _noktalar.Items.EndUpdate();
+    }
+
+    private void Sec(KiralamaYeri? yer, bool yaklas)
+    {
+        if (_doluyor) return;
+        _secili = yer;
+        _doluyor = true;
+        _liste.Sec(yer);
+        _doluyor = false;
+        IgneyiKoy(_isaretleniyor ? _yeniYer : yer?.Konum);
+        if (!yaklas || yer is null) return;
+        _harita.SetCenterPoint(Nokta(yer.Konum), false);
+        if (_harita.ZoomLevel < SokakYakinligi - 1) _harita.ZoomLevel = SokakYakinligi;
+    }
+
+    private void IgneyiKoy(Konum? konum)
+    {
+        _igneler.Items.Clear();
+        if (konum is not { } k) return;
+        // İğnenin ucu tam noktayı gösterir
+        _igneler.Items.Add(new MapCustomElement
+        {
+            Location = Nokta(k), Image = _igne.Ver(DeviceDpi), RenderOrigin = new MapPoint(0.5, 1), Padding = new Padding(0),
+            BackgroundDrawingMode = ElementState.None, IsHitTestVisible = false, UseAnimation = false
+        });
+    }
+
+    /// <summary>Seçilen ildeki yerleri, il seçilmemişse bütün Türkiye'yi gösterir.</summary>
+    private void Odakla(string? il)
+    {
+        if (il is null)
+        {
+            _harita.ZoomToRegion(new GeoPoint(42.1, 25.7), new GeoPoint(35.8, 44.8), 0.02, false);
+            return;
+        }
+        var k = _gorunen.Select(y => y.Konum).ToList();
+        if (k.Count < 2)
+        {
+            var merkez = k.Count == 1 ? k[0] : new Konum(SehirOnerisi.Sehirler[il].Enlem, SehirOnerisi.Sehirler[il].Boylam);
+            _harita.ZoomLevel = k.Count == 1 ? 14 : 11;
+            _harita.SetCenterPoint(Nokta(merkez), false);
+            return;
+        }
+        _harita.ZoomToRegion(new GeoPoint(k.Max(n => n.Enlem), k.Min(n => n.Boylam)), new GeoPoint(k.Min(n => n.Enlem), k.Max(n => n.Boylam)), 0.15, false);
+    }
+
+    private static GeoPoint Nokta(Konum k) => new(k.Enlem, k.Boylam);
+
+    // ---------- Kurumun kendi yeri ----------
+
+    private void HesapDegisti()
+    {
+        if (_isaretleniyor) IsaretlemeyiBitir();
+        else DugmeleriYenile();
+    }
+
+    private void IsaretleTiklandi()
+    {
+        if (!_isaretleniyor)
+        {
+            _isaretleniyor = true;
+            _yeniYer = null;
+            IgneyiKoy(null);
+            DugmeleriYenile();
+            AltBasligiYaz();
+            return;
+        }
+        if (_yeniYer is not { } yer || Uygulama.Hesap is not KurumHesabi kurum) return;
+        try { Uygulama.Db.Hesaplar.KonumKaydet(kurum.Id, yer); }
+        catch (KayitHatasi hata)
+        {
+            XtraMessageBox.Show(FindForm(), hata.Message, "Yerimi işaretle", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+        Uygulama.HesabiTazele();
+        KurumlariOku();
+        IsaretlemeyiBitir();
+        _il.SelectedIndex = 0;
+        Listele(false);
+        _liste.Sec(_gorunen.FirstOrDefault(y => y.KurumId == kurum.Id));
+        XtraMessageBox.Show(FindForm(), Uygulama.Hesap is KurumHesabi { Onayli: true } ? "Yerin kaydedildi. Artık herkes haritada görebilir."
+            : "Yerin kaydedildi. Yönetici kurumunu onaylayınca haritada görünecek.", "Yerimi işaretle", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void HaritayaTiklandi(object? gonderen, MouseEventArgs e)
+    {
+        // Haritayı sürüklemek tıklama sayılmaz
+        var oynama = LogicalToDeviceUnits(4);
+        if (!_isaretleniyor || e.Button != MouseButtons.Left || Math.Abs(e.X - _basilan.X) > oynama || Math.Abs(e.Y - _basilan.Y) > oynama) return;
+        if (_harita.CalcHitInfo(e.Location).InUIElement) return;
+        var nokta = (GeoPoint)_harita.ScreenPointToCoordPoint(e.Location);
+        YeniYeriSec(new Konum(nokta.Latitude, nokta.Longitude));
+    }
+
+    private void YeniYeriSec(Konum yer)
+    {
+        _yeniYer = yer;
+        IgneyiKoy(yer);
+        DugmeleriYenile();
+        AltBasligiYaz();
+    }
+
+    private void IsaretlemeyiBitir()
+    {
+        _isaretleniyor = false;
+        _yeniYer = null;
+        IgneyiKoy(_secili?.Konum);
+        DugmeleriYenile();
+        AltBasligiYaz();
+    }
+
+    private void DugmeleriYenile()
+    {
+        var kurum = Uygulama.Hesap as KurumHesabi;
+        _isaretle.Visible = kurum is not null;
+        _vazgec.Visible = _isaretleniyor;
+        _isaretle.Enabled = !_isaretleniyor || _yeniYer is not null;
+        Tema.AnaDugme(_isaretle, _isaretleniyor ? "Yerimi kaydet" : kurum?.Konum is null ? "Yerimi işaretle" : "Yerimi değiştir");
+    }
+
+    // ---------- Görünüm ----------
+
+    /// <summary>Yalnızca http ve https adresleri açılır; site adresleri internetten geldiği için denetlenir.</summary>
+    private void TarayicidaAc(string adres)
+    {
+        if (!Uri.TryCreate(adres, UriKind.Absolute, out var u) || u.Scheme is not ("http" or "https")) return;
+        try { Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true }); }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            XtraMessageBox.Show(FindForm(), "Tarayıcı açılamadı.", "Rent a car", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+
+    private void TemaDegisti(object? gonderen, EventArgs e)
+    {
+        _bant.Appearance.BackColor = _filtreler.BackColor = Tema.Renk("Bant");
+        _altBaslik.Appearance.ForeColor = Tema.Renk("Metin3");
+        _kaynak.Appearance.LinkColor = _kaynak.Appearance.VisitedColor = Tema.AltinYazi;
+        _harita.BackColor = Tema.Renk("Yuzey3");
+    }
+
+    protected override void OnSizeChanged(EventArgs e)
+    {
+        base.OnSizeChanged(e);
+        if (_filtreler is null || _filtreler.Controls.Count == 0) return; // sayfa henüz kuruluyor
+        var kenar = Tema.KenarBoslugu(this);
+        _baslik.Left = _altBaslik.Left = _filtreler.Left = kenar;
+        _filtreler.Width = Width - 2 * kenar;
+        _isaretle.Left = Width - kenar - _isaretle.Width;
+        _vazgec.Left = _isaretle.Left - LogicalToDeviceUnits(10) - _vazgec.Width;
+        _govde.Padding = new Padding(kenar, LogicalToDeviceUnits(16), kenar, 0);
+    }
+}

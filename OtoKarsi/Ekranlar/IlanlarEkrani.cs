@@ -26,9 +26,10 @@ public class IlanlarEkrani : XtraUserControl
     private readonly FlowLayoutPanel _filtreler = new() { Top = 98, Height = 44, WrapContents = false };
     private readonly ComboBoxEdit _tur = new(), _marka = new(), _model = new(), _sehir = new(), _siralama = new();
     private readonly SpinEdit _fiyat = new();
-    private readonly CheckEdit _benim = new() { Text = "Benim ilanlarım" };
+    private readonly CheckEdit _benim = new() { Text = "Benim ilanlarım" }, _kurum = new() { Visible = false };
     private readonly IlanKartlari _kartlar = new() { Dock = DockStyle.Fill };
     private List<Ilan> _ilanlar = [];
+    private int _kurumId;
     private bool _dolduruluyor;
 
     public IlanlarEkrani()
@@ -47,7 +48,7 @@ public class IlanlarEkrani : XtraUserControl
         Kutular.Liste(_sehir, [TumSehirler], 14);
         Kutular.Liste(_siralama, Siralamalar.Select(s => s.Ad));
         Kutular.BosSayi(_fiyat, 50_000, 1_000_000_000, "En çok ₺ {0:N0}", "En çok fiyat");
-        foreach (var kutu in new BaseEdit[] { _tur, _marka, _model, _sehir, _fiyat, _siralama, _benim })
+        foreach (var kutu in new BaseEdit[] { _tur, _marka, _model, _sehir, _fiyat, _siralama, _benim, _kurum })
         {
             kutu.Properties.AutoHeight = false;
             kutu.Height = 36;
@@ -65,6 +66,7 @@ public class IlanlarEkrani : XtraUserControl
         Size = new Size(1360, 760);
         ResumeLayout(false);
 
+        _kurum.CheckedChanged += (_, _) => _kurum.Visible = _kurum.Checked; // işareti kaldırınca bütün ilanlar döner
         _kartlar.IlanIstendi += IlaniAc;
         Uygulama.HesapDegisti += Yenile;
         UserLookAndFeel.Default.StyleChanged += TemaDegisti;
@@ -99,7 +101,8 @@ public class IlanlarEkrani : XtraUserControl
     private void Listele()
     {
         if (_dolduruluyor) return;
-        var kaynak = _benim.Checked && Uygulama.Hesap is KurumHesabi kurum ? Uygulama.Db.Ilanlar.KurumIlanlari(kurum.Id) : _ilanlar;
+        var kaynak = _benim.Checked && Uygulama.Hesap is KurumHesabi kurum ? Uygulama.Db.Ilanlar.KurumIlanlari(kurum.Id)
+            : _kurum.Checked ? _ilanlar.Where(i => i.KurumId == _kurumId).ToList() : _ilanlar;
         var sonuc = new IlanFiltre
         {
             Tur = _tur.SelectedIndex <= 0 ? null : (IlanTuru)(_tur.SelectedIndex - 1),
@@ -152,12 +155,26 @@ public class IlanlarEkrani : XtraUserControl
         _model.SelectedItem = arac.Model;
     }
 
+    /// <summary>Haritada seçilen kurumun ilanlarını listeler.</summary>
+    public void KurumuGoster(KiralamaYeri yer)
+    {
+        _benim.Checked = false;
+        YeniIlaniGoster();
+        _dolduruluyor = true;
+        _kurumId = yer.KurumId ?? 0;
+        _kurum.Text = _kurum.ToolTip = yer.Ad;
+        _kurum.Checked = true;
+        _dolduruluyor = false;
+        Listele();
+    }
+
     /// <summary>Açık kalan bir filtre yeni ilanı gizlemesin: filtreler kaldırılır, en yeni ilan başa gelir.</summary>
     private void YeniIlaniGoster()
     {
         _dolduruluyor = true;
         foreach (var kutu in new[] { _tur, _marka, _sehir, _siralama }) kutu.SelectedIndex = 0;
         _fiyat.EditValue = null;
+        _kurum.Checked = false;
         _dolduruluyor = false;
         Yenile();
     }

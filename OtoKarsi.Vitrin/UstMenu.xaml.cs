@@ -4,7 +4,7 @@ using OtoKarsi.Veri;
 
 namespace OtoKarsi.Vitrin;
 
-public enum Sayfa { Ana, Arama, Ilanlar, Markalar, Karsilastirma, Turkiye, Yonetim }
+public enum Sayfa { Ana, Arama, Ilanlar, Markalar, Karsilastirma, Turkiye, RentACar, Yonetim }
 
 public partial class UstMenu : UserControl
 {
@@ -20,6 +20,7 @@ public partial class UstMenu : UserControl
     public UstMenu()
     {
         InitializeComponent();
+        SizeChanged += (_, _) => Sigdir();
         VitrinTema.Bagla(this);
     }
 
@@ -31,6 +32,7 @@ public partial class UstMenu : UserControl
         Markalar.IsChecked = acik == Sayfa.Markalar;
         Karsilastirma.IsChecked = acik == Sayfa.Karsilastirma;
         Turkiye.IsChecked = acik == Sayfa.Turkiye;
+        RentACar.IsChecked = acik == Sayfa.RentACar;
         Yonetim.IsChecked = acik == Sayfa.Yonetim;
         var sayi = Uygulama.Karsilastirma.Count;
         Karsilastirma.Content = sayi == 0 ? "Karşılaştır" : $"Karşılaştır ({sayi})";
@@ -50,4 +52,16 @@ public partial class UstMenu : UserControl
     private void Cevrimdisi_Click(object gonderen, RoutedEventArgs e) => BaglantiIstendi?.Invoke();
     private void Sifre_Click(object gonderen, RoutedEventArgs e) => SifreTiklandi?.Invoke();
     private void Giris_Click(object gonderen, RoutedEventArgs e) => GirisTiklandi?.Invoke();
+
+    /// <summary>Dar pencerede aralıklar daralır, yoksa gece ve gündüz düğmesi sıkışır.</summary>
+    private void Sigdir()
+    {
+        var dar = ActualWidth < 1280;
+        Logo.Margin = new Thickness(0, 0, dar ? 22 : 40, 0);
+        foreach (var dugme in new[] { Arama, Ilanlar, Markalar, Karsilastirma, Turkiye, RentACar, Yonetim }) dugme.Margin = new Thickness(0, 0, dar ? 14 : 30, 0);
+        Tema.Margin = new Thickness(0, 0, dar ? 14 : 28, 0);
+        HesapDugmesi.Margin = Cevrimdisi.Margin = new Thickness(0, 0, dar ? 12 : 18, 0);
+        HesapAdi.MaxWidth = dar ? 100 : 180;
+        CevrimdisiYazisi.Text = dar ? "Çevrimdışı" : "Çevrimdışı · yeniden dene";
+    }
 }

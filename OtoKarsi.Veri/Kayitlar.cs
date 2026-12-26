@@ -21,6 +21,8 @@ public interface IHesapKayitlari
     List<KurumHesabi> Kurumlar();
     List<KullaniciHesabi> Kullanicilar();
     void KurumOnayla(int kurumId, bool onay);
+    /// <summary>Kurumun haritadaki yerini kaydeder. Yer Türkiye dışındaysa HesapHatasi verir.</summary>
+    void KonumKaydet(int kurumId, Konum konum);
     /// <summary>Hesabın sahibi kendi şifresini değiştirir. Eski şifre yanlışsa HesapHatasi verir.</summary>
     void SifreDegistir(int hesapId, string eski, string yeni);
     /// <summary>Şifresini unutan kurum ya da kullanıcıya yönetici yeni şifre verir. Yönetici şifresi bu yoldan değişmez.</summary>
@@ -145,6 +147,17 @@ public class HesapKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IHesapKayi
 
     public void KurumOnayla(int kurumId, bool onay) =>
         Yaz(db => db.Hesaplar.OfType<KurumHesabi>().Single(k => k.Id == kurumId).Onayli = onay);
+
+    public void KonumKaydet(int kurumId, Konum konum)
+    {
+        if (SehirRehberi.IlBul(konum) is null) throw new HesapHatasi("Türkiye içinde bir yer seç.");
+        Yaz(db =>
+        {
+            if (Bul(db, kurumId) is not KurumHesabi kurum) throw new HesapHatasi("Haritaya yalnızca kurumlar yer ekleyebilir.");
+            kurum.Enlem = konum.Enlem;
+            kurum.Boylam = konum.Boylam;
+        });
+    }
 
     public List<KullaniciHesabi> Kullanicilar() =>
         Oku(db => db.Hesaplar.OfType<KullaniciHesabi>().AsNoTracking().OrderByDescending(k => k.KayitTarihi).ToList());

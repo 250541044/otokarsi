@@ -58,6 +58,8 @@ public class IlanDetayForm : XtraForm
             });
         }
         if (sahibi is not null || Uygulama.Hesap is { AraclariYonetebilir: true }) Ekle("Sil", Sil);
+        if (_ilan.Kurum?.Konum is { } konum)
+            Ekle("Yol tarifi", () => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(konum.YolTarifi) { UseShellExecute = true }));
         return serit;
 
         SimpleButton Ekle(string yazi, Action is_)

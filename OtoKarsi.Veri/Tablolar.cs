@@ -88,6 +88,7 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
         {
             k.Property(x => x.KurumTuru).HasConversion<string>();
             k.Ignore(x => x.IlanTurleri);
+            k.Ignore(x => x.Konum);
         });
         model.Entity<Ilan>(i =>
         {
