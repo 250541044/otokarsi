@@ -12,8 +12,6 @@ namespace OtoKarsi.Ekranlar;
 public class RentACarEkrani : XtraUserControl
 {
     private const string TumIller = "Bütün Türkiye";
-    /// <summary>OpenStreetMap kuralı: harita isteyen program kendi adını söylemelidir. Adı olmayan programlar engellenir.</summary>
-    private const string HaritaAdi = "otokarsi/1.0";
     private const double SokakYakinligi = 16;
     private static readonly GeoPoint TurkiyeOrtasi = new(39.0, 35.3);
 
@@ -105,9 +103,13 @@ public class RentACarEkrani : XtraUserControl
     {
         if (!_acildi) Odakla(null); // pencerenin boyu ilk kez şimdi belli
         _acildi = true;
-        KurumlariOku();
         if (_alindi is null && Uygulama.KiralamaYerleri.Kayitli() is { } kayitli) (_osm, _alindi) = (kayitli.Yerler, kayitli.Alindi);
         IsaretlemeyiBitir();
+        Listele(false);
+        // Ortak veritabanı uzaktadır: harita ve liste onu beklemeden görünür
+        var kurumlar = await Task.Run(KurumlariOku);
+        if (IsDisposed) return;
+        _kurumlar = kurumlar;
         var guncel = _alindi is { } an && DateTime.UtcNow - an < OsmYerleri.Gecerlilik;
         if (guncel || _indiriliyor)
         {
@@ -123,10 +125,10 @@ public class RentACarEkrani : XtraUserControl
         Listele(false);
     }
 
-    private void KurumlariOku()
+    private static List<KiralamaYeri> KurumlariOku()
     {
         var sayilar = Uygulama.Db.Ilanlar.Yayindakiler().Where(i => i.Tur == IlanTuru.Kiralik).CountBy(i => i.KurumId).ToDictionary();
-        _kurumlar = Uygulama.Db.Hesaplar.Kurumlar().Where(k => k is { Onayli: true, Konum: not null })
+        return Uygulama.Db.Hesaplar.Kurumlar().Where(k => k is { Onayli: true, Konum: not null })
             .Select(k => KiralamaYeri.KurumdanYap(k, sayilar.GetValueOrDefault(k.Id))).ToList();
     }
 
@@ -168,15 +170,16 @@ public class RentACarEkrani : XtraUserControl
     private void HaritayiKur()
     {
         // Yakınlık önce ayarlanır, yoksa bütün dünya boşuna yüklenir
+        _harita.EnableAnimation = false; // canlandırma aradaki bütün yakınlıkları da indirir
         _harita.MaxZoomLevel = 19;
         _harita.ZoomLevel = 6;
         _harita.MinZoomLevel = 5;
         _harita.CenterPoint = TurkiyeOrtasi;
-        // {1} yakınlık, {2} ve {3} karonun yeridir; {0} (sunucu adı) kullanılmaz
-        var karolar = new OpenStreetMapDataProvider { TileUriTemplate = "https://tile.openstreetmap.org/{1}/{2}/{3}.png" };
+        var karolar = new OpenStreetMapDataProvider { TileUriTemplate = KaroSunucusu.AdresKalibi };
         karolar.WebRequest += (_, e) =>
         {
-            e.UserAgent = HaritaAdi;
+            if (!_harita.InvokeRequired) GorunumuBildir(); // harita sürüklenmiş ya da yakınlaşmış olabilir
+            e.UserAgent = KaroSunucusu.ProgramAdi;
             // Bileşen isteği openstreetmap.org sayfasından geliyormuş gibi gösterir; masaüstü programlarında bu yasaktır
             e.Referer = null;
         };
@@ -190,6 +193,7 @@ public class RentACarEkrani : XtraUserControl
         _harita.SelectionMode = ElementSelectionMode.None;
         _harita.NavigationPanelOptions.ShowCoordinates = false;
         _harita.NavigationPanelOptions.ShowMilesScale = false;
+        _harita.Paint += (_, _) => GorunumuBildir();
         _harita.HandleCreated += (_, _) => Tema.PaletiKoru();
         _harita.MapItemClick += (_, e) =>
         {
@@ -228,7 +232,8 @@ public class RentACarEkrani : XtraUserControl
         IgneyiKoy(_isaretleniyor ? _yeniYer : yer?.Konum);
         if (!yaklas || yer is null) return;
         _harita.SetCenterPoint(Nokta(yer.Konum), false);
-        if (_harita.ZoomLevel < SokakYakinligi - 1) _harita.ZoomLevel = SokakYakinligi;
+        if (_harita.ZoomLevel < SokakYakinligi - 1) _harita.Zoom(SokakYakinligi, false);
+        GorunumuBildir();
     }
 
     private void IgneyiKoy(Konum? konum)
@@ -248,18 +253,36 @@ public class RentACarEkrani : XtraUserControl
     {
         if (il is null)
         {
-            _harita.ZoomToRegion(new GeoPoint(42.1, 25.7), new GeoPoint(35.8, 44.8), 0.02, false);
+            Sigdir(new Konum(42.1, 25.7), new Konum(35.8, 44.8), 0.02);
             return;
         }
         var k = _gorunen.Select(y => y.Konum).ToList();
         if (k.Count < 2)
         {
             var merkez = k.Count == 1 ? k[0] : new Konum(SehirOnerisi.Sehirler[il].Enlem, SehirOnerisi.Sehirler[il].Boylam);
-            _harita.ZoomLevel = k.Count == 1 ? 14 : 11;
+            _harita.Zoom(k.Count == 1 ? 14 : 11, false);
             _harita.SetCenterPoint(Nokta(merkez), false);
+            GorunumuBildir();
             return;
         }
-        _harita.ZoomToRegion(new GeoPoint(k.Max(n => n.Enlem), k.Min(n => n.Boylam)), new GeoPoint(k.Min(n => n.Enlem), k.Max(n => n.Boylam)), 0.15, false);
+        // Yerler yan yanaysa harita tek binaya yakınlaşmasın diye en az 3-4 kilometrelik bölüm gösterilir
+        const double pay = 0.015;
+        Sigdir(new Konum(k.Max(n => n.Enlem) + pay, k.Min(n => n.Boylam) - pay), new Konum(k.Min(n => n.Enlem) - pay, k.Max(n => n.Boylam) + pay), 0.1);
+    }
+
+    private void Sigdir(Konum solUst, Konum sagAlt, double kenar)
+    {
+        _harita.ZoomToRegion(Nokta(solUst), Nokta(sagAlt), kenar, false);
+        GorunumuBildir();
+    }
+
+    /// <summary>Ekranda görünen bölümün parçaları önce yüklensin diye aracıya haber verir.</summary>
+    private void GorunumuBildir()
+    {
+        if (_harita.Width < 10 || _harita.Height < 10) return;
+        var a = (GeoPoint)_harita.ScreenPointToCoordPoint(Point.Empty);
+        var b = (GeoPoint)_harita.ScreenPointToCoordPoint(new Point(_harita.Width, _harita.Height));
+        KaroSunucusu.Gorunen(new Konum(a.Latitude, a.Longitude), new Konum(b.Latitude, b.Longitude));
     }
 
     private static GeoPoint Nokta(Konum k) => new(k.Enlem, k.Boylam);
@@ -291,7 +314,7 @@ public class RentACarEkrani : XtraUserControl
             return;
         }
         Uygulama.HesabiTazele();
-        KurumlariOku();
+        _kurumlar = KurumlariOku();
         IsaretlemeyiBitir();
         _il.SelectedIndex = 0;
         Listele(false);
