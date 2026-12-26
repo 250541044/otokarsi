@@ -93,6 +93,8 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
         {
             i.ToTable("ilanlar");
             i.Property(x => x.Fiyat).HasConversion<long>();
+            i.Property(x => x.Depozito).HasConversion<long?>();
+            i.Ignore(x => x.Donanimlar);
             i.Property(x => x.Tur).HasConversion<string>();
             i.Property(x => x.Vites).HasConversion<string>();
             i.HasOne<AracKaydi>().WithMany().HasForeignKey(x => x.AracId).OnDelete(DeleteBehavior.Restrict);

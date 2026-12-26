@@ -15,7 +15,7 @@ public static class AdaySecici
         (Aday Aday, int Bilinmeyen) Hazirla(string kod, Arac arac, Ilan? ilan)
         {
             var (uymayan, bilinmeyen) = sartlar.Denetle(arac, ilan);
-            return (new Aday(kod, arac, ilan) { Uymayan = uymayan }, bilinmeyen.Count);
+            return (new Aday(kod, arac, ilan) { Uymayan = uymayan, Bilinmeyen = bilinmeyen }, bilinmeyen.Count);
         }
 
         var hepsi = new IlanFiltre { Tur = istek.Tur, FiyatMax = istek.Butce }.Uygula(ilanlar, araclar)
@@ -28,7 +28,7 @@ public static class AdaySecici
         AdayListesi Liste(IEnumerable<(Aday Aday, int Bilinmeyen)> secilen, Uyum uyum) => new(secilen.Select(a => a.Aday).Take(EnCokAday).ToList(), uyum);
         var uyan = hepsi.Where(a => a.Aday.Uymayan.Count == 0).ToList();
         if (uyan.Any(a => a.Bilinmeyen == 0)) return Liste(uyan.Where(a => a.Bilinmeyen == 0), Uyum.Tam);
-        if (uyan.Count > 0) return Liste(uyan, Uyum.BilgiEksik);
+        if (uyan.Count > 0) return Liste(uyan.Where(a => a.Bilinmeyen == uyan.Min(u => u.Bilinmeyen)), Uyum.BilgiEksik);
         var enAz = hepsi.Select(a => a.Aday.Uymayan.Count).DefaultIfEmpty().Min();
         return Liste(hepsi.Where(a => a.Aday.Uymayan.Count == enAz), Uyum.EnYakin);
     }
@@ -76,19 +76,23 @@ public static class AracDanismani
     {
         var tur = istek.Tur == IlanTuru.Kiralik ? "kiralık" : "satılık";
         var butce = istek.Butce is { } b ? $"{(istek.Tur == IlanTuru.Kiralik ? "günlüğü " : "")}en çok ₺ {b:N0}" : "";
-        var hepsi = string.Join(", ", new[] { sartlar.ToString(), butce }.Where(s => s != ""));
+        var hepsi = string.Join(", ", new[] { sartlar.Yaz(istek.Tur), butce }.Where(s => s != ""));
         var katalogdan = istek.Tur == IlanTuru.Satilik && adaylar.All(a => a.Ilan is null);
         var ozet = uyum switch
         {
             Uyum.EnYakin => $"Şartlarının hepsine uyan {tur} araç yok ({hepsi}). En yakın olanları gösteriyorum, uymayan yanları kartlarda yazıyor.",
-            Uyum.BilgiEksik => $"Bu şartlara uyan satılık ilan yok ({hepsi}). Katalogdan modeller seçtim; renk, vites, yıl ve kilometre ancak ilanda belli olur.",
+            Uyum.BilgiEksik when adaylar.All(a => a.Ilan is null) => $"Bu şartlara uyan satılık ilan yok ({hepsi}). Katalogdan modeller seçtim; renk, kilometre, koltuk gibi bilgiler ancak ilanda belli olur.",
+            Uyum.BilgiEksik => $"Şartlarının hepsini ilanında yazan {tur} araç yok ({hepsi}). Uyabilecek olanları gösteriyorum; ilanda yazmayan bilgiyi kuruma sor.",
             _ when katalogdan => $"Uygun satılık ilan yok, katalogdan seçtim{(hepsi == "" ? "." : $": {hepsi}.")}",
             _ when hepsi == "" => $"Anlattığına göre {tur} araçlardan seçtim.",
             _ => $"Şunlara uyan {tur} araçlardan seçtim: {hepsi}."
         };
         if (istek.Sehir is { } sehir && secilen.Any(o => o.Aday.Ilan is not null) && !adaylar.Any(a => a.Ilan?.Sehir == sehir))
             ozet += $" {sehir} için uygun ilan yok, başka şehirlerdekilere baktım.";
-        if (sartlar.Bakilamayan.Count > 0) ozet += $" Kayıtlarda bulunmadığı için bakamadıklarım: {string.Join(", ", sartlar.Bakilamayan)}.";
+        var bakilamayan = sartlar.Bakilamayan.ToList();
+        if (sartlar.BagajOnemli && secilen.All(o => o.Aday.Ilan?.Bagaj is null)) bakilamayan.Add("bagaj hacmi");
+        if (sartlar.TuketimOnemli && secilen.All(o => o.Aday.Ilan?.Tuketim is null)) bakilamayan.Add("yakıt tüketimi");
+        if (bakilamayan.Count > 0) ozet += $" Kayıtlarda bulunmadığı için bakamadıklarım: {string.Join(", ", bakilamayan)}.";
         if (sartlar.Tur is { } yazilan && yazilan != istek.Tur) ozet += $" Yazında {(yazilan == IlanTuru.Kiralik ? "kiralık" : "satılık")} diyorsun ama üstte {tur} seçili.";
         if (cevapYok) ozet += " Yapay zekâ şu an cevap vermedi, bu yüzden seçimi program yaptı.";
         return ozet;

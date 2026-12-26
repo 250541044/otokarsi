@@ -46,10 +46,7 @@ public class IlanlarEkrani : XtraUserControl
         Kutular.ModeliMarkayaBagla(_marka, _model);
         Kutular.Liste(_sehir, [TumSehirler], 14);
         Kutular.Liste(_siralama, Siralamalar.Select(s => s.Ad));
-        Kutular.Sayi(_fiyat, 50_000, 1_000_000_000, "En çok ₺ {0:N0}");
-        _fiyat.Properties.AllowNullInput = DefaultBoolean.True;
-        _fiyat.Properties.NullValuePrompt = "En çok fiyat";
-        _fiyat.EditValue = null;
+        Kutular.BosSayi(_fiyat, 50_000, 1_000_000_000, "En çok ₺ {0:N0}", "En çok fiyat");
         foreach (var kutu in new BaseEdit[] { _tur, _marka, _model, _sehir, _fiyat, _siralama, _benim })
         {
             kutu.Properties.AutoHeight = false;
@@ -107,7 +104,7 @@ public class IlanlarEkrani : XtraUserControl
         {
             Tur = _tur.SelectedIndex <= 0 ? null : (IlanTuru)(_tur.SelectedIndex - 1),
             Marka = Kutular.Secim(_marka), Model = Kutular.Secim(_model), Sehir = Kutular.Secim(_sehir),
-            FiyatMax = _fiyat.EditValue is null or DBNull ? null : _fiyat.Value,
+            FiyatMax = Kutular.Deger(_fiyat),
             Siralama = Siralamalar[Math.Max(0, _siralama.SelectedIndex)].Deger
         }.Uygula(kaynak, Uygulama.Araclar);
 

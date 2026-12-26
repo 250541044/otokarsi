@@ -162,11 +162,11 @@ public partial class OneriKutusu : UserControl
         Araclar.ItemsSource = sonuc.Araclar.Select(o =>
         {
             var (a, ilan) = (o.Aday.Arac, o.Aday.Ilan);
-            var uymayan = string.Join(Environment.NewLine, o.Aday.Uymayan);
+            var uymayan = string.Join(Environment.NewLine, ilan is null || o.Aday.Bilinmeyen.Count == 0 ? o.Aday.Uymayan : [.. o.Aday.Uymayan, $"İlanda yazmıyor: {string.Join(", ", o.Aday.Bilinmeyen)}"]);
             if (ilan is null)
-                return new OneriKarti(o.Aday, a.TamAd, $"₺ {a.Fiyat:N0} · örnek fiyat, ilanı yok", $"{a.Kasa} · {a.YakitMetni} · {a.Beygir} hp", uymayan, o.Neden, "Katalogda gör →", FotoYukle.Ac(a.ResimYolu, 240), "Temsili fotoğraf");
+                return new OneriKarti(o.Aday, a.TamAd, $"₺ {a.Fiyat:N0} · örnek fiyat, ilanı yok", $"{a.Kasa} · {a.YakitMetni} · {o.Aday.Beygir} hp", uymayan, o.Neden, "Katalogda gör →", FotoYukle.Ac(a.ResimYolu, 240), "Temsili fotoğraf");
             var kendi = fotolar.TryGetValue(ilan.Id, out var veri) ? FotoYukle.Ac(veri, 240) : null;
-            return new OneriKarti(o.Aday, $"{a.TamAd} · {ilan.Yil}", $"{ilan.FiyatMetni} · {ilan.Kurum?.Unvan}, {ilan.Sehir}", $"{ilan.Renk} · {ilan.Vites} · {ilan.Yakit} · {ilan.Kilometre:N0} km",
+            return new OneriKarti(o.Aday, $"{a.TamAd} · {ilan.Yil}", $"{ilan.FiyatMetni} · {ilan.Kurum?.Unvan}, {ilan.Sehir}", $"{ilan.Renk} · {ilan.Vites} · {ilan.Yakit} · {ilan.Kilometre:N0} km{(ilan.KisaAyrinti == "" ? "" : $" · {ilan.KisaAyrinti}")}",
                 uymayan, o.Neden, "İlanı aç →", kendi ?? FotoYukle.Ac(a.ResimYolu, 240), kendi is null ? "Temsili fotoğraf" : "İlan fotoğrafı");
         }).ToList();
         Sonuc.Visibility = Visibility.Visible;

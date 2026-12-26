@@ -2,12 +2,12 @@ using System.Text.RegularExpressions;
 
 namespace OtoKarsi.Veri;
 
-public enum OzellikTuru { Renk, Vites, Yakit, Kasa, Ulke, Arac }
+public enum OzellikTuru { Renk, Vites, Yakit, Kasa, Ulke, Arac, Cekis, Hasar, Donanim }
 
 /// <summary>Bir yazıda geçen özellik. Örneğin "kırmızı" sözcüğü Renk ve Kırmızı olur.</summary>
 public record Ozellik(OzellikTuru Tur, string Deger);
 
-/// <summary>Yazıdaki renk, vites, yakıt, kasa, ülke, marka ve modelleri bulur. Küçük yazım hatalarını ve ekleri tanır: "kırmız", "otomatiği".</summary>
+/// <summary>Yazıdaki renk, vites, yakıt, kasa, donanım, ülke, marka ve modelleri bulur. Küçük yazım hatalarını ve ekleri tanır: "kırmız", "otomatiği".</summary>
 public partial class OzellikOkuyucu
 {
     /// <param name="Anlam">Olumlu: isteniyor. Olumsuz: istenmiyor. Onemsiz: "fark etmez" gibi.</param>
@@ -32,7 +32,13 @@ public partial class OzellikOkuyucu
         ("alman", OzellikTuru.Ulke, "Almanya"), ("amerikan", OzellikTuru.Ulke, "ABD"), ("fransiz", OzellikTuru.Ulke, "Fransa"), ("japon", OzellikTuru.Ulke, "Japonya"),
         ("koreli", OzellikTuru.Ulke, "Güney Kore"), ("kore", OzellikTuru.Ulke, "Güney Kore"), ("italyan", OzellikTuru.Ulke, "İtalya"), ("ingiliz", OzellikTuru.Ulke, "İngiltere"),
         ("ispanyol", OzellikTuru.Ulke, "İspanya"), ("cin mali", OzellikTuru.Ulke, "Çin"), ("cin arabasi", OzellikTuru.Ulke, "Çin"), ("yerli", OzellikTuru.Ulke, "Türkiye"),
-        ("vw", OzellikTuru.Arac, "Volkswagen"), ("reno", OzellikTuru.Arac, "Renault"), ("mercedes", OzellikTuru.Arac, "Mercedes-Benz")
+        ("vw", OzellikTuru.Arac, "Volkswagen"), ("reno", OzellikTuru.Arac, "Renault"), ("mercedes", OzellikTuru.Arac, "Mercedes-Benz"),
+        ("dort ceker", OzellikTuru.Cekis, "4x4"), ("4 ceker", OzellikTuru.Cekis, "4x4"), ("awd", OzellikTuru.Cekis, "4x4"), ("arkadan cekis", OzellikTuru.Cekis, "Arkadan itiş"),
+        ("kazasiz", OzellikTuru.Hasar, "Hasarsız"), ("degisenli", OzellikTuru.Hasar, "Değişen parçalı"), ("agir hasarli", OzellikTuru.Hasar, "Ağır hasar kayıtlı"),
+        ("cam tavan", OzellikTuru.Donanim, "Sunroof"), ("panoramik tavan", OzellikTuru.Donanim, "Sunroof"), ("kamera", OzellikTuru.Donanim, "Geri görüş kamerası"), ("geri gorus", OzellikTuru.Donanim, "Geri görüş kamerası"),
+        ("carplay", OzellikTuru.Donanim, "CarPlay / Android Auto"), ("android auto", OzellikTuru.Donanim, "CarPlay / Android Auto"), ("cruise control", OzellikTuru.Donanim, "Hız sabitleyici"),
+        ("koltuk isitma", OzellikTuru.Donanim, "Isıtmalı koltuk"), ("deri doseme", OzellikTuru.Donanim, "Deri koltuk"), ("anahtarsiz", OzellikTuru.Donanim, "Anahtarsız çalıştırma"),
+        ("bebek koltugu", OzellikTuru.Donanim, "Çocuk koltuğu"), ("kar lastigi", OzellikTuru.Donanim, "Kış lastiği")
     ];
 
     // Tek başına yazılınca başka anlama da gelen adlar yalnızca markasıyla birlikte tanınır ("Ferrari Roma", "VW Golf")
@@ -57,8 +63,11 @@ public partial class OzellikOkuyucu
         araclar = araclar.ToList();
         _markalar = araclar.Select(a => a.Marka).ToHashSet();
         foreach (var renk in Ilan.Renkler) Ekle(renk, new(OzellikTuru.Renk, renk));
+        foreach (var cekis in Ilan.Cekisler) Ekle(cekis, new(OzellikTuru.Cekis, cekis));
+        foreach (var hasar in Ilan.HasarDurumlari) Ekle(hasar, new(OzellikTuru.Hasar, hasar));
+        foreach (var donanim in Ilan.DonanimSecenekleri) Ekle(donanim, new(OzellikTuru.Donanim, donanim));
         foreach (var (sozcuk, tur, deger) in Sabitler) Ekle(sozcuk, new(tur, deger));
-        _bilinen.UnionWith(_sozluk.Values.SelectMany(o => o).Where(o => o.Tur is OzellikTuru.Renk or OzellikTuru.Vites));
+        _bilinen.UnionWith(_sozluk.Values.SelectMany(o => o).Where(o => o.Tur is not (OzellikTuru.Yakit or OzellikTuru.Kasa or OzellikTuru.Ulke or OzellikTuru.Arac))); // ötekiler araç listesinden gelir
         foreach (var a in araclar)
             _bilinen.UnionWith([new(OzellikTuru.Kasa, a.Kasa), new(OzellikTuru.Ulke, a.Ulke), new(OzellikTuru.Arac, a.Marka), new(OzellikTuru.Arac, a.TamAd), .. a.Yakitlar.Select(y => new Ozellik(OzellikTuru.Yakit, y))]);
         foreach (var a in araclar)
@@ -119,8 +128,8 @@ public partial class OzellikOkuyucu
             if (Ekler.Contains(soz[kok..]) && _sozluk.TryGetValue(soz[..kok], out var ekli)) return ekli;
         if (soz.StartsWith("otomatig")) return _sozluk["otomatik"];
         if (soz.Length < EnKisaBenzer || soz.Contains(' ') || soz.Any(char.IsAsciiDigit)) return null;
-        // Model adları aranmaz: "süper" bir harf eksik "Superb" değildir
-        return _sozluk.Where(s => (s.Value[0].Tur != OzellikTuru.Arac || _markalar.Contains(s.Value[0].Deger)) && s.Key.Length >= EnKisaBenzer && !s.Key.Contains(' ') && s.Key[0] == soz[0] && TekHata(s.Key, soz)).Select(s => s.Value).FirstOrDefault();
+        // Model adları ve ilan ayrıntıları benzetilmez: "süper" bir harf eksik "Superb", "boyası" da "boyalı" değildir
+        return _sozluk.Where(s => (s.Value[0].Tur is not (OzellikTuru.Arac or OzellikTuru.Cekis or OzellikTuru.Hasar or OzellikTuru.Donanim) || _markalar.Contains(s.Value[0].Deger)) && s.Key.Length >= EnKisaBenzer && !s.Key.Contains(' ') && s.Key[0] == soz[0] && TekHata(s.Key, soz)).Select(s => s.Value).FirstOrDefault();
     }
 
     /// <summary>İki sözcük arasında tek harf eksik, fazla, yanlış ya da yer değiştirmiş mi?</summary>

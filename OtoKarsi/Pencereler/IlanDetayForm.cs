@@ -17,7 +17,7 @@ public class IlanDetayForm : XtraForm
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         Text = $"{arac.TamAd} · {ilan.TurAdi}";
-        ClientSize = new Size(960, 640);
+        ClientSize = new Size(1120, 700);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = MinimizeBox = ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
@@ -30,12 +30,11 @@ public class IlanDetayForm : XtraForm
         bilgi.DataContext = new
         {
             Marka = arac.Marka.ToUpperInvariant(), arac.Model, Fiyat = ilan.FiyatMetni,
-            Donanim = ilan.Donanim == "" ? "–" : ilan.Donanim, Yil = ilan.Yil.ToString(), Kilometre = $"{ilan.Kilometre:N0} km", ilan.Yakit,
-            Vites = ilan.Vites.ToString(), ilan.Renk, Guc = $"{arac.Beygir:N0} hp", Kurum = ilan.Kurum is { } k ? $"{k.Unvan} ({k.KurumTuruAdi})" : "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
+            Donanim = ilan.Donanim == "" ? "" : $"{ilan.Donanim} paketi", Donanimlar = $"Donanımlar: {(ilan.Donanimlar is { } d ? string.Join(", ", d) : "belirtilmedi")}", Kurum = ilan.Kurum is { } k ? $"{k.Unvan} ({k.KurumTuruAdi})" : "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
             Aciklama = ilan.Aciklama == "" ? "Açıklama yazılmamış." : ilan.Aciklama, Tarih = $"İlan tarihi: {ilan.Tarih.ToLocalTime():d MMMM yyyy}",
             Foto = ilan.FotografNo > 0 ? "Fotoğrafı kurum ekledi." : $"Temsili fotoğraf: {arac.FotografKunyesi}"
         };
-        bilgi.HtmlTemplate.Set(Sablon, Stil);
+        bilgi.HtmlTemplate.Set(Sablon(ilan, arac), Stil);
         Controls.AddRange([bilgi, foto, Dugmeler()]);
         ResumeLayout(false);
     }
@@ -94,18 +93,26 @@ public class IlanDetayForm : XtraForm
         }
     }
 
-    private const string Sablon = """
+    /// <summary>Bilgi satırları ikişerli dizilir. Bu değerler listeden ya da sayı kutusundan gelir; elle yazılan metinler şablona değil DataContext'e konur.</summary>
+    private static string Satirlar(Ilan ilan, Arac arac)
+    {
+        (string Ad, string? Deger)[] bilgiler =
+        [
+            ("Yıl", ilan.Yil.ToString()), ("Kilometre", $"{ilan.Kilometre:N0} km"), ("Yakıt", ilan.Yakit), ("Vites", ilan.Vites.ToString()), ("Renk", ilan.Renk),
+            ilan.Beygir is { } b ? ("Güç", $"{b:N0} hp") : ("Güç (örnek)", $"{arac.Beygir:N0} hp"), .. ilan.Ayrintilar()
+        ];
+        return string.Concat(bilgiler.Chunk(2).Select(c => "<div class='satir'>" + string.Concat(c.Select(x =>
+            $"<div class='etiket'>{x.Ad}</div><div class='{(x.Deger is null ? "deger yok" : "deger")}'>{x.Deger ?? "Belirtilmedi"}</div>")) + "</div>"));
+    }
+
+    private static string Sablon(Ilan ilan, Arac arac) => $$$"""
         <div class='kutu'>
           <div class='marka'>${Marka}</div>
           <div class='model'>${Model}</div>
+          <div class='soluk'>${Donanim}</div>
           <div class='fiyat'>${Fiyat}</div>
-          <div class='satir'><div class='etiket'>Donanım</div><div>${Donanim}</div></div>
-          <div class='satir'><div class='etiket'>Yıl</div><div>${Yil}</div></div>
-          <div class='satir'><div class='etiket'>Kilometre</div><div>${Kilometre}</div></div>
-          <div class='satir'><div class='etiket'>Yakıt</div><div>${Yakit}</div></div>
-          <div class='satir'><div class='etiket'>Vites</div><div>${Vites}</div></div>
-          <div class='satir'><div class='etiket'>Renk</div><div>${Renk}</div></div>
-          <div class='satir'><div class='etiket'>Güç (örnek)</div><div>${Guc}</div></div>
+          {{{Satirlar(ilan, arac)}}}
+          <div class='donanim'>${Donanimlar}</div>
           <div class='aciklama'>${Aciklama}</div>
           <div class='kurum'>${Kurum}</div>
           <div>${Iletisim}</div>
@@ -120,7 +127,10 @@ public class IlanDetayForm : XtraForm
         .model { font-size: 28px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("Metin")}}; }
         .fiyat { font-size: 21px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("VurguYazi")}}; margin: 4px 0px 12px 0px; }
         .satir { display: flex; flex-direction: row; padding: 4px 0px; }
-        .etiket { width: 130px; color: {{Renkler.Kod("Soluk")}}; }
+        .deger { width: 125px; color: {{Renkler.Kod("Metin")}}; }
+        .yok { color: {{Renkler.Kod("Soluk")}}; }
+        .donanim { margin-top: 8px; }
+        .etiket { width: 145px; color: {{Renkler.Kod("Soluk")}}; }
         .aciklama { margin: 12px 0px; padding: 12px; border-radius: 8px; background-color: {{Renkler.Kod("Yuzey3")}}; }
         .kurum { font-size: 16px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("Metin")}}; }
         .soluk { font-size: 12px; color: {{Renkler.Kod("Soluk")}}; margin-top: 4px; }

@@ -9,6 +9,7 @@ public class IlanKartlari : KartListesi<Ilan>
         ["ModelYazi"] = i => Uygulama.Araclar.Bul(i.AracId)?.Model ?? "",
         ["DonanimYazi"] = i => i.Donanim == "" ? i.Renk : $"{i.Donanim} · {i.Renk}",
         ["Bilgi"] = i => $"{i.Yil} · {i.Kilometre:N0} km · {i.Yakit} · {i.Vites}",
+        ["AyrintiYazi"] = i => i.KisaAyrinti == "" ? "Ayrıntı belirtilmedi" : i.KisaAyrinti,
         ["KurumYazi"] = i => $"{i.Kurum?.Unvan} · {i.Sehir}",
         ["FiyatYazi"] = i => i.FiyatMetni,
         ["TurYazi"] = i => i.Yayinda ? i.TurAdi : "Yayında değil",
@@ -18,7 +19,7 @@ public class IlanKartlari : KartListesi<Ilan>
     public event Action<Ilan>? IlanIstendi;
 
     protected override IReadOnlyDictionary<string, Func<Ilan, string>> Yazilar => KartYazilari;
-    protected override int GovdeYuksekligi => 184;
+    protected override int GovdeYuksekligi => 206;
     protected override Image? Foto(Ilan i, int genislik, int yukseklik) => Resimler.IlanFotografi(i, genislik, yukseklik);
     protected override void Tiklandi(Ilan i, string oge) => IlanIstendi?.Invoke(i);
 
@@ -30,6 +31,7 @@ public class IlanKartlari : KartListesi<Ilan>
             <div class='model'>${ModelYazi}</div>
             <div class='soluk'>${DonanimYazi}</div>
             <div class='soluk'>${Bilgi}</div>
+            <div class='soluk'>${AyrintiYazi}</div>
             <div class='fiyat ayri'>${FiyatYazi}</div>
             <div class='soluk'>${KurumYazi}</div>
           </div>

@@ -10,7 +10,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Karşılaştır:** en fazla üç aracı tablo ve grafiklerle yan yana gösterme, daha iyi değeri işaretleme ve önceliğe göre "Bence bu" önerisi
 - **Markalar:** 40 markanın sayfası ve modelleri
 - **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer
-- **İlanlar:** onaylı kurumlar ilan verir; rent a car yalnızca kiralar, galeri satar ve kiralar. Marka ve model listeden seçilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
+- **İlanlar:** onaylı kurumlar ilan verir; rent a car yalnızca kiralar, galeri satar ve kiralar. Marka ve model listeden seçilir; koltuk, bagaj, tüketim, çekiş, hasar durumu, donanım ve kiralama koşulları yazılabilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
 - **Şehrine göre öneri:** 81 ilin canlı hava durumu, yedi günlük tahmini ve son iki yılın iklim verisine göre araç önerisi
 - **otokarşı AI:** bütçe, şehir ve ihtiyaca göre Google Gemini ile araç önerisi. Gemini serbest yazılan isteği şartlara çevirir ("debriyajla uğraşmak istemiyorum" → otomatik vites); renk, vites, yakıt, kasa, marka, yıl, kilometre, güç ve bütçeyi program kayıtlarla denetler ve yalnızca uyan araçlardan seçim yaptırır. Gemini'nin yazdığı neden kayda uymuyorsa gösterilmez
 - **Yönetim:** yönetici için araç ekleme, düzenleme, silme, kurum başvuruları, veritabanı ve yapay zeka ayarları

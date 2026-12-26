@@ -20,6 +20,17 @@ public static class Kutular
         p.DisplayFormat.FormatString = bicim;
     }
 
+    /// <summary>Boş bırakılabilen sayı kutusu. Boş, bilgi yazılmadı demektir.</summary>
+    public static void BosSayi(SpinEdit kutu, decimal artis, decimal enCok, string bicim, string bosYazi)
+    {
+        Sayi(kutu, artis, enCok, bicim);
+        kutu.Properties.AllowNullInput = DefaultBoolean.True;
+        kutu.Properties.NullValuePrompt = bosYazi;
+        kutu.EditValue = null;
+    }
+
+    public static decimal? Deger(SpinEdit kutu) => kutu.EditValue is null or DBNull ? null : kutu.Value;
+
     /// <summary>Yalnızca listeden seçilebilen kutu.</summary>
     public static void Liste(ComboBoxEdit kutu, IEnumerable<string> secenekler, int satir = 12)
     {

@@ -30,6 +30,25 @@ public abstract class Veritabani
 
     protected OtoKarsiBaglami Ac() => new(_secenekler);
 
+    /// <summary>
+    /// Sonraki sürümlerde eklenen sütunları var olan tablolara ekler. EnsureCreated ve CreateTables kurulmuş tabloyu değiştirmez.
+    /// Yeni sütunlar boş bırakılabilir olmalıdır, eski satırlarda değerleri yoktur.
+    /// </summary>
+    /// <param name="sutunSorgusu">Tablo adı verilince o tablodaki sütun adlarını döndüren SQL. Tablo adının yeri {0}.</param>
+    protected static void EksikSutunlariEkle(OtoKarsiBaglami db, string sutunSorgusu)
+    {
+        var sql = db.GetService<ISqlGenerationHelper>();
+        foreach (var tablo in db.Model.GetRelationalModel().Tables)
+        {
+            var olan = db.Database.SqlQueryRaw<string>(sutunSorgusu, tablo.Name).ToHashSet();
+            foreach (var sutun in tablo.Columns.Where(s => s.IsNullable && !olan.Contains(s.Name)))
+            {
+                var komut = "ALTER TABLE " + sql.DelimitIdentifier(tablo.Name, tablo.Schema) + " ADD COLUMN " + sql.DelimitIdentifier(sutun.Name) + " " + sutun.StoreType + " NULL";
+                db.Database.ExecuteSqlRaw(komut);
+            }
+        }
+    }
+
     /// <summary>İlk kurulumda hazır araç listesini ekler. Yarıda kalmasın diye hepsi tek SaveChanges (tek işlem) ile yazılır.</summary>
     protected static void HazirListeyiYukle(OtoKarsiBaglami db)
     {
@@ -50,6 +69,7 @@ public class YerelVeritabani : Veritabani
         using var db = Ac();
         db.Database.EnsureCreated();
         KurumTuruSutunuEkle(db);
+        EksikSutunlariEkle(db, "SELECT name AS Value FROM pragma_table_info({0})");
         HazirListeyiYukle(db);
     }
 
@@ -95,6 +115,7 @@ public class OrtakVeritabani : Veritabani
         // EnsureCreated burada kullanılamaz: Supabase'in kendi tablolarını görüp "zaten kurulmuş" sanıyor
         var kurulu = db.Database.SqlQueryRaw<bool>($"SELECT to_regclass('{Sema}.ayarlar') IS NOT NULL AS \"Value\"").Single();
         if (!kurulu) db.GetService<IRelationalDatabaseCreator>().CreateTables();
+        else EksikSutunlariEkle(db, $"SELECT column_name::text AS \"Value\" FROM information_schema.columns WHERE table_schema = '{Sema}' AND table_name = {{0}}");
         HazirListeyiYukle(db);
         islem.Commit();
     }

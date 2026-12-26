@@ -54,6 +54,18 @@ public class IlanKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IIlanKayitl
             kayit.Sehir = ilan.Sehir;
             kayit.Aciklama = ilan.Aciklama;
             kayit.Yayinda = ilan.Yayinda;
+            kayit.Koltuk = ilan.Koltuk;
+            kayit.Bagaj = ilan.Bagaj;
+            kayit.Tuketim = ilan.Tuketim;
+            kayit.Beygir = ilan.Beygir;
+            kayit.Cekis = ilan.Cekis;
+            kayit.Hasar = ilan.Hasar;
+            kayit.DonanimListesi = ilan.DonanimListesi;
+            var kiralik = ilan.Tur == IlanTuru.Kiralik;
+            kayit.GunlukKm = kiralik ? ilan.GunlukKm : null;
+            kayit.Depozito = kiralik ? ilan.Depozito : null;
+            kayit.EnAzYas = kiralik ? ilan.EnAzYas : null;
+            kayit.EnAzEhliyetYili = kiralik ? ilan.EnAzEhliyetYili : null;
             if (yeniFotograf is null) return;
             kayit.FotografNo++;
             kayit.Fotograf = db.IlanFotograflari.Find(kayit.Id) ?? new IlanFotografi();
