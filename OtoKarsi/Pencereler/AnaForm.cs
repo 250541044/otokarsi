@@ -34,6 +34,7 @@ public class AnaForm : XtraForm
         _menu.SayfaSecildi += SayfayiAc;
         _menu.TemaSecildi += TemaSec;
         _menu.GirisTiklandi += GirisCikis;
+        _menu.SifreTiklandi += SifreDegistir;
         _menu.BaglantiIstendi += YenidenBaglan;
         _menu.OrtakBekleniyor = () => GizliAyar.Oku(GizliAyar.OrtakBaglanti) is not null;
         _ana.AramaIstendi += AramayiAc;
@@ -201,6 +202,14 @@ public class AnaForm : XtraForm
         // Kurum ve yönetici doğrudan kendi işinin olduğu sayfaya gider
         if (Uygulama.Hesap is KurumHesabi) IlanlariAc();
         else if (Uygulama.Hesap is YoneticiHesabi) YonetimiAc();
+    }
+
+    private void SifreDegistir()
+    {
+        if (Uygulama.Hesap is not { } hesap) return;
+        using var form = new SifreDegistirForm(hesap);
+        if (form.ShowDialog(this) == DialogResult.OK)
+            XtraMessageBox.Show(this, "Şifren değişti. Bundan sonra yeni şifrenle gir.", "Şifre", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     private void HesapDegisti()

@@ -15,7 +15,12 @@
       <RadioButton x:Name="Turkiye" Style="{StaticResource MenuYazi}" Content="Türkiye" Click="Sayfa_Click"/>
       <RadioButton x:Name="Yonetim" Style="{StaticResource MenuYazi}" Content="Yönetim" Click="Sayfa_Click"/>
       <Button x:Name="Giris" DockPanel.Dock="Right" Style="{StaticResource AltinDugme}" VerticalAlignment="Center" Content="Giriş yap" Click="Giris_Click"/>
-      <TextBlock x:Name="HesapAdi" DockPanel.Dock="Right" FontSize="14" Foreground="{DynamicResource Metin2}" VerticalAlignment="Center" MaxWidth="180" TextTrimming="CharacterEllipsis" Margin="0,0,18,0"/>
+      <Button x:Name="HesapDugmesi" DockPanel.Dock="Right" Style="{StaticResource YaziDugme}" VerticalAlignment="Center" Margin="0,0,18,0" Click="Sifre_Click" AutomationProperties.Name="Şifre değiştir">
+        <StackPanel>
+          <TextBlock x:Name="HesapAdi" FontSize="14" Foreground="{DynamicResource Metin}" HorizontalAlignment="Right" MaxWidth="180" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Text="Şifre değiştir" FontSize="12" Foreground="{DynamicResource VurguYazi}" HorizontalAlignment="Right" Margin="0,1,0,0"/>
+        </StackPanel>
+      </Button>
       <Button x:Name="Cevrimdisi" DockPanel.Dock="Right" Style="{StaticResource YaziDugme}" VerticalAlignment="Center" Margin="0,0,18,0" Visibility="Collapsed" Click="Cevrimdisi_Click"
               ToolTip="Ortak veritabanına ulaşılamadı, bu bilgisayardaki kayıtlar gösteriliyor. Yeniden denemek için tıkla." AutomationProperties.Name="Çevrimdışı, yeniden bağlan">
         <TextBlock Text="Çevrimdışı · yeniden dene" FontSize="13" Foreground="{DynamicResource VurguYazi}"/>

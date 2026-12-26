@@ -5,7 +5,7 @@ using OtoKarsi.Pencereler;
 
 namespace OtoKarsi.Ekranlar;
 
-/// <summary>Araç listesi, kurum başvuruları, veritabanı bağlantısı ve yapay zekâ anahtarı. Yalnızca yönetici görür.</summary>
+/// <summary>Araç listesi, kurum başvuruları, kullanıcılar, veritabanı bağlantısı ve yapay zekâ anahtarı. Yalnızca yönetici görür.</summary>
 public class YonetimEkrani : XtraUserControl
 {
     private readonly PanelControl _icerik = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
@@ -14,6 +14,7 @@ public class YonetimEkrani : XtraUserControl
     private readonly SimpleButton _ekle = Dugme(""), _duzenle = Dugme("Düzenle"), _sil = Dugme("Sil");
     private readonly AracTablosu _tablo = new() { Dock = DockStyle.Fill };
     private readonly KurumListesi _kurumlar = new() { Dock = DockStyle.Fill };
+    private readonly KullaniciListesi _kullanicilar = new() { Dock = DockStyle.Fill };
     private readonly AyarBolumu _veritabani = new VeritabaniAyari { Dock = DockStyle.Fill }, _yapayZeka = new YapayZekaAyari { Dock = DockStyle.Fill };
 
     public YonetimEkrani()
@@ -40,12 +41,14 @@ public class YonetimEkrani : XtraUserControl
         var kurumlar = new XtraTabPage { Text = "Kurumlar", Padding = new Padding(0, 10, 0, 0) };
         kurumlar.Controls.Add(_kurumlar);
         _kurumlar.BekleyenDegisti += sayi => kurumlar.Text = sayi == 0 ? "Kurumlar" : $"Kurumlar ({sayi} onay bekliyor)";
+        var kullanicilar = new XtraTabPage { Text = "Kullanıcılar", Padding = new Padding(0, 10, 0, 0) };
+        kullanicilar.Controls.Add(_kullanicilar);
         var sekmeler = new XtraTabControl { Dock = DockStyle.Fill };
         var veritabani = new XtraTabPage { Text = "Veritabanı", Padding = new Padding(0, 10, 0, 0) };
         veritabani.Controls.Add(_veritabani);
         var yapayZeka = new XtraTabPage { Text = "Yapay zekâ", Padding = new Padding(0, 10, 0, 0) };
         yapayZeka.Controls.Add(_yapayZeka);
-        sekmeler.TabPages.AddRange([araclar, kurumlar, veritabani, yapayZeka]);
+        sekmeler.TabPages.AddRange([araclar, kurumlar, kullanicilar, veritabani, yapayZeka]);
         _icerik.Controls.AddRange([sekmeler, _baslik]);
         Controls.Add(_icerik);
         ResumeLayout(false);
@@ -59,12 +62,13 @@ public class YonetimEkrani : XtraUserControl
         Listele();
     }
 
-    /// <summary>Sayfa her açıldığında yeni kurum başvuruları görünsün.</summary>
+    /// <summary>Sayfa her açıldığında yeni başvurular ve üyeler görünsün.</summary>
     public void Yenile()
     {
         _veritabani.Yenile();
         _yapayZeka.Yenile();
         _kurumlar.Listele();
+        _kullanicilar.Listele();
     }
 
     protected override void OnSizeChanged(EventArgs e)

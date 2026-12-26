@@ -11,7 +11,7 @@ using OtoKarsi.Vitrin;
 
 namespace OtoKarsi.Pencereler;
 
-/// <summary>Giriş ve üyelik pencerelerinin ortak yanı: otokarşı görünümü, hesap türü seçimi, alanlar ve hata gösterimi.</summary>
+/// <summary>Giriş, üyelik ve şifre pencerelerinin ortak yanı: otokarşı görünümü, hesap türü seçimi, alanlar ve hata gösterimi.</summary>
 public abstract class HesapFormu : XtraForm
 {
     private const int PanelGenisligi = 340, FormGenisligi = 480, AlanYuksekligi = 64;
@@ -123,7 +123,8 @@ public abstract class HesapFormu : XtraForm
         if (_mesaj.Text == " ") _mesaj.Text = mesaj; // düğmenin üstünde ilk hata yazar
     }
 
-    protected void Tamamla(Hesap hesap)
+    /// <summary>İşlem bitince çağrılır: hesap giriş yapmış olur ve pencere kapanır.</summary>
+    protected virtual void Tamamla(Hesap hesap)
     {
         Uygulama.HesapAyarla(hesap);
         DialogResult = DialogResult.OK;

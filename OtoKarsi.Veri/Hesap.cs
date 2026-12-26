@@ -44,9 +44,15 @@ public abstract class Hesap
     public void GirisBilgisiVer(string kullaniciAdi, string sifre)
     {
         if (string.IsNullOrWhiteSpace(kullaniciAdi)) throw new HesapHatasi("Kullanıcı adını yaz.");
-        if (sifre.Length < EnKisaSifre) throw new HesapHatasi($"Şifre en az {EnKisaSifre} karakter olmalı.");
+        SifreYenile(sifre);
         KullaniciAdi = kullaniciAdi.Trim();
         Anahtar = AnahtarYap(kullaniciAdi);
+    }
+
+    /// <summary>Eski şifre artık çalışmaz. Her seferinde yeni tuz üretilir.</summary>
+    internal void SifreYenile(string sifre)
+    {
+        if (sifre.Length < EnKisaSifre) throw new HesapHatasi($"Şifre en az {EnKisaSifre} karakter olmalı.");
         Tuz = RandomNumberGenerator.GetBytes(16);
         Ozet = OzetCikar(sifre, Tuz);
     }

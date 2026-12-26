@@ -7,10 +7,10 @@ namespace OtoKarsi.Pencereler;
 public class GirisForm : HesapFormu
 {
     private readonly TextEdit _ad = new(), _sifre = SifreKutusu();
-    private readonly HyperlinkLabelControl _uyeOl = Baglanti(), _digerGiris = Baglanti();
+    private readonly HyperlinkLabelControl _uyeOl = Baglanti(), _digerGiris = Baglanti(), _unuttum = Baglanti();
     private readonly LayoutControlItem[] _alanlar;
     private readonly bool _kullaniciGirisi;
-    private LayoutControlItem? _uyeOlSatiri;
+    private LayoutControlItem? _uyeOlSatiri, _unuttumSatiri;
     private bool _ilkYonetici;
 
     public GirisForm(HesapTuru tur = HesapTuru.Kullanici)
@@ -20,6 +20,8 @@ public class GirisForm : HesapFormu
         _alanlar = [Alan("Kullanıcı adı", _ad), Alan("Şifre", _sifre)];
         _uyeOl.Text = _kullaniciGirisi ? "Hesabın yok mu? Üye ol" : "Kurumun kayıtlı değil mi? Kurum hesabı aç";
         _digerGiris.Text = _kullaniciGirisi ? "Kurum veya yönetici misin? Kurumsal girişe geç" : "Kullanıcı girişine dön";
+        _unuttum.Text = "Şifremi unuttum";
+        _unuttum.Click += (_, _) => XtraMessageBox.Show(this, UnuttumYazisi, "Şifremi unuttum", MessageBoxButtons.OK, MessageBoxIcon.Information);
         _uyeOl.Click += (_, _) => UyeOl();
         _digerGiris.Click += (_, _) => DigerGiriseGec();
         Bitir(tur, 2, _kullaniciGirisi ? 126 : 184);
@@ -39,6 +41,7 @@ public class GirisForm : HesapFormu
 
     protected override void AltSatirlar()
     {
+        _unuttumSatiri = Satir(_unuttum);
         _uyeOlSatiri = Satir(_uyeOl);
         Satir(_digerGiris);
     }
@@ -57,6 +60,7 @@ public class GirisForm : HesapFormu
             });
         DugmeYazisi = _ilkYonetici ? "Yönetici hesabı oluştur" : Tur == HesapTuru.Kullanici ? "Giriş yap" : $"{Tur.Ad()} girişi yap";
         Goster(!_ilkYonetici, _alanlar);
+        if (_unuttumSatiri is not null) Goster(!_ilkYonetici, _unuttumSatiri);
         if (_uyeOlSatiri is not null) Goster(Tur != HesapTuru.Yonetici, _uyeOlSatiri);
     }
 
@@ -83,6 +87,10 @@ public class GirisForm : HesapFormu
             : $"Bu hesabın türü {hesap.Tur.Ad()}. Üstten {hesap.Tur.Ad()} seçeneğine geç.");
         return null;
     }
+
+    private string UnuttumYazisi => Tur == HesapTuru.Yonetici
+        ? "Yönetici şifresi programdan sıfırlanamaz. Veritabanının sahibi eski yönetici hesabını silerse Yönetim sayfası yeni hesap açtırır. Adımlar README dosyasında yazıyor."
+        : "Yöneticiye kullanıcı adını söyle. Sana Yönetim sayfasından yeni şifre verir, girince onu değiştirebilirsin.";
 
     private void DigerGiriseGec() => DialogResult = DialogResult.Retry;
 

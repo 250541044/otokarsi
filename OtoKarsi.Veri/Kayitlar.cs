@@ -19,7 +19,12 @@ public interface IHesapKayitlari
     Hesap? GirisYap(string kullaniciAdi, string sifre);
     Hesap? Getir(int id);
     List<KurumHesabi> Kurumlar();
+    List<KullaniciHesabi> Kullanicilar();
     void KurumOnayla(int kurumId, bool onay);
+    /// <summary>Hesabın sahibi kendi şifresini değiştirir. Eski şifre yanlışsa HesapHatasi verir.</summary>
+    void SifreDegistir(int hesapId, string eski, string yeni);
+    /// <summary>Şifresini unutan kurum ya da kullanıcıya yönetici yeni şifre verir. Yönetici şifresi bu yoldan değişmez.</summary>
+    void SifreVer(int hesapId, string yeni, Hesap veren);
 }
 
 public interface IAyarKayitlari
@@ -140,6 +145,30 @@ public class HesapKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IHesapKayi
 
     public void KurumOnayla(int kurumId, bool onay) =>
         Yaz(db => db.Hesaplar.OfType<KurumHesabi>().Single(k => k.Id == kurumId).Onayli = onay);
+
+    public List<KullaniciHesabi> Kullanicilar() =>
+        Oku(db => db.Hesaplar.OfType<KullaniciHesabi>().AsNoTracking().OrderByDescending(k => k.KayitTarihi).ToList());
+
+    public void SifreDegistir(int hesapId, string eski, string yeni) => Yaz(db =>
+    {
+        var hesap = Bul(db, hesapId);
+        if (!hesap.SifreDogruMu(eski)) throw new HesapHatasi("Şu anki şifren yanlış.");
+        hesap.SifreYenile(yeni);
+    });
+
+    public void SifreVer(int hesapId, string yeni, Hesap veren)
+    {
+        if (!veren.AraclariYonetebilir) throw new HesapHatasi("Yeni şifreyi yalnızca yönetici verebilir.");
+        Yaz(db =>
+        {
+            var hesap = Bul(db, hesapId);
+            if (hesap is YoneticiHesabi) throw new HesapHatasi("Yönetici şifresini yalnızca sahibi değiştirebilir.");
+            hesap.SifreYenile(yeni);
+        });
+    }
+
+    private static Hesap Bul(OtoKarsiBaglami db, int id) =>
+        db.Hesaplar.FirstOrDefault(h => h.Id == id) ?? throw new HesapHatasi("Bu hesap artık yok.");
 }
 
 public class AyarKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IAyarKayitlari

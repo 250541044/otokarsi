@@ -9,7 +9,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Katalog:** 191 modelin bilgileri; ilanı olan modelden ilanlarına geçiş, marka, ülke, kasa, yakıt, fiyat ve teknik değerlere göre arama
 - **Karşılaştır:** en fazla üç aracı tablo ve grafiklerle yan yana gösterme, daha iyi değeri işaretleme ve önceliğe göre "Bence bu" önerisi
 - **Markalar:** 40 markanın sayfası ve modelleri
-- **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer
+- **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer. Herkes şifresini kendisi değiştirebilir, unutana yönetici yeni şifre verir
 - **İlanlar:** onaylı kurumlar ilan verir; rent a car yalnızca kiralar, galeri satar ve kiralar. Marka ve model listeden seçilir; koltuk, bagaj, tüketim, çekiş, hasar durumu, donanım ve kiralama koşulları yazılabilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
 - **Şehrine göre öneri:** 81 ilin canlı hava durumu, yedi günlük tahmini ve son iki yılın iklim verisine göre araç önerisi
 - **Türkiye haritası:** seçilen ilin fotoğraflı önemli yerleri ve iklimine, yollarına göre uygun araç tipi (SUV, sedan, hatchback, station wagon) ile aranacak özellikler
@@ -50,6 +50,12 @@ Veritabanı ilk açılışta kendiliğinden oluşur. Yönetim ekranı ilk giriş
 **Ortak veritabanına bağlanmak (isteğe bağlı):** [Supabase](https://supabase.com) üzerinde ücretsiz bir proje aç, Connect bölümünden Session pooler adresini kopyala. Programda Yönetim → Veritabanı sekmesine adresi ve veritabanı şifresini yaz. Tablolar ilk bağlantıda kurulur. Bağlantı bilgisi koda ya da bu depoya yazılmaz, bilgisayarda Windows hesabına bağlı olarak şifrelenir (DPAPI).
 
 Program veritabanına doğrudan bağlandığı için bu bilgiyi yalnızca güvendiğin bilgisayarlara gir. Herkese açık bir sürümde araya bir sunucu (API) konması gerekir.
+
+**Yönetici şifresi unutulursa:** güvenlik nedeniyle programdan sıfırlanamaz. Ortak veritabanının sahibi Supabase'deki SQL Editor'da aşağıdaki komutu çalıştırır, sonra programda Yönetim'e basınca yeni yönetici hesabı açılır. Kurumlar, kullanıcılar ve ilanlar etkilenmez.
+
+```sql
+delete from otokarsi.hesaplar where tur = 'yonetici';
+```
 
 **Yapay zeka önerisi (isteğe bağlı):** [Google AI Studio](https://aistudio.google.com) üzerinde ücretsiz bir Gemini API anahtarı al ve Yönetim → Yapay zekâ sekmesine yapıştır. Anahtar kaydedilmeden önce denenir ve o da şifreli saklanır. Gemini'ye yalnızca yazılan ihtiyaç, bütçe, şehir ve aday araçların bilgileri gider; kurum adı ve telefonu gitmez.
 
