@@ -1,0 +1,2048 @@
+[
+ {
+  "ad": "Adana",
+  "sinir": "M555.9,284.3 L555.2,286.6 L555.4,290.1 L557.6,295.4 L554.5,302.2 L546.8,303.1 L540.6,307.5 L532.8,321.8 L532.7,329.5 L533.9,331.7 L531.2,337.0 L532.4,337.4 L538.9,333.9 L540.5,335.0 L542.0,338.3 L541.0,343.8 L536.1,348.4 L534.3,352.0 L535.4,353.5 L530.7,359.2 L528.2,361.1 L521.6,361.1 L519.5,362.5 L518.6,364.6 L518.8,363.4 L518.3,363.7 L518.1,365.5 L517.7,364.8 L516.2,364.7 L515.8,365.6 L516.6,365.1 L517.3,366.9 L519.7,364.1 L519.4,363.3 L520.9,362.9 L520.5,365.0 L521.1,363.6 L520.9,365.0 L523.7,364.6 L523.5,364.0 L524.5,364.7 L520.5,367.6 L519.3,371.9 L517.2,372.8 L516.4,374.5 L508.7,372.8 L504.6,376.3 L504.1,374.3 L503.8,374.0 L505.0,372.0 L501.8,370.4 L502.0,369.3 L501.1,368.7 L500.8,369.6 L500.0,368.6 L501.1,368.1 L500.1,367.0 L496.4,366.0 L495.5,367.1 L496.2,368.1 L501.2,371.6 L503.9,374.9 L487.0,364.6 L482.7,363.9 L484.5,361.9 L488.9,360.8 L490.6,357.7 L490.7,355.4 L489.9,347.5 L487.1,342.8 L483.2,339.6 L481.9,333.8 L476.0,320.3 L476.1,314.6 L479.9,310.6 L479.8,307.0 L477.6,301.7 L478.1,299.9 L480.3,298.3 L488.4,299.0 L491.3,297.7 L498.1,290.1 L497.8,284.7 L499.6,282.0 L510.7,284.3 L519.2,281.9 L522.3,275.0 L539.5,266.6 L547.2,251.4 L554.6,248.1 L558.4,247.9 L560.7,249.5 L564.3,257.9 L560.9,262.1 L556.2,279.2 L555.9,284.3 Z",
+  "merkezX": 516.3,
+  "merkezY": 301.4,
+  "yerler": [
+   {
+    "ad": "Taşköprü",
+    "aciklama": "Seyhan Nehri üzerindeki Roma köprüsü. Şehrin iki yakasını birleştirir.",
+    "dosya": "adana-1.jpg",
+    "kunye": "MUSTAFA TOR · CC BY-SA 2.5"
+   },
+   {
+    "ad": "Varda Köprüsü",
+    "aciklama": "Karaisalı'da vadiyi geçen taş kemerli demiryolu köprüsü.",
+    "dosya": "adana-2.jpg",
+    "kunye": "Zeynel Cebeci · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Anavarza",
+    "aciklama": "Ovaya bakan sarp kayalığın üstündeki kalesiyle antik kent.",
+    "dosya": "adana-3.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Adıyaman",
+  "sinir": "M676.3,272.8 L686.8,272.8 L694.4,271.1 L698.0,269.3 L699.9,266.7 L702.4,267.4 L704.7,266.2 L706.8,267.9 L705.0,275.5 L697.9,279.5 L693.7,284.7 L692.9,286.7 L693.0,292.6 L691.6,295.7 L685.3,299.4 L685.8,301.7 L685.3,302.8 L674.2,307.1 L667.1,313.0 L659.4,313.3 L650.5,318.4 L645.5,316.8 L641.4,312.5 L631.8,309.3 L625.7,311.4 L622.8,311.4 L620.3,308.9 L614.4,306.8 L612.1,304.5 L612.4,298.7 L621.3,290.6 L628.7,290.0 L630.4,287.9 L633.8,286.8 L641.3,288.2 L651.7,284.4 L649.3,273.0 L663.0,265.7 L670.1,263.6 L675.2,265.7 L674.7,267.7 L671.5,270.7 L676.3,272.8 Z",
+  "merkezX": 648.9,
+  "merkezY": 300.2,
+  "yerler": [
+   {
+    "ad": "Nemrut Dağı",
+    "aciklama": "2.150 metredeki dev heykelleriyle Kommagene krallığının anıt mezarı.",
+    "dosya": "adiyaman-1.jpg",
+    "kunye": "Klearchos Kapoutsis from Santo… · CC BY 2.0"
+   },
+   {
+    "ad": "Cendere Köprüsü",
+    "aciklama": "Roma döneminden kalan, Cendere Çayı üzerindeki tek kemerli köprü.",
+    "dosya": "adiyaman-2.jpg",
+    "kunye": "Damien Halleux Radermecker fro… · CC BY-SA 2.0"
+   },
+   {
+    "ad": "Karakuş Tümülüsü",
+    "aciklama": "Kâhta'da, üstünde kartal olan sütunuyla bilinen Kommagene mezar tepesi.",
+    "dosya": "adiyaman-3.jpg",
+    "kunye": "Bernard Gagnon · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Afyonkarahisar",
+  "sinir": "M298.9,201.4 L300.1,204.5 L303.9,206.5 L316.1,206.2 L316.8,215.4 L312.3,224.5 L310.6,230.6 L311.7,234.0 L315.2,236.8 L293.6,250.5 L290.9,249.7 L286.6,244.8 L284.7,244.8 L269.7,259.6 L261.5,262.6 L255.1,266.5 L247.3,274.2 L242.1,277.9 L239.9,280.2 L237.8,285.5 L238.7,289.0 L237.0,291.3 L233.0,293.8 L226.6,293.3 L220.3,294.9 L218.8,291.0 L213.9,288.8 L210.9,288.8 L211.0,279.7 L224.4,272.1 L229.4,267.2 L230.5,264.2 L230.2,262.2 L224.3,251.5 L215.7,248.7 L216.5,245.3 L221.7,236.1 L222.9,231.7 L232.2,226.4 L234.3,224.3 L242.3,206.5 L248.2,204.0 L250.8,201.4 L251.8,198.6 L254.5,199.8 L256.4,203.7 L260.0,207.1 L261.4,207.2 L268.0,203.8 L269.7,200.9 L274.2,198.2 L279.5,201.8 L287.4,197.8 L292.6,193.4 L295.9,194.2 L298.9,201.4 Z",
+  "merkezX": 264.9,
+  "merkezY": 239.9,
+  "yerler": [
+   {
+    "ad": "Afyonkarahisar Kalesi",
+    "aciklama": "Şehrin ortasında, 226 metrelik volkanik kayanın tepesinde.",
+    "dosya": "afyonkarahisar-1.jpg",
+    "kunye": "Gargarapalvin · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Ayazini",
+    "aciklama": "Frig Vadisi'nde kayaya oyulmuş kilise ve yerleşimleriyle bilinen köy.",
+    "dosya": "afyonkarahisar-2.jpg",
+    "kunye": "Klaus-Peter Simon · CC BY 3.0"
+   },
+   {
+    "ad": "Ulu Cami",
+    "aciklama": "13. yüzyıldan kalan, ahşap direkli Selçuklu camisi.",
+    "dosya": "afyonkarahisar-3.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Ağrı",
+  "sinir": "M921.6,150.7 L921.5,159.5 L924.7,161.3 L925.9,161.3 L928.6,157.7 L933.3,157.6 L939.4,159.1 L952.8,166.7 L961.1,166.1 L964.9,167.6 L968.4,167.7 L972.5,166.2 L978.5,166.0 L978.2,170.4 L975.4,175.0 L976.3,179.0 L975.3,180.9 L975.7,183.3 L974.8,185.1 L968.5,187.6 L964.5,185.0 L961.9,185.6 L960.7,187.2 L960.0,187.1 L960.3,185.7 L956.5,185.4 L955.4,188.3 L954.5,187.6 L950.9,188.6 L938.2,187.7 L934.5,192.2 L931.8,193.2 L926.7,190.6 L923.2,186.5 L916.3,185.5 L911.0,190.5 L906.4,190.9 L905.2,191.9 L905.5,193.4 L909.7,196.6 L909.8,201.3 L908.8,203.1 L899.6,207.0 L892.2,208.0 L888.2,209.9 L887.1,201.8 L884.1,195.7 L881.8,194.2 L876.1,187.4 L873.5,181.5 L873.3,180.0 L876.4,174.5 L875.5,163.8 L873.9,161.4 L864.1,158.2 L862.6,155.0 L863.7,153.6 L870.4,154.2 L878.7,149.3 L882.4,151.3 L886.1,151.3 L906.4,145.2 L920.4,148.4 L921.6,150.7 Z",
+  "merkezX": 908.6,
+  "merkezY": 161.4,
+  "yerler": [
+   {
+    "ad": "İshak Paşa Sarayı",
+    "aciklama": "Doğubayazıt'ta ovaya bakan, 1784'te tamamlanan Osmanlı sarayı.",
+    "dosya": "agri-1.jpg",
+    "kunye": "Omer404 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Ağrı Dağı",
+    "aciklama": "5.137 metreyle Türkiye'nin en yüksek dağı.",
+    "dosya": "agri-2.jpg",
+    "kunye": "Cemil1280 · FAL"
+   }
+  ]
+ },
+ {
+  "ad": "Aksaray",
+  "sinir": "M446.0,222.9 L448.9,226.1 L446.0,233.8 L449.5,237.6 L453.3,247.4 L455.7,249.7 L454.4,254.5 L454.1,259.6 L455.8,262.8 L455.5,268.2 L452.4,270.0 L449.2,275.2 L445.0,274.3 L442.9,275.5 L441.8,278.0 L423.9,281.9 L409.2,283.4 L405.0,282.2 L402.3,278.7 L396.0,264.6 L396.1,262.0 L399.2,255.8 L400.0,250.4 L403.3,241.5 L407.7,236.6 L418.9,231.6 L426.3,231.4 L431.4,227.0 L432.6,223.7 L429.6,215.4 L431.5,211.8 L439.4,218.8 L444.5,220.2 L446.0,222.9 Z",
+  "merkezX": 425.9,
+  "merkezY": 262.6,
+  "yerler": [
+   {
+    "ad": "Hasan Dağı",
+    "aciklama": "3.268 metrelik sönmüş yanardağ.",
+    "dosya": "aksaray-1.jpg",
+    "kunye": "Dr. Hans-Helmut Bissem · Kamu malı"
+   },
+   {
+    "ad": "Ihlara Vadisi",
+    "aciklama": "Melendiz Çayı'nın oyduğu, içinde kaya kiliseleri olan kanyon.",
+    "dosya": "aksaray-2.jpg",
+    "kunye": "Josep Renalias Lohen11 · CC BY 4.0"
+   },
+   {
+    "ad": "Tuz Gölü",
+    "aciklama": "Yazın bembeyaz tuz düzlüğüne dönen büyük göl.",
+    "dosya": "aksaray-3.jpg",
+    "kunye": "halisyalcinkaya · CC BY 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Amasya",
+  "sinir": "M523.4,87.4 L530.6,88.2 L536.5,87.5 L542.0,89.6 L548.2,85.5 L549.4,80.5 L552.3,80.6 L558.1,82.4 L558.3,85.3 L562.0,87.9 L560.4,91.0 L562.5,94.5 L563.3,98.7 L561.7,103.7 L555.7,110.9 L549.3,115.2 L544.5,116.1 L540.9,115.1 L536.7,112.3 L530.8,112.4 L524.2,124.0 L516.9,127.5 L514.5,130.1 L513.6,133.1 L506.3,132.8 L504.3,130.5 L504.9,121.9 L510.3,114.6 L511.1,107.6 L509.2,104.8 L500.4,101.4 L494.9,101.1 L491.3,98.3 L488.4,89.6 L489.5,89.0 L489.7,82.4 L491.8,77.0 L491.9,73.2 L512.2,78.4 L520.4,84.1 L521.5,86.2 L523.4,87.4 Z",
+  "merkezX": 528.5,
+  "merkezY": 100.6,
+  "yerler": [
+   {
+    "ad": "Amasya Kalesi",
+    "aciklama": "Yeşilırmak'a ve şehre tepeden bakan kale.",
+    "dosya": "amasya-1.jpg",
+    "kunye": "Zeynel Cebeci · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Kral Kaya Mezarları",
+    "aciklama": "Pontus krallarının kayalara oyulmuş mezarları, altında eski Amasya evleri.",
+    "dosya": "amasya-2.jpg",
+    "kunye": "TUSLOG Detachment 3-2 · Kamu malı"
+   },
+   {
+    "ad": "Boraboy Gölü",
+    "aciklama": "Taşova yakınında, ormanla çevrili heyelan set gölü.",
+    "dosya": "amasya-3.jpg",
+    "kunye": "Burak Önder · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Ankara",
+  "sinir": "M393.3,118.2 L395.0,122.4 L397.4,123.7 L400.7,123.5 L402.4,120.1 L404.8,119.9 L421.3,127.2 L417.4,132.3 L413.4,142.6 L415.5,148.0 L415.5,151.6 L414.4,153.5 L406.1,158.2 L402.0,162.3 L400.1,169.2 L400.0,174.1 L398.4,181.6 L395.7,187.3 L398.4,190.4 L402.7,191.2 L403.8,193.9 L402.5,197.3 L405.2,201.6 L410.9,195.4 L414.5,200.9 L432.4,210.0 L429.6,215.4 L432.6,224.8 L431.4,227.0 L426.5,231.3 L418.9,231.6 L407.7,236.6 L402.3,226.2 L402.9,209.8 L393.3,193.9 L389.6,197.7 L386.4,197.8 L384.7,201.8 L381.7,203.9 L378.0,202.1 L375.0,202.2 L370.2,206.9 L368.2,210.2 L360.6,209.0 L356.1,212.7 L347.1,207.8 L338.6,210.3 L336.2,209.5 L325.8,200.8 L331.5,197.2 L332.4,186.9 L331.5,178.8 L327.1,171.5 L324.0,163.7 L323.9,161.2 L325.9,158.5 L324.5,154.1 L321.3,153.6 L316.1,146.6 L312.0,144.7 L289.2,142.8 L281.3,144.5 L277.2,144.3 L275.9,143.4 L275.6,139.2 L273.6,136.4 L277.8,130.9 L282.5,127.6 L282.0,120.7 L283.2,118.1 L287.6,119.2 L293.7,122.7 L309.4,125.2 L316.6,122.9 L321.2,123.7 L326.8,122.8 L339.4,117.5 L351.1,118.1 L356.5,110.5 L354.1,102.4 L357.8,98.9 L365.7,99.0 L381.3,105.9 L393.3,118.2 Z",
+  "merkezX": 363.2,
+  "merkezY": 144.8,
+  "yerler": [
+   {
+    "ad": "Anıtkabir",
+    "aciklama": "Mustafa Kemal Atatürk'ün anıt mezarı.",
+    "dosya": "ankara-1.jpg",
+    "kunye": "William Neuheisel from DC, US · CC BY 2.0"
+   },
+   {
+    "ad": "Ankara Kalesi",
+    "aciklama": "Altındağ'da eski şehre bakan tarihî kale.",
+    "dosya": "ankara-2.jpg",
+    "kunye": "Bernard Gagnon · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Atakule",
+    "aciklama": "Çankaya'da, şehri tepeden gösteren kule.",
+    "dosya": "ankara-3.jpg",
+    "kunye": "A.Savin · FAL"
+   }
+  ]
+ },
+ {
+  "ad": "Antalya",
+  "sinir": "M215.7,402.7 L216.2,403.4 L214.8,404.0 L214.9,403.7 L215.7,402.7 Z M207.3,401.0 L207.1,402.2 L208.0,402.5 L205.5,404.1 L207.3,401.0 Z M223.9,399.0 L222.2,400.9 L222.2,400.4 L220.1,400.9 L223.9,399.0 Z M303.3,322.6 L317.8,323.7 L323.9,326.3 L343.9,345.5 L346.9,355.5 L353.9,357.5 L356.2,362.1 L355.5,367.3 L357.9,374.8 L360.5,378.3 L365.9,382.4 L364.7,386.6 L365.3,393.3 L361.9,404.8 L359.5,406.0 L357.1,404.9 L347.1,396.5 L346.1,392.9 L343.0,389.8 L340.4,384.4 L333.4,376.3 L332.1,376.0 L331.9,376.8 L331.1,377.0 L330.2,375.1 L320.2,371.9 L318.7,369.6 L314.9,369.3 L309.1,364.7 L300.1,361.3 L300.1,360.2 L297.1,358.2 L280.4,355.0 L267.5,355.9 L264.6,353.2 L260.5,355.5 L258.1,359.2 L257.9,367.2 L257.0,369.1 L257.3,371.4 L258.9,372.9 L257.2,375.9 L257.6,376.7 L256.4,377.4 L254.6,380.9 L254.7,382.8 L253.2,383.2 L253.8,384.1 L253.0,385.6 L255.7,389.9 L252.5,391.2 L252.6,392.2 L253.6,392.2 L253.6,393.6 L249.3,398.2 L249.5,393.8 L247.5,394.2 L242.9,391.2 L238.7,391.1 L236.1,392.1 L236.2,394.0 L235.5,393.6 L234.4,395.7 L231.5,394.9 L227.4,397.9 L224.3,396.6 L222.7,398.1 L222.5,399.2 L220.4,399.1 L219.5,399.5 L220.6,399.3 L218.0,401.1 L219.5,400.9 L217.6,402.6 L215.9,402.8 L217.1,401.6 L214.0,401.3 L211.9,403.5 L211.7,402.0 L210.5,402.3 L209.2,400.8 L209.8,399.9 L210.2,400.6 L210.0,399.1 L206.8,399.8 L209.2,398.5 L200.3,397.4 L199.4,398.1 L200.1,397.1 L197.9,397.2 L197.5,395.9 L198.2,394.8 L196.9,394.6 L195.7,394.6 L196.0,395.6 L194.9,396.8 L192.8,395.7 L189.8,392.2 L192.0,390.9 L193.6,385.4 L193.5,382.7 L206.3,371.2 L207.9,360.3 L211.4,353.9 L212.0,350.9 L215.5,349.8 L218.5,346.1 L220.5,337.4 L224.2,333.0 L230.8,329.7 L244.7,325.1 L247.0,325.6 L248.7,329.4 L251.3,330.7 L267.2,329.8 L270.0,330.6 L274.0,321.4 L276.8,320.7 L279.9,322.7 L289.4,319.6 L292.4,317.5 L296.8,317.3 L299.5,320.9 L303.3,322.6 Z",
+  "merkezX": 225.7,
+  "merkezY": 380.1,
+  "yerler": [
+   {
+    "ad": "Aspendos",
+    "aciklama": "Serik'te, sahnesi ayakta kalan Roma tiyatrosuyla ünlü antik kent.",
+    "dosya": "antalya-1.jpg",
+    "kunye": "Saffron Blaze · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Düden Şelalesi",
+    "aciklama": "Şehir merkezine yaklaşık 10 kilometredeki şelale.",
+    "dosya": "antalya-2.jpg",
+    "kunye": "داود مجتهدی · Kamu malı"
+   },
+   {
+    "ad": "Hadrian Kapısı",
+    "aciklama": "İmparator Hadrianus'un 130 yılındaki ziyareti için yapılan üç kemerli kapı.",
+    "dosya": "antalya-3.jpg",
+    "kunye": "Cobija · CC0"
+   }
+  ]
+ },
+ {
+  "ad": "Ardahan",
+  "sinir": "M888.8,40.3 L892.6,40.4 L891.8,43.5 L890.4,44.8 L891.2,46.4 L893.4,47.7 L894.2,45.9 L895.7,45.6 L896.2,47.2 L899.5,49.1 L902.4,54.0 L906.4,55.6 L907.8,58.0 L911.6,59.2 L907.5,62.3 L911.0,62.4 L913.1,66.3 L912.8,67.5 L915.7,67.1 L914.7,68.8 L914.7,73.2 L912.8,77.1 L910.1,79.0 L904.8,80.1 L896.7,84.0 L894.6,88.6 L894.3,94.5 L892.6,98.3 L885.8,100.4 L881.0,103.1 L877.7,103.1 L874.8,97.7 L869.0,90.2 L866.6,84.2 L866.5,80.3 L870.0,73.5 L874.7,68.8 L878.2,66.8 L879.5,64.1 L876.9,59.1 L873.8,49.9 L876.3,49.9 L876.1,47.3 L878.8,45.2 L879.4,41.5 L880.5,40.3 L886.0,39.4 L888.8,40.3 Z",
+  "merkezX": 892.0,
+  "merkezY": 73.9,
+  "yerler": [
+   {
+    "ad": "Ardahan Kalesi",
+    "aciklama": "Şehir merkezinde, Kura Nehri kıyısındaki kale.",
+    "dosya": "ardahan-1.jpg",
+    "kunye": "ÖzTÜRKenes · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Çıldır Gölü",
+    "aciklama": "Kışın buz tutan, üstünde atlı kızakla gezilen göl.",
+    "dosya": "ardahan-2.jpg",
+    "kunye": "Linda M Caldwell · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Şeytan Kalesi",
+    "aciklama": "Çıldır yakınında, derin bir vadinin üstündeki Orta Çağ kalesi.",
+    "dosya": "ardahan-3.jpg",
+    "kunye": "Zeynel Cebeci · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Artvin",
+  "sinir": "M828.1,45.0 L831.5,47.0 L834.3,46.0 L834.6,47.5 L838.0,48.3 L840.2,50.2 L847.0,44.2 L851.8,46.3 L853.9,45.1 L858.9,44.9 L859.9,46.3 L863.9,46.2 L866.6,47.8 L870.4,48.1 L873.8,49.9 L876.9,59.1 L879.5,64.1 L878.2,66.8 L874.7,68.8 L870.0,73.5 L866.5,80.3 L863.5,81.5 L854.5,81.6 L850.0,83.8 L848.0,88.7 L844.4,103.1 L840.3,104.6 L834.6,101.8 L831.1,101.7 L819.8,108.3 L816.4,107.2 L815.2,102.5 L818.1,96.2 L817.5,94.4 L807.9,93.8 L803.9,91.9 L815.0,77.1 L818.7,74.8 L819.5,73.0 L818.8,71.4 L816.7,71.2 L813.5,68.8 L810.8,65.3 L810.4,62.2 L808.5,59.0 L811.7,56.2 L818.8,53.4 L822.1,48.4 L824.6,47.0 L826.0,44.1 L828.1,45.0 Z",
+  "merkezX": 844.9,
+  "merkezY": 65.5,
+  "yerler": [
+   {
+    "ad": "Borçka Karagöl",
+    "aciklama": "Ormanın içinde, heyelanla oluşmuş göl.",
+    "dosya": "artvin-1.jpg",
+    "kunye": "Laz · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Mençuna Şelalesi",
+    "aciklama": "Arhavi'de orman içindeki yüksek şelale.",
+    "dosya": "artvin-2.jpg",
+    "kunye": "Alican can - Artvin · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Artvin Kalesi",
+    "aciklama": "Çoruh Vadisi'ne bakan, Livane adıyla da bilinen kale.",
+    "dosya": "artvin-3.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Aydın",
+  "sinir": "M167.0,276.5 L169.8,280.1 L165.9,285.2 L164.4,289.4 L168.8,294.7 L170.3,299.5 L163.1,305.6 L156.6,304.9 L154.5,306.2 L153.3,307.5 L153.6,309.3 L156.1,313.7 L148.7,312.4 L140.1,306.5 L136.2,308.1 L132.6,313.9 L118.9,315.1 L109.2,312.4 L99.3,307.3 L96.1,311.9 L94.6,317.9 L92.2,318.9 L91.7,320.8 L90.1,320.3 L90.2,322.7 L87.9,321.8 L86.2,323.2 L83.0,322.0 L84.4,319.4 L83.9,319.0 L85.0,318.5 L84.4,317.6 L84.9,314.1 L84.7,313.1 L82.5,314.0 L83.6,312.9 L83.5,311.2 L83.2,310.1 L82.9,312.8 L82.4,313.4 L83.0,309.2 L81.8,309.8 L81.3,306.6 L82.2,308.1 L81.9,308.3 L81.9,309.0 L82.1,309.1 L84.3,306.2 L79.5,303.5 L73.2,301.7 L74.7,299.6 L78.2,300.2 L84.9,297.6 L86.9,293.2 L86.9,291.2 L85.3,289.7 L85.6,288.3 L86.7,287.9 L86.8,286.2 L91.4,286.2 L95.9,284.5 L98.7,282.7 L100.2,280.1 L110.3,279.9 L113.2,280.8 L120.9,279.3 L121.7,277.7 L122.4,278.5 L128.6,277.0 L137.7,277.7 L154.8,271.6 L160.9,271.6 L162.1,272.3 L161.7,273.8 L167.0,276.5 Z",
+  "merkezX": 127.5,
+  "merkezY": 295.2,
+  "yerler": [
+   {
+    "ad": "Afrodisias",
+    "aciklama": "Afrodit'e adanmış antik kent. Tapınağı ve stadyumu ayaktadır.",
+    "dosya": "aydin-1.jpg",
+    "kunye": "Carole Raddato from FRANKFURT · CC BY-SA 2.0"
+   },
+   {
+    "ad": "Kuşadası",
+    "aciklama": "Ege kıyısındaki tatil ve liman ilçesi.",
+    "dosya": "aydin-2.jpg",
+    "kunye": "jpitha · CC BY-SA 2.0"
+   },
+   {
+    "ad": "Milet",
+    "aciklama": "Büyük tiyatrosuyla bilinen İyon kenti.",
+    "dosya": "aydin-3.jpg",
+    "kunye": "Hamed Kholdi · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Balıkesir",
+  "sinir": "M52.3,192.2 L52.5,193.5 L51.2,193.9 L51.9,192.3 L52.3,192.2 Z M53.1,186.0 L56.0,186.4 L53.6,187.7 L57.1,190.2 L53.6,190.6 L52.8,188.9 L53.6,188.6 L53.3,187.0 L52.3,186.7 L53.1,186.0 Z M51.9,185.9 L52.5,186.1 L51.8,187.9 L51.1,186.4 L51.9,185.9 Z M107.4,114.7 L107.6,116.1 L107.0,116.1 L106.8,115.6 L107.4,114.7 Z M105.2,111.7 L105.4,112.6 L106.8,112.9 L105.8,114.3 L106.7,115.7 L103.0,115.0 L103.2,113.6 L104.5,113.7 L104.1,111.9 L105.2,111.7 Z M103.3,110.6 L103.4,112.1 L103.1,112.8 L102.7,112.6 L103.3,110.6 Z M112.1,110.6 L113.3,110.7 L113.7,112.1 L114.2,111.2 L118.1,111.3 L126.5,113.7 L125.1,116.5 L119.5,119.8 L122.5,122.3 L128.0,120.3 L136.0,119.3 L132.0,124.9 L131.2,131.8 L131.2,138.2 L132.0,140.5 L135.7,143.7 L140.5,154.5 L142.3,154.8 L151.8,161.3 L159.5,162.0 L165.6,170.8 L171.9,170.9 L173.8,172.0 L174.7,173.1 L173.2,175.7 L173.5,177.7 L170.5,188.0 L165.9,193.5 L159.1,196.8 L159.1,201.5 L156.0,200.4 L149.0,204.1 L133.4,209.5 L130.7,208.2 L127.8,200.9 L124.7,197.7 L119.4,196.6 L118.7,194.4 L120.5,190.5 L119.5,188.6 L118.7,189.4 L114.0,188.6 L108.2,189.3 L104.8,188.4 L99.8,184.8 L94.2,187.0 L82.2,184.3 L70.9,195.1 L61.9,200.9 L59.6,199.0 L58.5,195.1 L52.9,194.2 L53.7,191.6 L55.0,190.8 L55.3,192.1 L54.0,192.6 L56.1,193.8 L55.7,192.0 L57.0,191.5 L57.6,189.7 L63.0,186.3 L62.6,183.6 L65.6,183.1 L65.8,180.6 L69.5,180.0 L70.7,175.6 L69.1,173.5 L66.9,173.4 L64.7,175.2 L61.4,174.3 L55.6,175.2 L55.8,169.0 L57.0,165.9 L59.5,164.5 L65.1,165.1 L72.1,160.3 L77.8,158.4 L81.2,158.4 L86.8,161.0 L95.0,157.1 L97.5,153.3 L98.6,149.8 L98.3,148.2 L96.4,146.5 L99.3,137.8 L97.5,132.4 L102.9,127.7 L103.5,124.6 L105.8,124.0 L107.2,125.3 L112.5,125.4 L118.6,120.8 L115.7,119.2 L114.2,120.2 L113.6,118.5 L111.7,117.1 L112.0,115.9 L108.6,114.3 L108.5,112.3 L112.1,110.6 Z M99.9,110.0 L101.7,111.1 L100.2,112.4 L100.9,113.3 L98.4,114.6 L97.8,112.9 L99.9,110.0 Z M99.0,108.9 L99.3,109.3 L97.2,109.9 L97.3,109.3 L99.0,108.9 Z M106.0,101.3 L111.6,103.6 L104.6,107.5 L100.5,106.0 L100.6,102.7 L106.0,101.3 Z",
+  "merkezX": 113.7,
+  "merkezY": 164.2,
+  "yerler": [
+   {
+    "ad": "Cunda Adası",
+    "aciklama": "Ayvalık'a köprüyle bağlı, taş evleriyle ünlü ada.",
+    "dosya": "balikesir-1.jpg",
+    "kunye": "Maurice Flesier · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Ayvalık",
+    "aciklama": "Zeytini, adaları ve eski Rum evleriyle bilinen ilçe.",
+    "dosya": "balikesir-2.jpg",
+    "kunye": "Maurice Flesier · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Şeytan Sofrası",
+    "aciklama": "Ayvalık adalarını tepeden gösteren yer. Kayadaki çukura Şeytan'ın ayak izi denir.",
+    "dosya": "balikesir-3.jpg",
+    "kunye": "BIYIKLI · GFDL"
+   }
+  ]
+ },
+ {
+  "ad": "Bartın",
+  "sinir": "M367.2,23.6 L371.2,30.4 L374.6,39.5 L379.7,42.3 L374.4,45.0 L372.8,44.2 L370.9,46.6 L368.0,48.3 L364.5,55.5 L354.0,62.2 L350.2,63.3 L347.6,58.8 L333.2,42.6 L333.3,40.9 L335.0,41.2 L334.5,40.5 L339.6,38.8 L341.1,37.1 L340.8,36.5 L343.7,34.5 L343.5,33.5 L346.5,31.3 L349.5,31.0 L351.6,29.0 L353.3,29.9 L357.6,25.8 L361.5,25.2 L361.9,24.1 L367.2,23.6 Z",
+  "merkezX": 356.0,
+  "merkezY": 41.8,
+  "yerler": [
+   {
+    "ad": "Amasra",
+    "aciklama": "Karadeniz'e uzanan burnun iki yanında kurulu tarihî ilçe.",
+    "dosya": "bartin-1.jpg",
+    "kunye": "Babbsack · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Amasra Kalesi",
+    "aciklama": "Romalılardan başlayıp Cenevizlilere kadar kullanılan surlar.",
+    "dosya": "bartin-2.jpg",
+    "kunye": "Vikiçizer · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Güzelcehisar",
+    "aciklama": "Denize inen altıgen lav sütunlarıyla bilinen köy.",
+    "dosya": "bartin-3.jpg",
+    "kunye": "Wikimedia Commons · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Batman",
+  "sinir": "M827.9,242.8 L830.3,245.1 L831.8,250.5 L832.8,255.7 L832.7,265.2 L831.0,272.1 L829.0,276.4 L822.5,277.5 L822.5,279.9 L820.0,281.9 L818.9,284.6 L824.4,288.4 L835.5,288.6 L835.8,290.6 L833.9,293.8 L836.6,296.1 L841.0,294.7 L842.5,295.0 L842.8,296.3 L833.1,300.5 L827.3,307.1 L820.7,308.6 L807.4,308.5 L800.2,297.7 L800.3,296.3 L802.7,294.3 L803.4,292.0 L800.3,290.6 L799.3,288.3 L803.1,284.5 L808.5,271.9 L809.5,267.2 L808.7,264.6 L808.7,256.8 L809.7,252.9 L811.1,249.8 L815.8,247.5 L819.4,247.2 L820.1,245.8 L819.2,244.2 L819.9,243.6 L827.9,242.8 Z",
+  "merkezX": 819.9,
+  "merkezY": 297.7,
+  "yerler": [
+   {
+    "ad": "Hasankeyf",
+    "aciklama": "Dicle kıyısındaki tarihî ilçe. Eski yerleşimin büyük kısmı baraj gölünün altındadır.",
+    "dosya": "batman-1.jpg",
+    "kunye": "Bertilvidet · CC BY 2.5"
+   },
+   {
+    "ad": "Zeynel Bey Türbesi",
+    "aciklama": "15. yüzyıldan kalan, çinili Akkoyunlu türbesi.",
+    "dosya": "batman-2.jpg",
+    "kunye": "Htkava · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Malabadi Köprüsü",
+    "aciklama": "Silvan sınırında, Batman Çayı'nı tek büyük kemerle geçen Artuklu köprüsü.",
+    "dosya": "batman-3.jpg",
+    "kunye": "Kaya Elifnur 72 · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Bayburt",
+  "sinir": "M771.8,110.8 L773.1,113.7 L775.0,125.7 L778.5,129.3 L786.6,130.6 L787.1,132.2 L785.4,135.5 L779.3,138.3 L770.5,144.1 L765.3,144.2 L751.6,141.1 L739.6,145.2 L734.7,150.4 L730.6,147.4 L729.8,144.8 L732.4,140.7 L735.6,138.1 L736.4,135.8 L736.7,129.1 L738.3,124.1 L739.8,122.7 L745.2,121.2 L748.2,117.8 L750.7,111.7 L756.7,112.5 L770.9,110.1 L771.8,110.8 Z",
+  "merkezX": 761.8,
+  "merkezY": 131.9,
+  "yerler": [
+   {
+    "ad": "Bayburt Kalesi",
+    "aciklama": "Şehre hâkim tepedeki geniş surlu kale.",
+    "dosya": "bayburt-1.jpg",
+    "kunye": "Serguzesht · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Baksı Müzesi",
+    "aciklama": "Köyde kurulan, çağdaş sanatla el sanatlarını buluşturan müze.",
+    "dosya": "bayburt-2.jpg",
+    "kunye": "M4x3m1l14n · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Çoruh Nehri",
+    "aciklama": "Şehrin içinden geçen, Karadeniz'e dökülen nehir.",
+    "dosya": "bayburt-3.jpg",
+    "kunye": "Özgür Esen (Surdurulebiliryasam) · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Bilecik",
+  "sinir": "M235.5,121.3 L244.1,118.9 L252.4,119.9 L260.6,123.5 L265.9,134.3 L257.9,136.0 L255.4,145.3 L252.4,149.0 L246.8,150.0 L241.2,155.4 L234.8,154.6 L231.4,156.2 L228.3,161.0 L228.5,163.8 L230.7,166.2 L225.9,166.9 L214.0,163.0 L212.1,157.4 L212.4,153.8 L211.6,152.1 L216.5,152.0 L217.4,150.4 L217.4,147.9 L214.0,145.7 L212.2,141.6 L214.4,133.1 L217.9,130.0 L219.6,126.8 L218.3,122.8 L218.3,118.5 L220.0,114.3 L222.7,111.5 L225.3,110.4 L227.4,114.8 L235.5,121.3 Z",
+  "merkezX": 240.0,
+  "merkezY": 133.9,
+  "yerler": [
+   {
+    "ad": "Şeyh Edebali Türbesi",
+    "aciklama": "Osman Gazi'nin hocası ve kayınpederi Şeyh Edebali'nin türbesi.",
+    "dosya": "bilecik-1.jpg",
+    "kunye": "Acar54 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Ertuğrul Gazi Türbesi",
+    "aciklama": "Söğüt'te, Osman Gazi'nin babasının türbesi.",
+    "dosya": "bilecik-2.jpg",
+    "kunye": "Maderibeyza · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Söğüt",
+    "aciklama": "Osmanlı Beyliği'nin kurulduğu tarihî ilçe.",
+    "dosya": "bilecik-3.jpg",
+    "kunye": "Maderibeyza · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Bingöl",
+  "sinir": "M794.6,178.1 L799.1,181.3 L804.4,181.8 L808.9,188.7 L807.3,190.2 L806.5,193.1 L808.2,201.5 L809.9,202.1 L811.8,205.0 L811.8,210.4 L805.7,218.7 L811.4,230.6 L792.9,239.5 L773.0,238.2 L771.7,239.5 L770.5,244.9 L768.9,247.1 L761.0,247.3 L761.3,242.4 L758.2,238.5 L758.3,235.9 L760.7,230.6 L764.3,230.7 L765.9,225.2 L764.1,221.6 L762.4,221.0 L760.7,216.1 L760.6,209.6 L766.4,202.0 L765.9,199.3 L764.2,197.3 L746.3,206.4 L748.0,203.1 L747.4,199.1 L749.2,194.5 L751.0,191.4 L756.3,193.1 L766.1,186.9 L763.2,183.9 L772.6,178.8 L774.0,175.9 L781.2,178.3 L790.5,174.7 L792.9,175.7 L794.6,178.1 Z",
+  "merkezX": 777.9,
+  "merkezY": 195.9,
+  "yerler": [
+   {
+    "ad": "Yüzen Ada",
+    "aciklama": "Solhan'da, gölün üstünde yer değiştiren kara parçaları.",
+    "dosya": "bingol-1.jpg",
+    "kunye": "Alizll0421 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Buban Bacaları",
+    "aciklama": "Rüzgâr ve yağmurun oyduğu, peribacasına benzeyen kayalar.",
+    "dosya": "bingol-2.jpg",
+    "kunye": "Mertakts · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Bitlis",
+  "sinir": "M908.2,217.2 L911.3,220.3 L911.3,223.8 L910.3,225.8 L904.0,230.8 L899.3,237.8 L898.3,238.0 L895.4,244.0 L887.1,248.4 L884.9,250.8 L887.6,260.5 L886.5,265.2 L888.5,267.3 L890.7,267.7 L889.6,270.5 L892.6,274.6 L887.6,278.1 L875.1,271.6 L868.6,269.7 L864.8,266.5 L860.1,264.5 L854.3,265.6 L850.7,270.3 L848.3,268.6 L845.0,269.1 L832.5,266.0 L832.7,255.1 L830.4,245.3 L828.3,243.0 L824.6,242.9 L827.1,240.0 L829.8,239.0 L842.3,239.6 L846.3,237.8 L852.3,232.7 L852.1,230.4 L849.3,226.4 L849.5,224.7 L856.4,224.1 L856.6,221.0 L865.4,216.7 L874.7,217.2 L878.4,216.1 L884.8,217.2 L889.1,216.3 L888.2,209.9 L892.2,208.0 L902.3,206.0 L901.4,213.3 L908.2,217.2 Z",
+  "merkezX": 861.8,
+  "merkezY": 245.0,
+  "yerler": [
+   {
+    "ad": "Nemrut Gölü",
+    "aciklama": "Nemrut Kalderası'ndaki, Türkiye'nin en büyük krater gölü.",
+    "dosya": "bitlis-1.jpg",
+    "kunye": "EvgenyGenkin · CC BY 2.5"
+   },
+   {
+    "ad": "Ahlat Selçuklu Mezarlığı",
+    "aciklama": "İşlemeli yüksek mezar taşlarıyla ünlü Orta Çağ mezarlığı.",
+    "dosya": "bitlis-2.jpg",
+    "kunye": "Mehmetkrckrc · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Süphan Dağı",
+    "aciklama": "Van Gölü'nün kuzeyinde yükselen volkan.",
+    "dosya": "bitlis-3.jpg",
+    "kunye": "EvgenyGenkin · CC BY 2.5"
+   }
+  ]
+ },
+ {
+  "ad": "Bolu",
+  "sinir": "M327.3,77.9 L346.6,78.6 L346.4,83.1 L358.1,88.4 L359.8,91.9 L358.8,97.3 L354.1,102.4 L356.5,110.5 L351.9,117.5 L348.6,118.3 L339.4,117.5 L326.8,122.8 L321.2,123.7 L316.6,122.9 L309.4,125.2 L293.7,122.7 L287.6,119.2 L283.2,118.1 L282.0,120.7 L282.5,127.6 L277.8,130.9 L273.6,136.4 L265.9,134.3 L261.3,125.2 L260.6,123.5 L261.8,120.1 L259.2,116.2 L263.3,111.3 L271.3,111.2 L275.5,109.9 L277.3,107.6 L277.7,100.3 L281.5,101.9 L290.0,100.4 L293.8,102.7 L298.8,101.7 L302.2,99.1 L302.4,92.2 L304.4,87.8 L311.4,87.1 L315.8,84.9 L318.4,82.6 L319.3,80.0 L319.3,78.1 L318.2,76.3 L327.3,77.9 Z",
+  "merkezX": 316.3,
+  "merkezY": 106.4,
+  "yerler": [
+   {
+    "ad": "Abant Gölü",
+    "aciklama": "Yaklaşık 1.350 metrede, ormanla çevrili göl.",
+    "dosya": "bolu-1.jpg",
+    "kunye": "Nedim Ardoğa · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Yedigöller Millî Parkı",
+    "aciklama": "Orman içindeki yedi gölüyle, en çok sonbaharda gezilen park.",
+    "dosya": "bolu-2.jpg",
+    "kunye": "Nevit Dilmen · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Gölcük",
+    "aciklama": "Şehre yakın, ormanın ortasında küçük göl ve tabiat parkı.",
+    "dosya": "bolu-3.jpg",
+    "kunye": "Kindarcato · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Burdur",
+  "sinir": "M256.3,298.7 L262.0,298.9 L264.7,300.4 L267.9,310.5 L275.3,319.0 L275.7,320.7 L273.4,322.0 L270.0,330.6 L267.2,329.8 L251.3,330.7 L248.7,329.4 L246.8,325.4 L243.3,325.2 L230.8,329.7 L222.0,334.8 L220.4,337.8 L219.2,344.6 L214.7,350.4 L212.0,350.9 L208.9,345.7 L204.9,343.7 L203.1,343.9 L199.7,347.9 L197.0,348.7 L197.7,344.9 L196.6,340.5 L197.1,335.4 L199.4,329.8 L203.7,324.6 L206.6,318.2 L206.6,316.6 L204.1,314.7 L203.8,306.2 L221.4,294.2 L228.0,293.5 L230.1,297.6 L232.5,298.7 L245.4,289.6 L247.5,290.3 L251.0,295.3 L256.3,298.7 Z",
+  "merkezX": 236.9,
+  "merkezY": 312.6,
+  "yerler": [
+   {
+    "ad": "Sagalassos",
+    "aciklama": "Ağlasun'da dağ yamacındaki antik kent.",
+    "dosya": "burdur-1.jpg",
+    "kunye": "Tijl Vereenooghe · CC BY-SA 2.5"
+   },
+   {
+    "ad": "Kibyra",
+    "aciklama": "Gölhisar'da, tiyatrosu ve büyük stadyumu olan antik kent.",
+    "dosya": "burdur-2.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Salda Gölü",
+    "aciklama": "Beyaz kıyıları ve turkuaz suyuyla bilinen göl.",
+    "dosya": "burdur-3.jpg",
+    "kunye": "Needemm · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Bursa",
+  "sinir": "M152.7,108.0 L153.6,108.2 L152.6,109.2 L153.1,110.7 L152.0,111.7 L151.6,108.1 L152.7,108.0 Z M224.7,108.6 L225.3,110.4 L220.9,113.2 L218.5,117.4 L218.3,122.8 L219.7,126.4 L217.9,130.0 L214.4,133.1 L212.2,141.6 L214.0,145.7 L217.4,147.9 L217.1,151.2 L216.0,152.2 L208.4,153.0 L204.5,152.9 L200.0,150.8 L197.9,151.8 L194.0,160.7 L190.4,166.2 L189.4,173.7 L188.1,175.4 L181.4,176.2 L176.5,174.6 L171.9,170.9 L166.6,171.3 L164.8,170.1 L159.5,162.0 L151.8,161.3 L142.3,154.8 L140.5,154.5 L135.7,143.7 L132.0,140.5 L131.2,138.2 L132.1,124.5 L136.0,119.3 L151.2,119.5 L150.2,120.5 L149.8,121.6 L151.5,119.5 L158.5,121.8 L166.1,119.5 L169.9,120.1 L172.8,122.1 L175.6,122.1 L179.4,121.6 L181.0,118.0 L184.6,117.4 L181.3,114.2 L178.3,113.9 L177.1,112.7 L178.9,108.5 L190.4,108.7 L195.4,107.1 L200.0,108.8 L205.8,108.8 L217.3,104.9 L224.4,107.3 L224.7,108.6 Z",
+  "merkezX": 172.2,
+  "merkezY": 140.5,
+  "yerler": [
+   {
+    "ad": "Uludağ",
+    "aciklama": "2.543 metrelik dağ, ülkenin en bilinen kayak merkezi.",
+    "dosya": "bursa-1.jpg",
+    "kunye": "Julian Nyča · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Cumalıkızık",
+    "aciklama": "Erken Osmanlı döneminden kalan evleriyle UNESCO listesindeki köy.",
+    "dosya": "bursa-2.jpg",
+    "kunye": "Darwinek · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Yeşil Türbe",
+    "aciklama": "Çelebi Mehmet'in 1421'de yapılan çinili türbesi.",
+    "dosya": "bursa-3.jpg",
+    "kunye": "Dennis G. Jarvis · CC BY-SA 2.0"
+   }
+  ]
+ },
+ {
+  "ad": "Çanakkale",
+  "sinir": "M24.1,155.9 L25.2,156.7 L25.7,159.0 L24.5,160.0 L19.4,156.6 L24.1,155.9 Z M18.5,129.7 L20.1,131.4 L19.6,135.8 L20.7,136.2 L22.0,134.9 L21.0,137.0 L7.8,139.7 L4.0,137.5 L4.3,135.5 L10.2,131.8 L13.2,131.7 L18.5,129.7 Z M87.9,114.1 L90.4,118.4 L88.9,119.1 L89.1,121.0 L98.6,125.3 L103.1,125.0 L102.9,127.7 L97.3,132.8 L99.3,137.4 L96.4,146.5 L98.3,148.2 L98.6,149.8 L97.5,153.3 L95.0,157.1 L86.8,161.0 L81.2,158.4 L77.8,158.4 L72.1,160.3 L65.1,165.1 L58.8,164.7 L57.0,165.9 L56.0,168.4 L56.0,175.2 L55.4,175.6 L45.1,177.7 L40.8,179.3 L40.4,180.4 L35.0,180.2 L33.8,181.5 L33.2,180.8 L28.1,182.2 L24.6,180.5 L26.8,173.4 L28.7,171.6 L29.8,168.5 L28.6,161.9 L29.5,160.7 L29.8,157.9 L28.4,156.4 L29.6,153.6 L29.1,151.4 L30.5,146.5 L31.6,145.1 L35.3,145.7 L38.6,143.9 L40.3,139.1 L42.5,137.8 L41.9,136.1 L42.5,135.5 L42.2,132.7 L44.6,132.9 L48.5,131.3 L51.0,127.1 L52.7,127.0 L57.2,122.3 L57.0,121.4 L60.3,118.9 L68.6,118.7 L70.7,120.2 L74.8,119.8 L77.7,116.3 L81.1,115.7 L83.7,116.9 L87.9,114.1 Z M75.3,96.0 L74.6,106.4 L72.9,108.8 L67.9,110.1 L57.5,115.5 L57.6,117.8 L54.5,118.9 L54.0,121.6 L51.9,124.4 L47.7,126.6 L43.3,131.1 L39.9,132.2 L41.0,136.2 L32.9,142.5 L30.1,142.7 L35.7,131.4 L35.8,128.9 L33.2,126.5 L34.1,125.8 L33.9,124.9 L32.6,124.5 L37.3,121.4 L38.5,121.6 L44.9,116.4 L53.7,111.9 L57.7,111.8 L60.0,108.5 L60.1,109.4 L61.2,109.5 L64.5,107.1 L63.7,102.7 L60.6,99.7 L61.9,96.1 L65.8,96.2 L72.4,92.4 L74.4,93.1 L75.3,96.0 Z",
+  "merkezX": 64.2,
+  "merkezY": 148.2,
+  "yerler": [
+   {
+    "ad": "Çanakkale Şehitleri Anıtı",
+    "aciklama": "Gelibolu Yarımadası'nda, boğazın girişindeki anıt.",
+    "dosya": "canakkale-1.jpg",
+    "kunye": "RIFAT AĞAR · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Truva",
+    "aciklama": "Homeros'un destanına konu olan, UNESCO listesindeki antik kent.",
+    "dosya": "canakkale-2.jpg",
+    "kunye": "Carole Raddato · CC BY-SA 2.0"
+   },
+   {
+    "ad": "Bozcaada",
+    "aciklama": "Kalesi, bağları ve plajlarıyla bilinen ada.",
+    "dosya": "canakkale-3.jpg",
+    "kunye": "Gargarapalvin · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Çankırı",
+  "sinir": "M424.3,81.7 L426.5,84.8 L437.2,89.1 L438.3,92.4 L437.7,100.4 L440.7,111.1 L443.6,117.0 L443.5,119.2 L440.9,124.1 L433.6,128.4 L420.8,127.1 L404.8,119.9 L402.4,120.1 L400.7,123.5 L397.4,123.7 L395.0,122.4 L392.5,116.8 L381.6,106.1 L365.7,99.0 L357.8,98.9 L359.8,92.7 L358.7,89.9 L362.2,86.4 L367.6,82.0 L385.0,78.1 L387.6,73.3 L393.2,74.2 L398.9,77.5 L401.7,80.9 L404.7,81.9 L426.8,72.8 L428.0,74.0 L428.1,75.7 L424.5,79.5 L424.3,81.7 Z",
+  "merkezX": 397.9,
+  "merkezY": 98.3,
+  "yerler": [
+   {
+    "ad": "Büyük Cami",
+    "aciklama": "Kanuni döneminde yaptırılan, Ulu Cami diye de bilinen cami.",
+    "dosya": "cankiri-1.jpg",
+    "kunye": "KucukCAYkasiklari · CC BY 2.5"
+   },
+   {
+    "ad": "Çankırı Kalesi",
+    "aciklama": "Şehri tepeden gören kale. Fotoğraf kaleden çekilmiştir.",
+    "dosya": "cankiri-2.jpg",
+    "kunye": "joseph48 · Kamu malı"
+   },
+   {
+    "ad": "Ilgaz Dağı Millî Parkı",
+    "aciklama": "Kastamonu sınırında, kayak yapılan ormanlık dağ.",
+    "dosya": "cankiri-3.jpg",
+    "kunye": "İrem Akol · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Çorum",
+  "sinir": "M477.7,65.7 L479.4,66.0 L481.5,62.3 L484.0,65.7 L486.0,73.6 L488.0,74.2 L491.9,73.2 L491.8,77.0 L489.7,82.4 L489.5,89.0 L488.4,89.6 L492.0,99.5 L495.4,101.3 L500.4,101.4 L505.0,103.1 L509.2,104.8 L511.0,107.3 L510.3,114.6 L504.9,121.9 L504.3,130.5 L502.0,131.5 L495.8,131.6 L496.3,139.7 L490.0,143.8 L482.9,142.4 L476.2,146.3 L455.8,146.3 L451.9,149.3 L443.3,150.2 L438.2,152.1 L438.8,148.8 L445.6,143.1 L443.1,140.9 L440.8,137.0 L439.5,130.9 L433.6,128.4 L440.9,124.1 L443.7,118.3 L437.7,100.4 L438.3,92.4 L437.2,89.1 L449.7,84.0 L449.8,80.8 L447.0,78.6 L446.2,76.5 L450.4,68.0 L457.6,58.9 L459.5,58.8 L462.3,60.8 L477.7,65.7 Z",
+  "merkezX": 474.5,
+  "merkezY": 105.4,
+  "yerler": [
+   {
+    "ad": "Hattuşa",
+    "aciklama": "Hititlerin başkenti. Aslanlı Kapı buradadır, UNESCO listesindedir.",
+    "dosya": "corum-1.jpg",
+    "kunye": "Carole Raddato from FRANKFURT · CC BY-SA 2.0"
+   },
+   {
+    "ad": "Alacahöyük",
+    "aciklama": "Sfenksli kapısı ve kral mezarlarıyla bilinen höyük.",
+    "dosya": "corum-2.jpg",
+    "kunye": "Stipich Béla · CC BY 2.5"
+   },
+   {
+    "ad": "İncesu Kanyonu",
+    "aciklama": "Ortaköy'de, yürüyüş yolu olan kanyon.",
+    "dosya": "corum-3.jpg",
+    "kunye": "Panegyrics of Granovetter · CC BY-SA 2.0"
+   }
+  ]
+ },
+ {
+  "ad": "Denizli",
+  "sinir": "M220.8,250.6 L224.7,251.9 L230.5,263.4 L229.4,267.2 L224.4,272.1 L211.0,279.7 L210.9,288.8 L213.9,288.8 L218.8,291.0 L220.3,294.9 L203.8,306.2 L204.1,314.7 L206.6,316.6 L206.6,318.2 L203.7,324.6 L197.9,332.9 L196.6,340.5 L193.9,343.2 L193.6,348.5 L190.1,353.4 L186.5,353.1 L180.8,346.1 L180.5,342.4 L179.5,340.6 L179.9,338.6 L178.3,335.9 L172.9,331.8 L165.5,329.3 L163.3,321.9 L156.6,319.3 L156.5,314.1 L153.3,307.5 L156.2,304.9 L163.1,305.6 L170.4,299.1 L168.8,294.7 L164.4,289.4 L165.9,285.2 L169.7,279.4 L166.2,275.8 L161.3,273.1 L165.7,269.5 L166.3,264.4 L172.5,261.3 L188.0,265.9 L198.6,261.5 L204.7,265.9 L206.4,266.2 L207.3,260.8 L210.1,256.0 L212.0,250.3 L215.7,248.7 L220.8,250.6 Z",
+  "merkezX": 193.1,
+  "merkezY": 292.4,
+  "yerler": [
+   {
+    "ad": "Pamukkale",
+    "aciklama": "Termal suyun oluşturduğu beyaz travertenler.",
+    "dosya": "denizli-1.jpg",
+    "kunye": "Antoine Taveneaux · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Laodikya",
+    "aciklama": "Sütunlu caddeleri ayağa kaldırılan antik kent.",
+    "dosya": "denizli-2.jpg",
+    "kunye": "Biologg · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Kaklık Mağarası",
+    "aciklama": "İçinde travertenler oluşan mağara.",
+    "dosya": "denizli-3.jpg",
+    "kunye": "Gülhan Nurhan · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Diyarbakır",
+  "sinir": "M817.9,239.4 L817.3,242.5 L820.0,246.1 L819.2,247.3 L815.8,247.5 L810.4,250.6 L808.7,256.8 L808.7,264.6 L809.5,267.2 L808.5,271.9 L803.1,284.5 L799.3,288.1 L800.3,290.6 L803.4,292.0 L802.5,294.6 L800.3,296.3 L787.4,297.8 L784.8,296.9 L782.9,294.8 L779.4,294.5 L777.0,293.1 L773.9,296.7 L773.5,300.6 L772.6,302.2 L767.5,302.5 L760.0,307.8 L750.7,306.3 L746.7,308.5 L739.7,308.5 L738.7,305.3 L738.6,295.8 L736.7,293.1 L733.5,290.0 L728.3,289.6 L715.5,279.3 L707.3,279.0 L703.3,276.9 L705.9,273.7 L706.7,267.5 L704.7,266.2 L702.4,267.4 L699.9,266.7 L701.5,260.8 L700.3,256.4 L707.9,254.4 L711.6,256.4 L714.7,256.6 L723.7,254.3 L732.1,254.2 L736.1,250.7 L738.7,245.8 L748.7,247.3 L768.5,247.2 L770.0,246.1 L771.6,239.7 L773.0,238.2 L792.9,239.5 L811.4,230.6 L816.8,236.1 L817.9,239.4 Z",
+  "merkezX": 755.4,
+  "merkezY": 276.1,
+  "yerler": [
+   {
+    "ad": "Diyarbakır Surları",
+    "aciklama": "Eski şehri çevreleyen, UNESCO listesindeki bazalt surlar.",
+    "dosya": "diyarbakir-1.jpg",
+    "kunye": "Brian Dell · Kamu malı"
+   },
+   {
+    "ad": "Ulu Cami",
+    "aciklama": "Anadolu'nun en eski camilerinden biri.",
+    "dosya": "diyarbakir-2.jpg",
+    "kunye": "Cemallamec · CC BY-SA 4.0"
+   },
+   {
+    "ad": "On Gözlü Köprü",
+    "aciklama": "Dicle üzerindeki on kemerli tarihî köprü.",
+    "dosya": "diyarbakir-3.jpg",
+    "kunye": "Verity Cridland · CC BY 2.0"
+   }
+  ]
+ },
+ {
+  "ad": "Düzce",
+  "sinir": "M297.7,70.1 L302.8,75.4 L318.2,76.3 L319.3,78.1 L319.3,80.0 L318.1,82.9 L314.7,85.5 L311.4,87.1 L304.4,87.8 L302.4,92.2 L302.2,99.1 L298.8,101.7 L293.8,102.7 L290.0,100.4 L281.5,101.9 L277.7,100.3 L279.4,97.7 L274.5,93.9 L273.5,90.6 L275.3,86.0 L280.5,81.7 L281.9,78.8 L278.8,74.3 L291.3,72.7 L297.7,70.1 Z",
+  "merkezX": 295.9,
+  "merkezY": 85.1,
+  "yerler": [
+   {
+    "ad": "Efteni Gölü",
+    "aciklama": "Gölyaka yakınındaki, kuşlarıyla bilinen tatlı su gölü.",
+    "dosya": "duzce-1.jpg",
+    "kunye": "İncelemeelemani · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Akçakoca",
+    "aciklama": "Karadeniz kıyısında uzun kumsalı olan ilçe.",
+    "dosya": "duzce-2.jpg",
+    "kunye": "Murat Özsoy 1958 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Güzeldere Şelalesi",
+    "aciklama": "Gölyaka'da, ormanın içinde 130 metreden dökülen şelale.",
+    "dosya": "duzce-3.jpg",
+    "kunye": "Alfinkedisi · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Edirne",
+  "sinir": "M71.7,14.4 L72.5,18.1 L70.7,30.1 L68.4,33.9 L69.0,35.5 L72.9,37.7 L73.1,42.2 L68.9,47.9 L66.8,53.3 L67.8,56.3 L67.7,59.6 L69.9,63.4 L69.9,66.2 L67.5,70.0 L61.3,72.5 L59.9,75.2 L59.8,76.9 L61.9,79.2 L59.1,85.7 L59.0,91.6 L61.9,96.1 L60.6,99.7 L62.3,102.0 L52.9,103.4 L49.0,106.4 L45.2,104.7 L42.8,105.9 L40.7,105.3 L37.1,106.5 L27.8,106.4 L25.9,105.3 L24.5,103.3 L24.6,100.3 L23.0,96.9 L27.8,95.5 L29.5,91.5 L32.6,90.1 L31.8,89.0 L33.1,86.0 L34.3,86.4 L35.0,84.4 L36.3,85.9 L36.9,85.2 L36.3,83.5 L39.6,82.2 L38.1,80.3 L39.5,79.1 L39.9,77.3 L37.8,75.0 L38.3,71.8 L37.4,71.3 L38.5,69.4 L37.2,67.5 L38.5,62.2 L42.6,61.9 L48.7,56.1 L52.0,57.3 L54.3,55.5 L54.1,50.7 L52.6,46.5 L52.2,38.2 L49.1,37.4 L47.0,34.6 L40.4,31.6 L38.9,28.6 L40.9,23.7 L49.6,23.1 L51.4,20.7 L51.6,18.9 L50.8,17.4 L53.6,14.1 L60.2,15.6 L61.8,14.1 L64.7,14.6 L66.1,13.4 L71.7,12.2 L71.7,14.4 Z",
+  "merkezX": 44.6,
+  "merkezY": 94.7,
+  "yerler": [
+   {
+    "ad": "Selimiye Camii",
+    "aciklama": "Mimar Sinan'ın ustalık eseri, UNESCO listesindedir.",
+    "dosya": "edirne-1.jpg",
+    "kunye": "rob Stoeltje from loenen · CC BY 2.0"
+   },
+   {
+    "ad": "Meriç Köprüsü",
+    "aciklama": "1847'de tamamlanan taş köprü.",
+    "dosya": "edirne-2.jpg",
+    "kunye": "Ahmet Usal from Edirne, Turkey · CC BY-SA 2.0"
+   },
+   {
+    "ad": "Üç Şerefeli Cami",
+    "aciklama": "Üç şerefeli minaresiyle tanınan erken Osmanlı camisi.",
+    "dosya": "edirne-3.jpg",
+    "kunye": "Ggia · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Elazığ",
+  "sinir": "M764.0,205.2 L760.8,208.6 L760.6,215.7 L762.4,221.0 L764.3,221.8 L765.8,225.6 L764.3,230.7 L760.5,230.8 L758.2,236.9 L758.2,238.5 L761.2,242.0 L761.0,247.3 L748.7,247.3 L738.7,245.8 L736.1,250.7 L732.1,254.2 L723.7,254.3 L714.7,256.6 L711.6,256.4 L707.9,254.4 L692.5,258.4 L684.9,252.0 L677.8,251.5 L669.5,248.2 L664.6,247.3 L662.0,244.8 L660.4,240.8 L662.1,236.3 L666.8,229.9 L674.9,229.0 L675.0,220.6 L672.7,214.2 L674.1,211.6 L677.6,212.1 L681.3,210.0 L682.9,213.2 L682.2,219.1 L684.2,220.5 L696.6,219.5 L719.5,229.1 L726.7,225.6 L731.7,225.4 L735.8,223.2 L740.2,216.2 L740.3,212.8 L739.0,209.4 L741.8,206.5 L747.3,206.1 L752.9,202.5 L764.5,197.3 L766.4,202.0 L764.0,205.2 Z",
+  "merkezX": 710.2,
+  "merkezY": 240.6,
+  "yerler": [
+   {
+    "ad": "Harput Kalesi",
+    "aciklama": "Eski Harput şehrinde, Urartulardan kalan ve Süt Kalesi de denen kale.",
+    "dosya": "elazig-1.jpg",
+    "kunye": "HALUK COMERTEL · CC BY 3.0"
+   },
+   {
+    "ad": "Hazar Gölü",
+    "aciklama": "Şehrin güneyinde, kıyısında yüzülen göl.",
+    "dosya": "elazig-2.jpg",
+    "kunye": "Gakgos · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Palu",
+    "aciklama": "Murat Nehri kıyısındaki ilçe. Yanındaki kayalıkta Urartu kalesi var.",
+    "dosya": "elazig-3.jpg",
+    "kunye": "Klaus-Peter Simon · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Erzincan",
+  "sinir": "M759.6,152.0 L770.7,152.0 L772.2,152.8 L773.8,156.1 L773.3,159.7 L775.0,162.3 L781.6,166.4 L777.9,173.8 L777.9,177.2 L774.0,175.9 L753.2,175.2 L745.1,177.8 L739.9,175.7 L734.0,177.9 L730.2,182.3 L728.5,183.0 L726.1,182.8 L725.5,180.3 L724.4,179.8 L718.8,180.6 L710.4,179.1 L702.0,180.7 L699.1,181.6 L692.3,187.3 L684.8,191.2 L683.4,193.7 L685.5,195.2 L690.3,195.7 L689.8,197.1 L682.3,200.4 L679.9,204.8 L681.3,210.0 L677.6,212.1 L676.3,209.0 L674.3,207.1 L669.4,204.7 L663.9,204.5 L660.7,203.1 L662.7,198.2 L662.9,185.0 L660.4,176.6 L661.3,166.9 L663.8,162.7 L665.1,162.0 L665.7,160.0 L669.4,159.3 L671.0,157.3 L669.4,155.9 L663.1,157.4 L661.4,156.6 L662.2,152.7 L665.5,147.8 L679.8,148.7 L681.3,147.7 L682.4,142.5 L690.4,141.6 L700.1,144.9 L700.1,145.7 L714.0,153.3 L718.5,154.3 L733.0,151.6 L739.6,145.2 L752.1,141.1 L760.7,143.2 L758.4,149.3 L759.6,152.0 Z",
+  "merkezX": 721.1,
+  "merkezY": 167.7,
+  "yerler": [
+   {
+    "ad": "Girlevik Şelalesi",
+    "aciklama": "Şehrin 30 kilometre güneydoğusunda, kışın donan şelale.",
+    "dosya": "erzincan-1.jpg",
+    "kunye": "Medgeorgia · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Kemaliye",
+    "aciklama": "Eski adıyla Eğin. Karasu kıyısındaki tarihî evleriyle bilinir.",
+    "dosya": "erzincan-2.jpg",
+    "kunye": "Mehmetaergun · CC0"
+   },
+   {
+    "ad": "Karanlık Kanyon",
+    "aciklama": "Karasu'nun Munzur Dağları'nda açtığı derin kanyon.",
+    "dosya": "erzincan-3.jpg",
+    "kunye": "Engin Asil · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Erzurum",
+  "sinir": "M866.5,80.3 L866.6,84.2 L869.0,90.2 L874.8,97.7 L878.7,104.9 L877.2,116.2 L875.7,118.6 L863.4,124.7 L857.1,126.5 L856.4,128.4 L860.0,134.7 L868.4,137.0 L875.2,143.0 L877.9,147.5 L878.7,149.3 L870.4,154.2 L863.7,153.6 L862.6,155.0 L864.1,158.2 L874.8,162.2 L875.6,164.1 L876.4,174.5 L873.7,179.8 L866.2,181.8 L860.4,185.1 L859.3,187.0 L860.7,189.3 L860.7,190.9 L853.2,197.6 L841.0,201.6 L834.9,200.8 L831.2,198.4 L824.3,190.2 L817.6,186.8 L808.9,188.7 L804.4,181.8 L799.1,181.3 L795.0,178.5 L792.4,175.4 L790.2,174.7 L781.2,178.3 L778.2,177.5 L777.9,173.8 L781.6,166.4 L775.0,162.3 L773.3,159.7 L773.8,156.1 L772.2,152.8 L770.7,152.0 L759.6,152.0 L758.5,150.4 L760.7,143.2 L770.9,144.0 L779.3,138.3 L785.1,135.7 L787.0,132.6 L786.3,130.4 L778.9,129.4 L776.5,128.0 L776.3,126.4 L774.8,125.4 L773.1,113.7 L771.6,110.1 L788.7,102.2 L803.9,91.9 L807.9,93.8 L817.5,94.4 L818.1,96.2 L815.2,102.5 L816.4,107.2 L819.8,108.3 L831.7,101.6 L834.6,101.8 L840.8,104.6 L844.6,102.7 L848.0,88.7 L850.0,83.8 L854.5,81.6 L863.5,81.5 L866.5,80.3 Z",
+  "merkezX": 818.4,
+  "merkezY": 146.0,
+  "yerler": [
+   {
+    "ad": "Palandöken",
+    "aciklama": "3.125 metrelik dağ ve uzun pistli kayak merkezi.",
+    "dosya": "erzurum-1.jpg",
+    "kunye": "Bjørn Christian Tørrissen · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Yakutiye Medresesi",
+    "aciklama": "1310'da yapılan İlhanlı medresesi, bugün müze.",
+    "dosya": "erzurum-2.jpg",
+    "kunye": "Francesco Bini · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Tortum Şelalesi",
+    "aciklama": "Uzundere'de, Tortum Çayı üzerindeki büyük şelale.",
+    "dosya": "erzurum-3.jpg",
+    "kunye": "Zeynel Cebeci · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Eskişehir",
+  "sinir": "M278.7,144.5 L289.2,142.8 L312.0,144.7 L316.1,146.6 L321.3,153.6 L324.5,154.1 L325.9,158.5 L323.9,161.2 L324.0,163.7 L326.5,170.3 L331.6,179.3 L332.4,191.5 L331.4,197.4 L324.6,201.2 L323.5,205.3 L320.1,207.2 L314.7,205.8 L304.5,206.6 L300.1,204.5 L295.9,194.2 L292.6,193.4 L287.4,197.8 L279.5,201.8 L274.2,198.2 L269.7,200.9 L268.0,203.8 L260.3,207.2 L255.9,203.1 L254.5,199.8 L251.8,198.6 L249.8,193.2 L245.0,188.3 L244.6,180.2 L235.5,171.0 L238.0,166.0 L230.7,166.2 L228.4,163.4 L228.5,160.1 L232.1,155.6 L235.4,154.5 L241.2,155.4 L246.8,150.0 L250.5,149.9 L253.3,148.4 L255.4,145.3 L257.9,136.0 L265.9,134.3 L272.8,136.1 L275.6,139.2 L276.0,143.6 L278.7,144.5 Z",
+  "merkezX": 281.2,
+  "merkezY": 170.8,
+  "yerler": [
+   {
+    "ad": "Odunpazarı",
+    "aciklama": "Renkli ahşap evleriyle eski şehir.",
+    "dosya": "eskisehir-1.jpg",
+    "kunye": "Honacan at Turkish Wikipedia · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Porsuk Çayı",
+    "aciklama": "Şehrin ortasından geçen, kıyısı kafelerle dolu çay.",
+    "dosya": "eskisehir-2.jpg",
+    "kunye": "Aycan · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Sazova Parkı",
+    "aciklama": "Masal Şatosu ve göletiyle bilinen büyük park.",
+    "dosya": "eskisehir-3.jpg",
+    "kunye": "Nedim Ardoğa · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Gaziantep",
+  "sinir": "M638.0,311.5 L641.9,312.8 L645.0,316.4 L641.7,316.3 L639.1,318.6 L634.5,324.7 L633.6,329.3 L636.2,341.7 L641.1,347.0 L643.0,350.3 L642.9,357.2 L637.6,359.8 L631.5,362.3 L624.5,363.4 L616.9,368.5 L613.1,360.1 L603.0,354.5 L600.8,347.9 L598.1,345.1 L591.3,344.8 L589.2,346.0 L585.9,352.0 L579.8,356.0 L579.4,358.4 L573.8,355.8 L571.2,356.1 L561.7,348.7 L566.7,338.0 L576.5,327.2 L585.2,321.2 L586.9,322.3 L588.9,330.2 L591.2,331.1 L593.1,329.9 L595.2,326.7 L600.2,323.4 L621.4,319.1 L622.8,316.7 L622.8,311.4 L625.7,311.4 L630.8,309.2 L638.0,311.5 Z",
+  "merkezX": 602.5,
+  "merkezY": 333.9,
+  "yerler": [
+   {
+    "ad": "Zeugma Mozaik Müzesi",
+    "aciklama": "Çingene Kızı mozaiğinin sergilendiği büyük mozaik müzesi.",
+    "dosya": "gaziantep-1.jpg",
+    "kunye": "Nevit Dilmen · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Gaziantep Kalesi",
+    "aciklama": "Şehrin ortasındaki tepenin üstünde duran kale.",
+    "dosya": "gaziantep-2.jpg",
+    "kunye": "Ben Bender · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Rumkale",
+    "aciklama": "Fırat'ın çevirdiği yarımadadaki kale.",
+    "dosya": "gaziantep-3.jpg",
+    "kunye": "Bernard Gagnon · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Giresun",
+  "sinir": "M702.6,73.9 L703.3,74.3 L701.8,76.7 L700.2,82.4 L700.3,89.5 L701.8,94.1 L699.7,95.3 L695.5,95.3 L691.6,98.4 L686.2,108.4 L686.6,115.0 L693.2,117.3 L697.8,121.5 L696.6,123.6 L692.1,125.9 L689.4,128.7 L689.2,135.8 L691.5,139.3 L690.7,141.2 L687.0,142.6 L682.4,142.5 L671.9,138.0 L666.1,139.3 L655.4,132.7 L654.2,124.4 L650.4,110.6 L648.4,105.0 L642.8,95.9 L648.7,82.2 L652.7,83.3 L657.0,82.8 L660.8,85.2 L662.5,84.2 L664.6,85.1 L669.7,84.7 L674.6,81.0 L677.3,82.6 L679.3,82.5 L684.6,78.4 L687.4,78.4 L690.6,76.3 L696.8,76.7 L702.6,73.9 Z",
+  "merkezX": 668.5,
+  "merkezY": 96.8,
+  "yerler": [
+   {
+    "ad": "Giresun Adası",
+    "aciklama": "Kıyıdan 1,6 kilometre açıktaki ada.",
+    "dosya": "giresun-1.jpg",
+    "kunye": "Girtab2828 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Giresun Kalesi",
+    "aciklama": "Şehri ve denizi tepeden gören kale.",
+    "dosya": "giresun-2.jpg",
+    "kunye": "Beyoglou · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Şebinkarahisar",
+    "aciklama": "Dağların arasında, kalesiyle bilinen eski ilçe.",
+    "dosya": "giresun-3.jpg",
+    "kunye": "Zeynel Cebeci · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Gümüşhane",
+  "sinir": "M703.2,95.1 L710.3,101.4 L727.8,108.5 L731.6,107.3 L733.7,100.9 L735.8,98.1 L737.6,99.7 L737.1,104.6 L740.2,104.8 L742.0,107.6 L744.2,108.4 L745.7,106.4 L744.5,103.4 L746.1,101.9 L751.4,107.8 L749.7,114.7 L748.0,118.1 L745.2,121.2 L739.8,122.7 L738.3,124.1 L736.7,129.1 L736.6,135.2 L735.7,137.7 L732.4,140.7 L729.8,144.8 L731.2,148.4 L734.7,150.4 L734.3,150.9 L726.1,153.4 L716.8,154.2 L707.7,150.1 L700.1,145.7 L700.1,144.9 L690.4,141.6 L691.5,139.3 L689.2,135.8 L689.4,128.7 L692.1,125.9 L696.6,123.6 L697.8,121.5 L693.2,117.3 L686.6,115.0 L686.3,107.8 L690.4,99.7 L695.5,95.3 L699.7,95.3 L701.8,94.1 L703.2,95.1 Z",
+  "merkezX": 721.2,
+  "merkezY": 119.2,
+  "yerler": [
+   {
+    "ad": "Karaca Mağarası",
+    "aciklama": "Torul'da sarkıt, dikit ve sütunlarla dolu mağara.",
+    "dosya": "gumushane-1.jpg",
+    "kunye": "En Merker · CC0"
+   },
+   {
+    "ad": "Tomara Şelalesi",
+    "aciklama": "Şiran'da, kayaların arasından çıkan sularla akan şelale.",
+    "dosya": "gumushane-2.jpg",
+    "kunye": "Sinan Şahin · CC BY 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Hakkâri",
+  "sinir": "M965.1,297.2 L965.6,299.5 L964.2,302.9 L965.6,303.8 L969.9,301.8 L975.0,302.3 L979.3,299.1 L982.6,294.5 L984.4,295.3 L985.9,297.8 L982.9,302.5 L985.7,305.0 L985.9,307.2 L984.8,308.8 L985.2,313.5 L984.0,316.0 L987.1,317.1 L988.5,319.9 L990.8,320.4 L995.5,325.1 L996.0,327.3 L993.1,330.6 L994.5,335.7 L992.8,334.4 L985.9,333.1 L979.3,339.3 L971.0,342.3 L971.7,343.8 L969.4,347.7 L966.8,346.7 L965.5,343.8 L965.6,342.2 L963.3,339.0 L965.4,335.1 L966.7,335.2 L967.9,333.9 L967.3,329.8 L965.1,327.0 L960.2,324.5 L954.6,323.9 L951.3,326.5 L950.3,328.5 L947.5,329.9 L935.6,330.2 L927.0,327.7 L923.8,323.4 L923.7,310.7 L926.8,297.1 L936.1,297.9 L941.7,297.2 L947.3,298.9 L951.3,297.1 L956.2,297.8 L963.3,294.3 L965.1,297.2 Z",
+  "merkezX": 954.4,
+  "merkezY": 309.9,
+  "yerler": [
+   {
+    "ad": "Cilo Dağları",
+    "aciklama": "Buzulları ve sivri zirveleriyle bilinen yüksek dağlar.",
+    "dosya": "hakkari-1.jpg",
+    "kunye": "Candanozgenkrusa · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Cennet Cehennem Vadisi",
+    "aciklama": "Dik yamaçların arasında uzanan vadi.",
+    "dosya": "hakkari-2.jpg",
+    "kunye": "Serhat.k11 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Zap Suyu",
+    "aciklama": "Dağların arasından geçen, vadisi dik ve virajlı akarsu.",
+    "dosya": "hakkari-3.jpg",
+    "kunye": "hamza atılgan · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Hatay",
+  "sinir": "M542.0,344.0 L552.0,345.0 L556.8,348.5 L561.7,348.7 L571.2,356.1 L573.4,356.4 L574.0,357.6 L571.3,361.7 L571.8,365.2 L569.3,369.8 L569.9,374.7 L567.5,379.0 L569.3,385.6 L571.1,386.1 L571.3,388.6 L570.3,390.2 L573.3,390.1 L573.6,392.0 L575.1,392.7 L575.3,395.5 L570.8,397.7 L569.1,396.7 L564.5,396.5 L563.2,398.7 L559.4,397.3 L559.6,399.4 L558.3,400.9 L559.4,406.6 L558.4,412.1 L556.7,412.6 L555.3,411.9 L554.3,412.7 L554.5,415.0 L549.8,415.4 L548.2,418.7 L548.3,423.1 L547.6,424.4 L544.9,421.1 L539.8,420.1 L540.0,417.2 L539.3,416.1 L535.5,417.6 L534.6,416.6 L537.8,410.9 L533.5,401.6 L527.5,392.2 L527.5,390.7 L529.3,388.1 L531.3,387.6 L531.6,385.8 L533.5,384.5 L534.2,382.5 L537.9,380.6 L540.7,376.6 L546.5,372.8 L548.9,372.5 L550.0,368.2 L548.8,365.2 L549.3,363.7 L548.5,363.6 L549.5,360.0 L546.5,355.2 L545.5,355.3 L546.1,354.7 L543.3,351.9 L539.7,350.2 L535.6,353.1 L536.0,353.9 L536.0,354.6 L534.4,352.5 L536.5,348.0 L541.0,343.8 L542.0,344.0 Z",
+  "merkezX": 550.5,
+  "merkezY": 390.9,
+  "yerler": [
+   {
+    "ad": "Titus Tüneli",
+    "aciklama": "Samandağ'da, Romalıların kayaya oyduğu su tüneli.",
+    "dosya": "hatay-1.jpg",
+    "kunye": "Htkava · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Hatay Arkeoloji Müzesi",
+    "aciklama": "Roma mozaikleriyle ünlü müze.",
+    "dosya": "hatay-2.jpg",
+    "kunye": "Carole Raddato from FRANKFURT · CC BY-SA 2.0"
+   },
+   {
+    "ad": "Saint Pierre Kilisesi",
+    "aciklama": "Kayaya oyulmuş, en eski kiliselerden sayılan yapı.",
+    "dosya": "hatay-3.jpg",
+    "kunye": "Carole Raddato · CC BY-SA 2.0"
+   }
+  ]
+ },
+ {
+  "ad": "Iğdır",
+  "sinir": "M937.1,133.3 L938.0,134.7 L935.0,135.9 L935.0,138.4 L938.3,140.5 L940.9,140.5 L948.0,144.5 L967.5,142.6 L977.9,148.0 L981.7,152.2 L984.0,157.4 L985.2,157.2 L985.0,158.1 L987.8,159.9 L989.0,159.5 L989.1,161.3 L990.0,161.2 L994.9,167.3 L995.3,170.7 L990.2,165.3 L986.8,163.6 L985.1,160.6 L978.5,166.0 L965.8,167.7 L961.1,166.1 L952.5,166.6 L939.4,159.1 L933.3,157.6 L928.6,157.7 L925.9,161.3 L921.5,159.5 L921.5,150.1 L920.6,148.5 L919.2,148.3 L919.0,145.8 L916.3,141.2 L916.5,139.3 L917.4,138.3 L920.8,138.3 L921.5,137.0 L921.0,134.6 L922.4,133.7 L930.3,133.5 L935.4,131.2 L937.1,133.3 Z",
+  "merkezX": 952.4,
+  "merkezY": 155.9,
+  "yerler": [
+   {
+    "ad": "Ağrı Dağı",
+    "aciklama": "Iğdır Ovası'nın üstünde yükselen, ülkenin en yüksek dağı.",
+    "dosya": "igdir-1.jpg",
+    "kunye": "Volker Höhfeld · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Tuzluca Tuz Mağaraları",
+    "aciklama": "İçi gezilebilen büyük tuz mağaraları.",
+    "dosya": "igdir-2.jpg",
+    "kunye": "efalp00 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Gökkuşağı Tepeleri",
+    "aciklama": "Tuzluca'da, kat kat renkli toprak tepeler.",
+    "dosya": "igdir-3.jpg",
+    "kunye": "Volker Höhfeld · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Isparta",
+  "sinir": "M303.5,288.8 L303.4,293.7 L297.5,316.4 L296.8,317.3 L292.1,317.5 L289.4,319.6 L279.9,322.7 L275.7,320.7 L274.4,317.2 L267.9,310.5 L264.7,300.4 L262.0,298.9 L254.4,297.8 L249.7,294.0 L247.5,290.3 L244.9,289.8 L232.5,298.7 L230.8,298.3 L228.5,295.3 L228.9,294.1 L232.7,294.0 L237.3,291.0 L238.9,288.5 L237.8,285.5 L239.9,280.2 L242.1,277.9 L247.3,274.2 L255.1,266.5 L261.5,262.6 L269.7,259.6 L273.7,254.9 L285.4,244.6 L286.9,245.0 L290.9,249.7 L293.0,250.5 L292.7,253.3 L293.7,254.9 L311.9,271.0 L312.0,273.0 L311.1,274.6 L304.7,277.6 L302.2,280.9 L302.0,285.1 L303.5,288.8 Z",
+  "merkezX": 270.5,
+  "merkezY": 286.9,
+  "yerler": [
+   {
+    "ad": "Eğirdir Gölü",
+    "aciklama": "Ortasına uzanan yarımadasıyla büyük tatlı su gölü.",
+    "dosya": "isparta-1.jpg",
+    "kunye": "Sabri76 · Kamu malı"
+   },
+   {
+    "ad": "Yazılı Kanyon",
+    "aciklama": "Sütçüler'de, yürüyüş yolu olan kanyon ve tabiat parkı.",
+    "dosya": "isparta-2.jpg",
+    "kunye": "Anadolugezmeni · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Kovada Gölü",
+    "aciklama": "Eğirdir'in güneyinde, ormanla çevrili göl ve millî park.",
+    "dosya": "isparta-3.jpg",
+    "kunye": "Serpilguler · CC0"
+   }
+  ]
+ },
+ {
+  "ad": "İstanbul",
+  "sinir": "M183.3,87.5 L183.8,87.8 L182.4,89.9 L182.1,88.4 L183.3,87.5 Z M181.6,86.8 L182.0,87.6 L180.5,88.0 L180.5,87.6 L181.6,86.8 Z M189.9,63.5 L207.0,67.9 L208.1,67.0 L211.5,68.4 L221.2,69.6 L222.3,73.0 L220.5,74.6 L215.3,75.6 L209.9,78.6 L202.3,76.8 L201.5,79.1 L198.9,80.9 L198.3,84.5 L194.6,86.4 L193.3,88.6 L190.1,88.8 L189.4,87.7 L184.1,85.8 L181.6,82.5 L178.2,81.4 L178.5,80.5 L177.7,80.6 L176.9,78.5 L177.0,77.5 L179.2,76.0 L180.0,72.3 L181.6,71.3 L180.3,69.6 L181.1,67.3 L185.1,64.2 L189.9,63.5 Z M135.1,42.8 L139.0,46.2 L157.5,55.9 L160.2,56.0 L165.4,59.1 L166.8,58.8 L174.8,62.3 L180.6,62.2 L182.4,63.3 L182.3,65.2 L178.5,68.8 L180.3,70.9 L179.5,73.7 L178.3,75.9 L175.3,77.7 L173.5,76.0 L173.9,75.3 L173.7,74.9 L173.3,76.2 L174.7,77.7 L175.9,78.0 L175.8,78.9 L173.3,79.1 L170.1,81.3 L168.8,80.9 L167.5,82.2 L164.4,80.4 L156.9,81.8 L155.6,80.9 L155.3,78.0 L154.0,78.0 L152.8,80.2 L145.9,76.2 L138.3,75.0 L136.9,74.0 L131.2,75.2 L127.8,69.1 L129.4,65.1 L132.6,63.0 L135.1,55.0 L136.8,45.9 L134.1,43.9 L135.1,42.8 Z",
+  "merkezX": 154.2,
+  "merkezY": 67.5,
+  "yerler": [
+   {
+    "ad": "Ayasofya",
+    "aciklama": "Bizans döneminde kilise olarak yapılan, bugün cami olan yapı.",
+    "dosya": "istanbul-1.jpg",
+    "kunye": "Adli Wahid · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Galata Kulesi",
+    "aciklama": "Beyoğlu'nda, şehri çepeçevre gösteren kule.",
+    "dosya": "istanbul-2.jpg",
+    "kunye": "A.Savin · FAL"
+   },
+   {
+    "ad": "Kız Kulesi",
+    "aciklama": "Üsküdar açığında, küçük adacığın üstündeki kule.",
+    "dosya": "istanbul-3.jpg",
+    "kunye": "Jorge Franganillo · CC BY 2.0"
+   }
+  ]
+ },
+ {
+  "ad": "İzmir",
+  "sinir": "M61.0,248.6 L61.5,249.6 L60.9,250.0 L60.6,248.8 L61.0,248.6 Z M40.0,248.6 L39.8,250.4 L38.5,250.8 L38.2,249.6 L40.0,248.6 Z M57.5,242.5 L59.1,243.7 L59.2,245.9 L60.1,246.9 L59.7,248.4 L57.3,247.0 L57.5,242.5 Z M63.3,217.2 L64.1,217.5 L63.9,218.3 L63.1,217.9 L63.3,217.2 Z M97.5,200.9 L99.2,204.5 L99.2,211.0 L95.5,214.6 L93.1,215.6 L92.2,217.2 L81.8,219.6 L79.9,225.2 L79.5,227.0 L85.0,229.7 L87.6,240.9 L90.6,239.8 L96.8,241.4 L102.3,246.6 L111.5,249.2 L115.6,255.6 L117.3,256.7 L124.9,252.3 L130.9,252.1 L132.3,252.8 L133.2,254.9 L136.4,256.6 L147.3,259.3 L149.4,262.0 L152.1,269.9 L153.8,271.7 L137.7,277.7 L128.6,277.0 L122.4,278.5 L121.7,277.7 L120.9,279.3 L113.2,280.8 L110.3,279.9 L100.6,280.0 L95.9,284.5 L91.4,286.2 L87.5,286.2 L86.6,284.8 L87.3,282.6 L85.9,280.2 L84.3,279.5 L80.5,280.0 L78.2,277.9 L77.0,278.1 L75.6,275.6 L72.2,274.0 L67.8,274.9 L66.1,277.1 L64.0,268.4 L62.5,267.4 L61.4,268.2 L61.3,265.8 L62.2,265.7 L60.5,264.2 L59.3,265.2 L54.2,265.1 L53.6,269.7 L52.5,269.4 L53.1,271.6 L51.9,272.1 L50.9,269.5 L50.3,271.1 L48.8,270.4 L47.8,267.9 L48.1,266.5 L47.5,267.3 L46.5,266.8 L46.7,265.9 L45.0,266.2 L44.2,264.4 L43.0,264.2 L43.5,265.1 L43.6,265.7 L43.6,265.8 L41.5,264.1 L42.1,262.6 L41.6,261.6 L40.9,261.4 L41.4,262.5 L40.3,263.8 L38.7,263.9 L36.1,261.3 L33.3,261.2 L33.4,259.4 L35.4,259.6 L35.9,257.4 L37.0,257.6 L36.1,256.2 L36.1,253.9 L36.9,255.3 L37.7,253.9 L37.8,257.0 L39.2,256.7 L39.2,257.7 L40.9,258.4 L41.2,255.7 L42.1,257.4 L46.3,253.9 L45.9,252.2 L44.7,250.4 L46.7,252.3 L48.0,250.4 L44.0,247.2 L41.7,249.2 L42.7,246.0 L40.6,243.7 L40.7,242.9 L41.0,244.1 L41.0,242.7 L40.0,241.2 L39.6,236.4 L40.0,235.0 L42.9,233.6 L45.9,234.0 L48.4,235.7 L48.4,237.0 L50.4,238.8 L50.8,241.7 L53.7,243.6 L54.5,247.7 L51.8,247.6 L52.6,248.9 L51.6,250.6 L53.0,250.8 L54.6,253.9 L54.7,256.3 L56.2,258.2 L57.7,257.7 L56.3,255.8 L56.4,255.0 L56.8,255.6 L56.9,255.5 L56.2,253.1 L57.9,250.0 L59.4,250.4 L61.0,254.5 L63.2,255.3 L74.0,251.1 L77.6,252.4 L79.2,251.6 L80.7,249.1 L81.9,249.6 L81.3,247.9 L78.9,249.1 L77.2,247.9 L74.5,247.8 L71.8,248.6 L70.4,250.2 L70.6,249.4 L68.9,248.8 L69.1,247.8 L67.1,245.2 L64.6,244.2 L64.2,243.9 L67.3,244.9 L67.0,243.3 L65.2,242.8 L65.2,241.7 L64.9,242.3 L63.9,242.3 L65.2,241.6 L64.8,239.8 L64.3,240.5 L62.7,238.3 L60.5,238.0 L61.2,236.6 L58.7,235.6 L60.3,234.7 L59.1,234.0 L59.7,233.6 L58.9,230.9 L59.8,230.2 L59.6,229.6 L61.7,229.9 L64.0,228.2 L64.6,229.5 L65.7,228.8 L67.6,230.1 L68.3,227.9 L69.4,228.6 L69.9,227.9 L67.5,224.0 L68.6,224.5 L70.2,223.2 L70.1,224.9 L71.5,225.4 L72.3,224.2 L71.1,223.6 L71.6,222.6 L74.4,220.8 L74.1,221.5 L74.9,222.0 L76.5,220.5 L75.7,219.2 L75.0,219.5 L76.0,218.1 L75.3,216.3 L73.4,217.8 L74.0,218.1 L71.5,217.2 L70.9,216.5 L71.4,216.1 L69.8,216.5 L70.0,217.3 L68.9,216.4 L65.7,218.1 L65.3,216.8 L62.8,215.6 L62.6,212.6 L63.6,210.6 L62.7,211.4 L62.7,210.2 L67.3,207.3 L64.6,202.9 L60.9,200.8 L70.9,195.1 L82.2,184.3 L94.2,187.0 L96.8,192.7 L97.5,200.9 Z",
+  "merkezX": 90.9,
+  "merkezY": 260.7,
+  "yerler": [
+   {
+    "ad": "Saat Kulesi",
+    "aciklama": "Konak Meydanı'nda, 1901'de yapılan şehrin simgesi.",
+    "dosya": "izmir-1.jpg",
+    "kunye": "Sailko · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Efes",
+    "aciklama": "Celsus Kütüphanesi'yle ünlü, UNESCO listesindeki antik kent.",
+    "dosya": "izmir-2.jpg",
+    "kunye": "Benh LIEU SONG · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Bergama",
+    "aciklama": "Pergamon antik kentinin bulunduğu ilçe.",
+    "dosya": "izmir-3.jpg",
+    "kunye": "Adam Jones from Kelowna · CC BY-SA 2.0"
+   }
+  ]
+ },
+ {
+  "ad": "Kahramanmaraş",
+  "sinir": "M592.6,239.4 L593.7,240.5 L605.5,239.3 L604.8,242.0 L600.7,246.1 L600.8,248.3 L609.3,248.0 L614.2,248.9 L626.8,255.1 L630.6,258.3 L630.6,264.2 L623.4,284.5 L617.8,294.1 L612.0,299.9 L612.7,305.3 L620.3,308.9 L622.8,311.4 L622.6,317.2 L619.3,320.1 L600.2,323.4 L595.2,326.7 L593.1,329.9 L591.2,331.1 L588.8,330.0 L587.0,322.6 L585.7,321.1 L576.5,327.2 L572.5,323.6 L569.0,318.6 L564.1,321.0 L558.4,322.3 L552.0,321.3 L549.9,311.1 L552.8,306.8 L557.5,295.9 L557.5,294.0 L555.4,290.1 L555.2,286.6 L556.2,279.2 L561.0,261.8 L569.1,252.7 L574.0,245.4 L575.8,239.9 L586.5,237.1 L592.6,239.4 Z",
+  "merkezX": 595.4,
+  "merkezY": 264.5,
+  "yerler": [
+   {
+    "ad": "Kahramanmaraş Kalesi",
+    "aciklama": "Şehir merkezindeki yığma tepenin üstündeki kale.",
+    "dosya": "kahramanmaras-1.jpg",
+    "kunye": "Elelicht · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Eshab-ı Kehf Külliyesi",
+    "aciklama": "Afşin'de, Yedi Uyurlar anlatısıyla anılan külliye.",
+    "dosya": "kahramanmaras-2.jpg",
+    "kunye": "Hüseyin Öcal · CC BY 3.0"
+   },
+   {
+    "ad": "Kahramanmaraş Müzesi",
+    "aciklama": "Mozaiklerin ve bölgeden çıkan buluntuların sergilendiği arkeoloji müzesi.",
+    "dosya": "kahramanmaras-3.jpg",
+    "kunye": "Klaus-Peter Simon · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Karabük",
+  "sinir": "M382.2,44.5 L385.9,51.5 L384.2,54.5 L381.1,57.0 L379.4,60.2 L379.3,64.9 L379.8,66.2 L384.2,68.9 L387.6,73.3 L385.0,78.1 L367.6,82.0 L358.7,89.9 L356.9,87.5 L346.4,83.1 L346.6,78.6 L336.6,78.0 L337.5,70.9 L338.8,68.7 L342.3,66.0 L347.5,63.4 L354.0,62.2 L363.4,56.6 L365.8,54.0 L368.0,48.3 L370.9,46.6 L372.9,44.1 L374.4,45.0 L379.7,42.3 L382.2,44.5 Z",
+  "merkezX": 362.0,
+  "merkezY": 72.0,
+  "yerler": [
+   {
+    "ad": "Safranbolu",
+    "aciklama": "Osmanlı evleriyle UNESCO listesindeki ilçe.",
+    "dosya": "karabuk-1.jpg",
+    "kunye": "Uğur Başak · CC BY-SA 3.0"
+   },
+   {
+    "ad": "İncekaya Su Kemeri",
+    "aciklama": "Tokatlı Kanyonu'nun üstünden geçen tarihî su kemeri.",
+    "dosya": "karabuk-2.jpg",
+    "kunye": "Ahmet KAYNARPUNAR · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Karaman",
+  "sinir": "M426.5,320.1 L430.4,324.1 L431.9,327.4 L440.4,329.5 L445.6,333.7 L440.1,336.8 L434.8,337.1 L428.5,341.5 L422.4,343.7 L416.3,342.4 L411.0,345.3 L403.7,345.6 L389.6,355.4 L381.6,358.3 L385.7,367.1 L388.6,369.9 L394.8,373.3 L395.5,374.9 L394.6,377.3 L386.4,380.9 L373.0,383.4 L365.9,382.4 L360.5,378.3 L357.9,374.8 L355.5,367.3 L356.2,362.1 L363.3,359.9 L370.6,355.5 L373.7,351.5 L363.7,348.9 L361.1,346.3 L361.0,344.7 L365.4,339.3 L367.3,335.1 L367.6,331.4 L371.6,330.0 L375.4,331.4 L378.4,331.3 L376.5,326.8 L379.3,320.9 L386.5,319.7 L389.4,315.7 L391.2,315.2 L394.0,315.4 L398.9,320.4 L401.9,320.6 L403.7,319.1 L405.4,313.7 L408.7,309.5 L417.0,305.3 L421.2,305.1 L426.5,320.1 Z",
+  "merkezX": 410.4,
+  "merkezY": 331.2,
+  "yerler": [
+   {
+    "ad": "Karaman Kalesi",
+    "aciklama": "Şehir merkezinde, iç kalesi ayakta kalan kale.",
+    "dosya": "karaman-1.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Binbirkilise",
+    "aciklama": "Karadağ eteğinde, erken Hristiyanlık döneminden kilise kalıntıları.",
+    "dosya": "karaman-2.jpg",
+    "kunye": "Kpisimon · CC BY 3.0"
+   },
+   {
+    "ad": "Hatuniye Medresesi",
+    "aciklama": "Taş işlemeli kapısıyla Karamanoğulları medresesi.",
+    "dosya": "karaman-3.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Kars",
+  "sinir": "M932.1,80.1 L936.1,84.0 L936.1,89.5 L938.0,91.7 L939.8,96.8 L939.2,98.6 L939.9,100.5 L936.0,107.2 L934.3,108.5 L934.6,110.4 L933.8,110.0 L933.5,111.2 L929.3,114.0 L933.1,117.9 L931.8,123.3 L934.2,127.4 L936.4,128.6 L936.4,130.5 L930.9,133.4 L922.4,133.7 L921.0,134.6 L921.5,137.0 L920.8,138.3 L917.0,138.5 L916.2,141.0 L919.0,145.8 L919.2,148.3 L906.4,145.2 L886.1,151.3 L881.8,151.1 L878.7,149.3 L875.2,143.0 L868.4,137.0 L860.0,134.7 L856.5,128.8 L857.1,126.5 L863.4,124.7 L876.0,118.4 L877.2,116.2 L878.9,106.5 L877.7,103.1 L881.0,103.1 L885.8,100.4 L892.6,98.3 L894.3,94.5 L894.5,89.0 L896.4,84.4 L900.8,81.7 L906.9,80.2 L912.4,77.5 L914.6,73.6 L914.7,68.8 L915.6,67.0 L920.0,65.7 L923.7,67.2 L925.5,70.5 L924.4,73.0 L925.5,77.3 L932.1,80.1 Z",
+  "merkezX": 896.8,
+  "merkezY": 129.9,
+  "yerler": [
+   {
+    "ad": "Ani",
+    "aciklama": "Arpaçay kıyısında, UNESCO listesindeki Orta Çağ şehri.",
+    "dosya": "kars-1.jpg",
+    "kunye": "Engin Tavlı · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Kars Kalesi",
+    "aciklama": "Şehre tepeden bakan, 1152'den kalan kale.",
+    "dosya": "kars-2.jpg",
+    "kunye": "Francesco Bini · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Sarıkamış",
+    "aciklama": "Sarıçam ormanları içindeki kayak merkezi.",
+    "dosya": "kars-3.jpg",
+    "kunye": "hüseyin yeşil · CC BY 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Kastamonu",
+  "sinir": "M401.1,11.2 L418.7,13.9 L437.8,13.8 L447.1,15.6 L447.0,21.0 L449.2,25.6 L449.3,30.0 L460.9,30.9 L466.4,34.6 L466.2,36.9 L464.7,39.7 L459.4,43.2 L460.0,58.9 L457.8,58.8 L455.8,60.7 L450.4,68.0 L446.2,76.5 L447.0,78.6 L449.8,80.8 L449.7,84.0 L437.2,89.1 L429.8,86.4 L426.2,84.6 L424.4,82.4 L424.5,79.5 L428.1,75.7 L428.0,74.0 L426.4,72.7 L406.8,81.7 L403.6,81.8 L394.7,75.0 L391.3,73.4 L387.6,73.3 L383.1,67.9 L379.8,66.2 L379.1,60.8 L381.1,57.0 L384.2,54.5 L385.9,51.5 L381.1,42.8 L374.6,39.5 L371.2,30.4 L367.1,23.6 L379.1,21.0 L385.0,17.4 L392.3,15.6 L401.1,11.2 Z",
+  "merkezX": 419.9,
+  "merkezY": 37.2,
+  "yerler": [
+   {
+    "ad": "Kastamonu Kalesi",
+    "aciklama": "Kayalığın üstünde, şehre bakan Orta Çağ kalesi.",
+    "dosya": "kastamonu-1.jpg",
+    "kunye": "Acar54 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Valla Kanyonu",
+    "aciklama": "Küre Dağları'nda, Pınarbaşı'ndaki derin kanyon.",
+    "dosya": "kastamonu-2.jpg",
+    "kunye": "KCCan00 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Mahmut Bey Camii",
+    "aciklama": "Kasaba köyünde, içi boyalı ahşap olan UNESCO listesindeki cami.",
+    "dosya": "kastamonu-3.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Kayseri",
+  "sinir": "M536.2,199.0 L539.5,202.5 L542.4,203.7 L554.8,203.7 L558.2,202.1 L562.6,203.7 L570.1,200.7 L579.1,200.7 L584.8,203.6 L587.7,208.6 L578.1,234.0 L576.7,239.6 L575.0,240.8 L573.8,245.7 L565.2,257.5 L564.3,257.9 L563.3,256.5 L560.0,248.6 L554.6,248.1 L546.4,252.2 L539.3,266.9 L522.3,275.0 L519.2,281.9 L509.7,284.3 L500.8,281.7 L503.2,276.2 L503.2,267.7 L501.6,264.2 L499.3,262.0 L493.4,261.7 L490.4,260.2 L486.8,250.9 L483.1,250.2 L482.4,248.2 L482.3,245.3 L483.3,243.1 L488.0,241.3 L490.7,238.1 L490.7,229.1 L484.7,225.8 L487.2,211.5 L489.0,209.8 L491.2,209.9 L499.6,212.0 L512.1,205.7 L511.1,201.9 L511.5,199.9 L522.1,198.8 L529.1,192.4 L532.9,194.0 L536.2,199.0 Z",
+  "merkezX": 533.7,
+  "merkezY": 226.9,
+  "yerler": [
+   {
+    "ad": "Kayseri Kalesi",
+    "aciklama": "Şehir merkezindeki bazalt surlu kale.",
+    "dosya": "kayseri-1.jpg",
+    "kunye": "Bernard Gagnon · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Kapuzbaşı Şelaleleri",
+    "aciklama": "Yahyalı'da, kayalardan fışkıran kaynak şelaleleri.",
+    "dosya": "kayseri-2.jpg",
+    "kunye": "Uefeyik · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Erciyes Dağı",
+    "aciklama": "Şehrin hemen yanındaki sönmüş yanardağ ve kayak merkezi.",
+    "dosya": "kayseri-3.jpg",
+    "kunye": "MirkoS18 · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Kırıkkale",
+  "sinir": "M431.1,128.4 L439.4,130.8 L440.8,137.0 L445.6,143.3 L438.4,149.2 L438.9,158.5 L430.7,165.4 L427.9,174.9 L425.1,178.1 L422.9,182.8 L418.8,182.8 L413.9,187.0 L410.9,195.4 L405.2,201.6 L402.5,197.3 L403.8,193.9 L402.7,191.2 L398.4,190.4 L395.7,187.3 L398.4,181.6 L401.1,164.7 L402.4,161.8 L405.8,158.4 L414.8,153.0 L415.6,148.5 L413.4,142.6 L415.8,135.4 L420.2,128.5 L423.4,126.8 L431.1,128.4 Z",
+  "merkezX": 419.5,
+  "merkezY": 161.1,
+  "yerler": [
+   {
+    "ad": "Çeşnigir Köprüsü",
+    "aciklama": "Kızılırmak üzerindeki tarihî taş köprü.",
+    "dosya": "kirikkale-1.jpg",
+    "kunye": "Egeasln · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Kızılırmak",
+    "aciklama": "Bahşılı'da, ilin içinden geçen ülkenin en uzun nehri.",
+    "dosya": "kirikkale-2.jpg",
+    "kunye": "hüseyin yeşil · CC BY 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Kırklareli",
+  "sinir": "M86.2,5.6 L90.1,7.0 L90.7,8.5 L92.6,9.3 L94.6,13.2 L99.4,15.9 L101.6,19.3 L102.4,18.8 L101.9,18.3 L102.5,16.8 L107.7,15.7 L108.9,14.4 L110.8,14.4 L114.6,16.9 L115.9,16.2 L115.2,13.9 L117.2,12.8 L119.8,14.7 L126.5,13.5 L127.8,20.4 L125.4,19.6 L124.6,20.1 L123.3,21.8 L124.6,26.1 L127.0,29.1 L127.0,30.5 L130.3,34.6 L129.5,35.0 L129.6,36.7 L132.6,40.5 L123.7,43.0 L117.9,45.8 L112.9,45.3 L110.9,46.3 L108.0,48.7 L107.9,51.9 L106.4,55.9 L101.7,63.4 L100.0,64.5 L97.5,64.1 L92.6,58.5 L86.6,56.0 L68.7,57.0 L67.0,54.9 L67.0,52.1 L73.1,41.6 L72.9,37.7 L69.0,35.5 L68.4,33.9 L70.6,30.5 L71.5,25.1 L72.5,18.1 L71.6,14.1 L72.2,10.4 L74.1,9.2 L74.5,7.2 L76.7,6.4 L83.9,8.3 L83.8,7.0 L86.2,5.6 Z",
+  "merkezX": 99.2,
+  "merkezY": 35.0,
+  "yerler": [
+   {
+    "ad": "Dupnisa Mağarası",
+    "aciklama": "Demirköy'de, içinden yeraltı deresi geçen mağara.",
+    "dosya": "kirklareli-1.jpg",
+    "kunye": "Ahmet Baris ISITAN · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Babaeski Köprüsü",
+    "aciklama": "Babaeski'deki Osmanlı taş köprüsü.",
+    "dosya": "kirklareli-2.jpg",
+    "kunye": "Yabancı · CC BY-SA 3.0"
+   },
+   {
+    "ad": "İğneada Longozu",
+    "aciklama": "Karadeniz kıyısında, su basan orman ve millî park.",
+    "dosya": "kirklareli-3.jpg",
+    "kunye": "Justinianus · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Kırşehir",
+  "sinir": "M447.1,163.0 L453.8,162.5 L457.4,163.5 L459.6,167.6 L463.5,170.9 L462.5,175.2 L469.3,180.0 L466.9,187.0 L466.9,190.6 L469.6,191.2 L472.9,188.3 L474.4,189.0 L470.9,194.4 L471.2,197.7 L467.7,200.8 L468.3,205.9 L464.7,207.1 L465.2,210.4 L462.3,213.0 L459.9,217.8 L459.8,219.9 L457.5,220.6 L452.9,220.0 L451.4,221.5 L451.0,224.6 L448.9,226.1 L446.8,224.6 L444.5,220.2 L439.4,218.8 L434.4,214.7 L431.5,211.8 L432.3,209.8 L414.5,200.9 L410.9,195.4 L413.9,187.0 L418.8,182.8 L422.9,182.8 L425.1,178.1 L427.9,174.9 L430.5,165.7 L433.4,162.6 L438.9,158.5 L447.1,163.0 Z",
+  "merkezX": 442.1,
+  "merkezY": 192.3,
+  "yerler": [
+   {
+    "ad": "Seyfe Gölü",
+    "aciklama": "Göçmen kuşların uğradığı sığ göl.",
+    "dosya": "kirsehir-1.jpg",
+    "kunye": "Hajo-Muc · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Cacabey Medresesi",
+    "aciklama": "1272'de yapılan, gök bilimi de okutulduğu anlatılan Selçuklu medresesi.",
+    "dosya": "kirsehir-2.jpg",
+    "kunye": "Kharkil · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Kilis",
+  "sinir": "M613.1,360.1 L616.9,368.5 L615.7,369.4 L598.1,368.0 L596.9,368.2 L595.3,370.6 L592.0,368.1 L593.5,363.9 L587.7,360.1 L580.5,359.0 L579.3,357.3 L580.5,355.4 L585.9,352.0 L589.2,346.0 L591.3,344.8 L597.1,344.9 L600.1,346.5 L603.0,354.5 L613.1,360.1 Z",
+  "merkezX": 594.2,
+  "merkezY": 357.7,
+  "yerler": [
+   {
+    "ad": "Oylum Höyük",
+    "aciklama": "Şehrin 7 kilometre güneydoğusundaki büyük höyük.",
+    "dosya": "kilis-1.jpg",
+    "kunye": "Klaus-Peter Simon · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Kilis Çarşısı",
+    "aciklama": "Eski taş yapıların bulunduğu şehir merkezi.",
+    "dosya": "kilis-2.jpg",
+    "kunye": "Brian Dell · Kamu malı"
+   }
+  ]
+ },
+ {
+  "ad": "Kocaeli",
+  "sinir": "M242.5,65.1 L246.4,66.3 L247.9,68.4 L247.6,70.3 L244.9,72.5 L243.3,77.8 L247.1,82.5 L247.9,87.9 L247.3,89.1 L243.4,91.1 L243.8,95.5 L240.2,103.9 L236.3,104.4 L229.3,107.2 L223.2,107.2 L216.3,104.9 L206.4,108.7 L200.0,108.8 L198.9,108.5 L199.0,100.5 L203.2,96.4 L203.6,97.8 L202.8,98.0 L205.7,100.1 L218.6,97.2 L224.0,98.2 L225.1,97.8 L225.2,95.5 L217.1,96.4 L214.4,94.4 L208.4,93.7 L206.1,94.8 L201.9,93.8 L194.9,95.5 L193.8,91.4 L189.9,92.3 L189.7,91.5 L191.7,90.3 L190.6,90.4 L190.3,89.7 L191.0,90.1 L193.7,88.3 L194.6,86.4 L198.3,84.5 L198.9,80.9 L201.5,79.1 L202.3,76.8 L210.3,78.5 L215.3,75.6 L221.9,73.9 L222.3,72.3 L221.3,69.7 L236.2,70.0 L238.3,69.4 L238.3,68.4 L240.0,68.4 L239.9,66.8 L241.3,66.8 L242.5,65.1 Z",
+  "merkezX": 222.3,
+  "merkezY": 85.1,
+  "yerler": [
+   {
+    "ad": "İzmit Saat Kulesi",
+    "aciklama": "İzmit'in ve ilin simgesi.",
+    "dosya": "kocaeli-1.jpg",
+    "kunye": "Kocaeligönüllüsü · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Osman Hamdi Bey Müzesi",
+    "aciklama": "Ressam Osman Hamdi Bey'in Eskihisar'daki evi.",
+    "dosya": "kocaeli-2.jpg",
+    "kunye": "Kocaeligönüllüsü · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Kartepe",
+    "aciklama": "İstanbul'a yakın kayak merkezi.",
+    "dosya": "kocaeli-3.jpg",
+    "kunye": "Kocaeligönüllüsü · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Konya",
+  "sinir": "M395.5,197.6 L402.9,209.8 L402.3,226.2 L407.7,236.6 L402.4,243.2 L399.2,255.8 L396.0,262.5 L396.2,265.5 L402.3,278.7 L405.2,282.4 L409.2,283.4 L424.3,281.8 L439.2,278.1 L443.0,278.5 L452.3,288.5 L458.7,298.9 L458.8,302.4 L455.9,308.5 L455.0,314.1 L455.2,315.3 L457.1,315.8 L460.3,319.2 L461.9,323.4 L461.0,324.6 L452.6,329.4 L451.9,330.8 L445.6,333.7 L440.4,329.5 L431.8,327.3 L430.4,324.1 L426.5,320.1 L421.2,305.1 L417.0,305.3 L408.0,310.1 L404.6,315.3 L403.7,319.1 L402.2,320.4 L398.9,320.4 L394.0,315.4 L390.0,315.3 L386.5,319.7 L381.2,320.0 L378.3,322.1 L376.5,327.2 L378.4,331.3 L375.4,331.4 L371.6,330.0 L367.4,331.7 L367.0,336.0 L364.7,340.3 L361.2,344.3 L361.0,346.1 L364.1,349.1 L373.7,351.5 L370.6,355.5 L363.3,359.9 L356.2,362.1 L353.4,357.0 L346.9,355.5 L343.9,345.5 L323.9,326.3 L317.8,323.7 L303.9,322.8 L299.5,320.9 L296.8,317.3 L298.6,313.5 L299.0,308.9 L303.4,293.7 L303.5,288.8 L302.1,285.6 L302.0,281.2 L304.7,277.6 L311.1,274.6 L312.1,271.9 L310.4,269.3 L293.3,254.5 L292.7,251.5 L293.0,250.5 L315.2,236.8 L311.7,234.0 L310.6,230.6 L312.3,224.5 L316.8,215.4 L316.1,206.2 L319.4,207.3 L323.0,205.7 L324.6,201.2 L325.8,200.8 L330.5,205.4 L337.7,210.3 L347.1,207.8 L356.3,212.7 L360.6,209.0 L368.2,210.2 L370.2,206.9 L375.2,202.1 L378.0,202.1 L381.7,203.9 L384.7,201.8 L386.4,197.8 L389.6,197.7 L393.3,193.9 L395.5,197.6 Z",
+  "merkezX": 375.6,
+  "merkezY": 285.0,
+  "yerler": [
+   {
+    "ad": "Mevlânâ Müzesi",
+    "aciklama": "Mevlânâ'nın türbesi, yeşil kubbesiyle bilinir.",
+    "dosya": "konya-1.jpg",
+    "kunye": "Niels Elgaard Larsen · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Çatalhöyük",
+    "aciklama": "Yaklaşık 9 bin yıllık yerleşim, UNESCO listesindedir.",
+    "dosya": "konya-2.jpg",
+    "kunye": "Wikimedia Commons · CC BY-SA 3.0"
+   },
+   {
+    "ad": "İnce Minareli Medrese",
+    "aciklama": "Taş işçiliğiyle ünlü Selçuklu medresesi.",
+    "dosya": "konya-3.jpg",
+    "kunye": "Bernard Gagnon · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Kütahya",
+  "sinir": "M205.7,153.0 L211.6,152.1 L212.4,153.8 L212.1,157.4 L214.0,163.0 L225.9,166.9 L234.6,165.5 L238.0,166.0 L235.5,170.8 L244.6,180.2 L244.7,187.9 L249.8,193.2 L251.8,198.6 L251.4,200.3 L248.2,204.0 L241.8,207.1 L237.2,218.9 L233.6,225.2 L224.1,231.2 L222.9,231.7 L222.7,226.3 L221.2,222.0 L212.2,219.7 L207.3,220.6 L202.7,223.3 L192.4,226.9 L188.7,230.1 L181.3,229.7 L178.5,230.5 L178.3,222.3 L177.1,220.8 L176.0,215.2 L174.4,211.8 L170.7,207.4 L160.8,204.3 L159.1,201.5 L159.1,196.8 L165.9,193.5 L170.5,188.0 L173.5,177.7 L173.2,175.7 L174.7,173.1 L177.7,175.2 L181.4,176.2 L188.5,175.2 L189.4,173.7 L190.4,166.2 L194.0,160.7 L197.6,152.0 L200.0,150.8 L205.7,153.0 Z",
+  "merkezX": 205.3,
+  "merkezY": 198.0,
+  "yerler": [
+   {
+    "ad": "Aizanoi",
+    "aciklama": "Çavdarhisar'da, Zeus Tapınağı ayakta kalan antik kent.",
+    "dosya": "kutahya-1.jpg",
+    "kunye": "Nabbegat · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Ulu Cami",
+    "aciklama": "Yıldırım Bayezid Camii olarak da bilinen tarihî cami.",
+    "dosya": "kutahya-2.jpg",
+    "kunye": "Ömerserez · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Kütahya Kalesi",
+    "aciklama": "Şehri tepeden gören, Bizans döneminden kalma kale.",
+    "dosya": "kutahya-3.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Malatya",
+  "sinir": "M664.5,204.6 L669.4,204.7 L674.3,207.1 L676.3,209.0 L677.6,212.1 L674.1,211.6 L672.8,213.8 L675.0,220.6 L674.9,229.0 L668.0,229.4 L666.3,230.4 L660.3,239.9 L662.0,244.8 L664.6,247.3 L669.5,248.2 L677.8,251.5 L685.3,252.2 L692.5,258.4 L700.3,256.4 L701.5,259.9 L700.5,265.8 L698.0,269.3 L694.4,271.1 L686.8,272.8 L676.3,272.8 L671.5,270.7 L674.7,267.7 L675.2,265.7 L670.6,263.6 L666.7,264.4 L649.3,273.0 L651.7,284.4 L641.0,288.3 L633.3,286.8 L630.4,287.9 L628.7,290.0 L624.9,289.9 L619.5,291.7 L626.7,276.4 L630.6,263.8 L630.6,258.3 L626.8,255.1 L614.5,249.0 L609.3,248.0 L601.1,248.4 L600.7,246.1 L604.8,242.0 L605.8,239.0 L615.7,231.9 L620.3,227.3 L621.5,223.2 L619.2,217.3 L619.2,215.1 L621.0,211.7 L631.0,212.3 L639.2,208.4 L651.3,207.6 L658.3,203.1 L664.5,204.6 Z",
+  "merkezX": 647.8,
+  "merkezY": 251.1,
+  "yerler": [
+   {
+    "ad": "Arslantepe",
+    "aciklama": "İlk devlet yapılarından izler taşıyan, UNESCO listesindeki höyük.",
+    "dosya": "malatya-1.jpg",
+    "kunye": "Klaus-Peter Simon · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Günpınar Şelalesi",
+    "aciklama": "Darende'de, kayalardan dökülen şelale.",
+    "dosya": "malatya-2.jpg",
+    "kunye": "Eminesozen · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Battalgazi",
+    "aciklama": "Eski Malatya'nın bulunduğu ilçe.",
+    "dosya": "malatya-3.jpg",
+    "kunye": "Zeynel Cebeci · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Manisa",
+  "sinir": "M108.2,189.3 L114.0,188.6 L118.7,189.4 L119.5,188.6 L120.5,190.5 L118.7,194.4 L119.4,196.6 L123.7,197.1 L125.4,198.3 L127.8,200.9 L130.7,208.2 L132.7,209.4 L149.0,204.1 L156.9,200.3 L159.1,201.5 L161.5,204.8 L169.1,206.6 L172.2,208.7 L175.9,214.9 L178.5,223.7 L178.5,230.5 L170.3,236.5 L168.7,240.6 L168.3,246.3 L169.1,252.7 L167.5,255.3 L172.5,261.3 L166.3,264.4 L165.7,269.5 L162.1,272.3 L160.2,271.3 L153.8,271.7 L152.1,269.9 L149.4,262.0 L147.3,259.3 L136.4,256.6 L133.2,254.9 L132.3,252.8 L130.9,252.1 L124.9,252.3 L117.3,256.7 L115.6,255.6 L111.5,249.2 L102.3,246.6 L96.8,241.4 L90.6,239.8 L87.6,240.9 L85.0,229.6 L79.5,227.0 L81.8,219.6 L92.2,217.2 L93.1,215.6 L95.5,214.6 L99.2,211.0 L99.2,204.5 L97.5,200.9 L96.8,192.7 L94.2,187.0 L99.8,184.8 L104.8,188.4 L108.2,189.3 Z",
+  "merkezX": 130.9,
+  "merkezY": 232.2,
+  "yerler": [
+   {
+    "ad": "Sardis",
+    "aciklama": "Lidya krallığının başkenti. Gymnasium yapısı ayağa kaldırılmıştır.",
+    "dosya": "manisa-1.jpg",
+    "kunye": "Carole Raddato from FRANKFURT · CC BY-SA 2.0"
+   },
+   {
+    "ad": "Spil Dağı",
+    "aciklama": "Şehrin hemen güneyinde, yılkı atlarıyla bilinen millî park.",
+    "dosya": "manisa-2.jpg",
+    "kunye": "Okansoyluturk · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Kula",
+    "aciklama": "Volkanik arazisi ve Osmanlı evleriyle bilinen ilçe.",
+    "dosya": "manisa-3.jpg",
+    "kunye": "Mr. Vehbi Moğol · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Mardin",
+  "sinir": "M787.4,297.8 L800.3,296.3 L800.4,298.0 L804.5,303.1 L807.4,308.5 L820.7,308.6 L827.3,307.1 L833.1,300.5 L842.8,296.3 L847.1,303.1 L845.9,306.5 L846.7,310.6 L844.3,312.4 L837.1,313.6 L835.9,314.4 L835.8,316.0 L835.8,323.1 L836.7,325.8 L837.9,326.4 L841.5,325.1 L842.5,327.2 L843.5,331.6 L842.6,336.3 L826.5,339.9 L811.6,340.3 L808.9,341.3 L806.4,339.4 L795.0,337.3 L791.7,337.3 L789.9,338.4 L786.3,337.5 L774.1,343.8 L768.5,345.0 L759.0,351.1 L755.2,349.1 L752.7,344.0 L751.8,336.8 L742.8,318.0 L739.7,308.5 L746.7,308.5 L750.7,306.3 L756.5,307.8 L760.4,307.6 L767.5,302.5 L772.6,302.2 L773.5,300.6 L773.9,296.7 L777.0,293.1 L779.4,294.5 L782.9,294.8 L784.8,296.9 L787.4,297.8 Z",
+  "merkezX": 789.2,
+  "merkezY": 317.3,
+  "yerler": [
+   {
+    "ad": "Dara",
+    "aciklama": "Kayaya oyulmuş mezarları ve sarnıcıyla bilinen antik kent.",
+    "dosya": "mardin-1.jpg",
+    "kunye": "Mihrirojin · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Kasımiye Medresesi",
+    "aciklama": "Ovaya bakan, avlusu havuzlu medrese.",
+    "dosya": "mardin-2.jpg",
+    "kunye": "Nedim Ardoğa · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Mor Gabriel Manastırı",
+    "aciklama": "Midyat'ta, 4. yüzyılda kurulan Süryani manastırı.",
+    "dosya": "mardin-3.jpg",
+    "kunye": "Nevit Dilmen · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Mersin",
+  "sinir": "M423.9,398.8 L423.8,399.9 L422.8,400.0 L423.0,399.5 L423.9,398.8 Z M482.7,336.9 L483.7,340.4 L487.1,342.8 L489.9,347.5 L490.7,356.6 L488.9,360.8 L484.5,361.9 L482.4,363.9 L479.5,360.2 L474.8,358.2 L469.2,358.4 L464.4,361.0 L463.5,362.7 L459.8,365.0 L457.6,367.9 L449.7,373.1 L444.1,381.1 L441.6,382.1 L441.1,383.8 L439.4,384.8 L439.1,391.0 L437.6,392.5 L435.2,391.9 L434.1,393.8 L435.2,393.1 L435.3,393.2 L433.4,396.7 L432.1,392.9 L428.6,391.1 L426.7,393.2 L427.1,393.8 L425.8,393.9 L425.5,396.1 L419.7,400.6 L419.2,401.5 L419.8,402.6 L419.3,403.2 L418.4,402.4 L419.0,401.6 L417.7,401.5 L417.8,399.7 L417.1,399.2 L414.3,400.4 L412.6,403.8 L408.1,401.5 L404.0,403.8 L401.8,401.9 L398.6,403.5 L391.2,403.0 L390.1,403.5 L387.8,407.5 L386.3,405.8 L381.0,405.2 L376.8,407.4 L373.4,411.1 L367.0,409.6 L361.1,405.5 L362.9,402.9 L364.6,397.1 L365.3,393.1 L364.7,386.6 L365.9,382.4 L375.3,383.3 L386.4,380.9 L394.6,377.3 L395.5,374.9 L394.8,373.3 L388.6,369.9 L385.7,367.1 L381.6,358.3 L389.6,355.4 L400.6,347.1 L404.1,345.5 L411.0,345.3 L415.7,342.5 L418.8,342.4 L421.9,343.8 L426.9,342.2 L434.5,337.2 L442.4,336.0 L451.9,330.8 L452.6,329.4 L460.7,324.9 L461.9,323.4 L461.7,322.3 L466.4,322.1 L471.9,319.2 L475.9,319.2 L482.7,336.9 Z",
+  "merkezX": 437.0,
+  "merkezY": 357.5,
+  "yerler": [
+   {
+    "ad": "Kızkalesi",
+    "aciklama": "Denizin içindeki kalesi ve plajıyla bilinen belde.",
+    "dosya": "mersin-1.jpg",
+    "kunye": "YG01 · CC BY 4.0"
+   },
+   {
+    "ad": "Mamure Kalesi",
+    "aciklama": "Anamur'da, deniz kıyısındaki büyük kale.",
+    "dosya": "mersin-2.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Alahan Manastırı",
+    "aciklama": "Mut'ta, dağ yamacındaki erken Hristiyanlık yapıları.",
+    "dosya": "mersin-3.jpg",
+    "kunye": "Ana al'ain · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Muğla",
+  "sinir": "M126.7,367.4 L127.2,368.4 L127.0,368.9 L126.3,368.2 L126.7,367.4 Z M172.3,366.7 L173.5,367.3 L172.2,368.6 L171.9,367.4 L172.3,366.7 Z M95.2,345.7 L98.1,347.0 L98.6,347.7 L97.7,348.3 L96.1,347.6 L95.2,345.7 Z M100.6,334.5 L100.4,336.1 L98.4,336.1 L98.7,335.1 L100.6,334.5 Z M149.6,312.6 L156.3,313.8 L156.7,319.5 L163.3,321.9 L165.5,329.3 L172.9,331.8 L178.3,335.9 L179.9,338.6 L179.5,340.6 L180.5,342.4 L180.8,346.1 L186.5,353.1 L190.4,353.2 L193.6,348.3 L194.1,342.8 L196.6,340.5 L197.7,343.9 L197.1,348.9 L199.7,347.9 L203.1,343.9 L204.9,343.7 L208.9,345.7 L211.6,350.0 L211.4,353.9 L207.9,360.3 L206.3,371.2 L193.3,383.0 L193.6,385.4 L191.7,391.3 L190.2,392.1 L188.3,390.2 L185.1,389.4 L183.7,388.2 L184.1,387.0 L181.8,386.4 L181.9,385.2 L183.4,384.5 L182.7,383.8 L183.5,383.6 L183.0,381.4 L181.8,380.5 L183.1,379.1 L183.1,376.0 L182.4,375.2 L181.6,375.8 L181.0,374.5 L179.1,374.9 L179.3,376.3 L177.0,375.9 L179.0,375.0 L177.7,373.1 L178.7,370.9 L180.5,371.2 L180.6,369.1 L181.9,369.5 L181.2,370.9 L182.6,370.4 L182.9,369.0 L181.9,367.4 L179.4,366.8 L178.3,365.0 L177.3,365.2 L177.6,364.5 L176.4,365.0 L175.1,363.5 L174.8,364.0 L172.9,361.9 L173.0,363.2 L171.1,364.7 L171.9,365.2 L169.6,365.7 L169.8,367.5 L168.9,368.0 L169.7,368.6 L168.8,369.3 L169.9,370.0 L170.4,368.9 L171.8,369.5 L169.8,370.7 L170.1,372.1 L168.6,373.0 L167.5,370.5 L168.9,369.7 L167.8,369.6 L167.2,368.2 L165.9,368.8 L166.6,367.6 L165.7,366.5 L162.5,364.7 L159.5,366.1 L159.7,365.1 L158.4,364.1 L157.6,365.5 L156.8,365.3 L157.1,363.7 L156.2,363.3 L157.6,361.9 L156.6,361.6 L157.4,360.1 L155.2,357.8 L153.3,356.8 L153.2,357.9 L152.2,358.4 L152.6,359.8 L150.2,358.9 L150.6,357.7 L148.7,358.1 L148.2,355.8 L149.1,354.7 L148.4,353.6 L147.2,355.0 L145.9,355.3 L145.7,354.4 L144.5,355.7 L144.9,356.5 L146.9,356.5 L145.4,359.9 L140.9,357.7 L140.4,358.6 L141.1,359.2 L139.6,359.5 L138.6,357.9 L141.0,357.7 L141.2,357.1 L139.2,355.4 L138.3,355.8 L136.9,358.6 L138.1,359.4 L137.7,360.7 L138.7,361.1 L138.8,362.4 L139.9,362.3 L140.5,363.5 L139.7,364.2 L138.4,363.3 L136.5,365.4 L136.4,366.3 L133.3,366.6 L130.3,372.7 L129.4,373.4 L128.3,372.5 L126.1,374.8 L125.4,373.8 L125.8,374.5 L123.7,375.3 L123.0,373.5 L123.7,373.1 L122.6,372.1 L128.1,371.9 L129.8,369.1 L128.6,368.2 L128.6,368.3 L128.3,369.4 L127.8,369.8 L128.4,368.5 L127.6,368.3 L128.6,367.2 L127.4,367.3 L127.0,366.0 L126.9,367.3 L126.1,367.7 L122.9,366.6 L124.9,365.2 L127.0,365.3 L128.0,364.0 L129.9,363.7 L129.3,364.3 L130.0,365.2 L130.7,363.6 L131.5,363.8 L129.2,362.6 L130.6,360.6 L131.5,361.9 L131.7,361.7 L131.0,358.7 L129.1,359.1 L128.9,360.5 L127.5,361.6 L127.2,359.9 L125.6,361.6 L122.6,361.5 L121.2,362.7 L120.7,361.9 L119.4,361.7 L119.6,362.7 L119.2,362.8 L118.5,361.7 L117.5,362.8 L115.3,361.3 L110.9,361.3 L108.6,363.8 L109.1,364.8 L108.1,365.5 L108.2,368.3 L102.8,366.5 L102.1,367.4 L99.7,367.0 L97.8,369.0 L97.3,368.1 L94.0,368.0 L93.9,366.8 L91.9,366.6 L92.4,366.2 L91.9,364.9 L93.7,365.5 L94.9,364.6 L95.2,362.3 L96.3,362.5 L97.1,361.4 L97.9,362.2 L104.6,361.3 L106.2,358.1 L109.1,359.9 L113.0,359.6 L115.9,358.0 L126.5,359.7 L128.0,358.8 L128.2,357.5 L127.7,356.6 L125.0,356.5 L126.4,356.4 L126.4,356.3 L124.8,355.3 L127.9,353.6 L126.9,353.3 L127.4,352.4 L125.6,351.8 L127.1,351.5 L125.9,350.5 L130.0,349.5 L132.0,349.9 L132.4,351.0 L133.1,350.4 L133.1,351.7 L133.5,351.8 L133.7,349.6 L133.0,349.2 L135.5,348.7 L135.2,347.6 L136.0,347.1 L135.0,346.7 L136.0,346.5 L136.0,345.6 L137.8,346.2 L137.5,345.3 L138.7,344.4 L141.9,343.4 L141.5,342.1 L133.3,343.7 L130.1,343.2 L130.8,344.5 L130.0,344.8 L129.4,343.6 L123.7,343.4 L122.0,344.5 L121.0,343.5 L116.7,344.3 L114.5,345.9 L113.8,345.1 L113.5,346.1 L108.5,345.3 L106.6,345.7 L106.0,347.0 L102.8,346.0 L102.3,347.2 L99.9,345.9 L98.1,346.5 L95.0,343.2 L94.4,344.4 L93.6,343.6 L92.6,345.6 L92.9,343.8 L90.2,344.6 L90.7,345.6 L88.6,347.4 L88.8,348.4 L86.7,347.9 L86.0,343.5 L84.7,341.7 L85.4,340.0 L88.3,338.2 L86.3,338.1 L86.3,336.8 L86.7,337.5 L87.2,336.2 L89.2,337.9 L89.8,334.9 L90.8,335.5 L90.9,336.9 L92.0,335.1 L93.3,335.9 L92.6,336.6 L93.1,337.5 L95.4,337.0 L97.5,340.2 L100.9,337.0 L103.2,336.4 L102.8,336.3 L101.9,336.7 L101.5,336.5 L102.1,335.3 L101.1,335.3 L101.4,333.3 L100.3,332.6 L101.8,332.7 L102.6,331.5 L103.8,332.7 L102.8,333.6 L104.1,332.5 L104.7,333.1 L104.9,333.0 L102.9,331.3 L104.8,326.9 L101.9,327.1 L101.1,328.6 L101.7,329.2 L100.8,328.8 L100.3,330.3 L99.5,330.4 L98.9,329.7 L100.1,328.9 L99.9,327.1 L96.6,328.5 L98.8,324.5 L97.8,322.6 L97.4,324.3 L96.0,325.4 L94.4,325.2 L93.0,323.7 L92.9,321.8 L94.5,320.0 L95.5,320.2 L94.6,317.4 L96.1,311.9 L98.4,307.8 L99.8,307.3 L109.2,312.4 L118.9,315.1 L132.6,313.9 L136.2,308.1 L140.1,306.5 L149.6,312.6 Z",
+  "merkezX": 134.7,
+  "merkezY": 327.9,
+  "yerler": [
+   {
+    "ad": "Bodrum Kalesi",
+    "aciklama": "15. yüzyılda yapılan kale, içinde Sualtı Arkeoloji Müzesi var.",
+    "dosya": "mugla-1.jpg",
+    "kunye": "Serhio Magpie · CC BY 4.0"
+   },
+   {
+    "ad": "Amintas Kaya Mezarları",
+    "aciklama": "Fethiye'de, yamaca oyulmuş Likya mezarları.",
+    "dosya": "mugla-2.jpg",
+    "kunye": "Johnragla · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Saklıkent Kanyonu",
+    "aciklama": "Seydikemer'de, içinden buz gibi su geçen dar ve derin kanyon.",
+    "dosya": "mugla-3.jpg",
+    "kunye": "Eyeintheair · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Muş",
+  "sinir": "M887.0,201.5 L889.1,216.3 L884.8,217.2 L878.4,216.1 L874.7,217.2 L866.3,216.4 L856.6,221.0 L856.6,224.0 L850.6,224.1 L849.3,225.0 L849.4,226.6 L852.1,230.4 L852.3,232.7 L846.3,237.8 L842.3,239.6 L830.3,238.9 L827.1,240.0 L824.6,242.9 L818.6,243.9 L817.3,242.5 L818.0,238.7 L817.2,236.6 L812.1,232.0 L805.7,219.1 L806.0,217.6 L811.8,210.4 L811.8,205.0 L809.9,202.1 L808.2,201.5 L806.5,193.1 L807.7,189.6 L810.8,187.8 L817.6,186.8 L820.5,188.0 L825.2,190.9 L831.9,199.0 L834.5,200.7 L840.4,201.6 L853.2,197.6 L860.7,190.9 L860.7,189.3 L859.3,187.0 L861.1,184.4 L866.2,181.8 L873.3,180.0 L875.9,187.1 L881.8,194.2 L884.0,195.4 L887.0,201.5 Z",
+  "merkezX": 835.4,
+  "merkezY": 217.3,
+  "yerler": [
+   {
+    "ad": "Malazgirt",
+    "aciklama": "1071 Malazgirt Savaşı'nın adını taşıyan ilçe.",
+    "dosya": "mus-1.jpg",
+    "kunye": "Goştxwir · CC BY 4.0"
+   },
+   {
+    "ad": "Murat Köprüsü",
+    "aciklama": "Murat Nehri üzerindeki tarihî köprü.",
+    "dosya": "mus-2.jpg",
+    "kunye": "Ben Men Lyun · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Ulu Cami",
+    "aciklama": "Şehir merkezindeki tarihî cami.",
+    "dosya": "mus-3.jpg",
+    "kunye": "Dilan yavuz ank · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Nevşehir",
+  "sinir": "M479.6,188.1 L483.0,190.0 L481.7,197.2 L486.9,203.0 L487.2,205.9 L489.0,209.8 L487.1,211.7 L484.7,225.8 L490.7,229.1 L490.7,238.1 L488.0,241.3 L483.2,243.3 L482.3,246.3 L482.9,252.4 L480.7,254.7 L476.3,255.5 L470.0,251.7 L463.2,253.9 L459.0,252.3 L453.3,247.4 L449.6,237.9 L446.7,235.3 L446.0,233.0 L448.9,226.1 L451.0,224.6 L451.6,221.2 L452.9,220.0 L457.5,220.6 L459.8,219.9 L459.9,217.8 L462.3,213.0 L465.2,210.4 L464.7,207.1 L468.3,205.9 L467.7,200.8 L471.2,197.7 L470.9,194.4 L474.4,189.0 L472.9,188.3 L469.6,191.2 L466.9,190.6 L466.9,187.0 L469.3,180.0 L476.3,183.7 L476.5,186.4 L479.6,188.1 Z",
+  "merkezX": 468.4,
+  "merkezY": 233.5,
+  "yerler": [
+   {
+    "ad": "Göreme",
+    "aciklama": "Peribacalarının ortasındaki belde, balon turlarının merkezi.",
+    "dosya": "nevsehir-1.jpg",
+    "kunye": "MusikAnimal · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Uçhisar",
+    "aciklama": "Kapadokya'yı tepeden gösteren kaya kalesi.",
+    "dosya": "nevsehir-2.jpg",
+    "kunye": "Gökhan Can · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Derinkuyu Yeraltı Şehri",
+    "aciklama": "Yerin altında kat kat inen eski yerleşim.",
+    "dosya": "nevsehir-3.jpg",
+    "kunye": "Martijn Munneke from Netherlands · CC BY 2.0"
+   }
+  ]
+ },
+ {
+  "ad": "Niğde",
+  "sinir": "M462.7,253.9 L470.0,251.7 L476.0,255.4 L477.8,255.6 L482.1,253.9 L483.1,250.2 L486.1,250.3 L490.3,260.1 L493.4,261.7 L499.7,262.2 L501.6,264.2 L503.2,268.1 L503.2,276.9 L500.8,281.7 L499.0,282.4 L497.9,284.3 L498.4,289.5 L497.3,291.3 L489.3,298.8 L480.7,298.2 L478.5,299.5 L477.6,301.7 L479.8,307.0 L479.9,310.6 L476.1,314.6 L475.9,319.2 L471.4,319.3 L466.0,322.2 L461.7,322.3 L459.6,318.3 L456.8,315.6 L455.2,315.3 L455.1,311.8 L458.8,302.4 L458.8,299.2 L449.2,284.6 L441.8,278.0 L442.9,275.5 L445.0,274.3 L449.2,275.2 L452.4,270.0 L455.7,267.9 L455.8,262.8 L454.1,259.6 L454.4,254.5 L455.7,249.7 L462.7,253.9 Z",
+  "merkezX": 472.7,
+  "merkezY": 276.9,
+  "yerler": [
+   {
+    "ad": "Aladağlar",
+    "aciklama": "Dağcıların gözdesi, sivri zirveli millî park.",
+    "dosya": "nigde-1.jpg",
+    "kunye": "Yasinybayol · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Gümüşler Manastırı",
+    "aciklama": "Kayaya oyulmuş, fresklerle süslü manastır.",
+    "dosya": "nigde-2.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Niğde Kalesi",
+    "aciklama": "Eski şehrin tepesindeki kale ve saat kulesi.",
+    "dosya": "nigde-3.jpg",
+    "kunye": "UFUK MERAL  · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Ordu",
+  "sinir": "M599.5,69.3 L605.7,69.5 L605.8,70.9 L610.7,72.0 L618.4,77.8 L622.1,76.0 L625.9,70.1 L627.1,71.6 L631.3,71.4 L630.8,75.0 L632.4,77.5 L635.4,78.1 L636.0,80.0 L648.7,82.0 L642.8,95.9 L648.4,105.0 L650.4,111.9 L643.7,118.2 L637.3,119.5 L633.5,122.8 L629.4,123.8 L627.2,122.3 L621.9,108.8 L614.7,108.3 L608.6,104.0 L606.8,104.0 L605.8,101.3 L600.3,98.9 L594.6,99.9 L589.3,99.0 L587.1,96.5 L582.9,95.8 L574.5,91.4 L574.9,89.4 L581.4,87.2 L585.6,84.2 L590.4,76.1 L598.5,71.5 L598.4,69.3 L599.5,69.3 Z",
+  "merkezX": 610.1,
+  "merkezY": 89.8,
+  "yerler": [
+   {
+    "ad": "Yason Burnu",
+    "aciklama": "Denize uzanan burun ve üstündeki tarihî kilise.",
+    "dosya": "ordu-1.jpg",
+    "kunye": "Fenerbahce1994 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Boztepe",
+    "aciklama": "Şehri ve denizi tepeden gören, teleferikle çıkılan tepe.",
+    "dosya": "ordu-2.jpg",
+    "kunye": "Metuboy · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Taşbaşı Kilisesi",
+    "aciklama": "Deniz kıyısında, bugün kültür merkezi olan eski kilise.",
+    "dosya": "ordu-3.jpg",
+    "kunye": "Panegyrics of Granovetter · CC BY-SA 2.0"
+   }
+  ]
+ },
+ {
+  "ad": "Osmaniye",
+  "sinir": "M555.8,322.3 L564.1,321.0 L569.0,318.6 L572.5,323.6 L576.5,327.2 L566.4,338.4 L561.7,348.7 L556.8,348.5 L552.0,345.0 L541.0,343.8 L541.9,337.3 L538.9,333.9 L532.4,337.4 L531.2,337.0 L533.9,331.7 L532.7,329.5 L532.9,321.6 L540.0,308.1 L546.6,303.2 L554.5,302.2 L549.8,312.2 L551.6,320.8 L555.8,322.3 Z",
+  "merkezX": 553.3,
+  "merkezY": 331.2,
+  "yerler": [
+   {
+    "ad": "Kastabala",
+    "aciklama": "Sütunlu yolu ve kalesiyle antik kent.",
+    "dosya": "osmaniye-1.jpg",
+    "kunye": "Nedim Ardoğa · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Zorkun Yaylası",
+    "aciklama": "Çukurova'nın en eski yaylalarından biri.",
+    "dosya": "osmaniye-2.jpg",
+    "kunye": "Csenaturkoglu · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Karatepe-Aslantaş",
+    "aciklama": "Hitit kabartmalarının yerinde sergilendiği açık hava müzesi.",
+    "dosya": "osmaniye-3.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Rize",
+  "sinir": "M809.0,59.5 L810.4,62.2 L810.8,65.3 L813.5,68.8 L816.7,71.2 L818.8,71.4 L819.5,73.0 L818.9,74.6 L815.4,76.7 L803.9,91.9 L800.0,95.0 L788.7,102.2 L770.9,110.1 L770.6,103.9 L772.3,99.8 L772.3,96.4 L770.0,87.7 L767.7,83.1 L763.2,79.5 L765.9,77.4 L771.6,76.4 L774.2,77.3 L783.2,73.3 L787.4,68.4 L797.5,66.2 L801.1,64.5 L805.5,60.4 L809.0,59.5 Z",
+  "merkezX": 789.1,
+  "merkezY": 82.7,
+  "yerler": [
+   {
+    "ad": "Ayder Yaylası",
+    "aciklama": "1.350 metrede, ormanlar ve kaplıcalarla çevrili yayla.",
+    "dosya": "rize-1.jpg",
+    "kunye": "Wikimedia Commons · Kamu malı"
+   },
+   {
+    "ad": "Zilkale",
+    "aciklama": "Fırtına Vadisi'ne bakan kale.",
+    "dosya": "rize-2.jpg",
+    "kunye": "Hamdigumus · CC0"
+   },
+   {
+    "ad": "Pokut Yaylası",
+    "aciklama": "Bulutların üstündeki ahşap evleriyle bilinen yayla.",
+    "dosya": "rize-3.jpg",
+    "kunye": "Engin Tavlı · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Sakarya",
+  "sinir": "M247.4,67.3 L262.1,70.6 L267.4,73.4 L278.8,74.3 L282.0,78.1 L280.5,81.7 L275.3,86.0 L273.5,90.1 L274.5,93.9 L279.4,97.9 L277.5,101.2 L277.2,108.0 L275.5,109.9 L271.9,111.0 L263.3,111.3 L259.0,116.5 L261.8,120.1 L260.6,123.5 L247.9,119.0 L234.7,121.1 L227.0,114.4 L224.7,108.6 L224.4,107.3 L229.7,107.2 L240.9,103.4 L243.8,95.5 L243.4,91.1 L247.8,88.3 L247.1,82.5 L243.3,77.8 L244.9,72.5 L247.8,70.0 L247.4,67.3 Z",
+  "merkezX": 253.6,
+  "merkezY": 107.1,
+  "yerler": [
+   {
+    "ad": "Sapanca Gölü",
+    "aciklama": "İstanbul'a yakın, dağların eteğindeki göl.",
+    "dosya": "sakarya-1.jpg",
+    "kunye": "A.Savin · FAL"
+   },
+   {
+    "ad": "Acarlar Longozu",
+    "aciklama": "Karasu'da, suyun içinde yükselen subasar orman.",
+    "dosya": "sakarya-2.jpg",
+    "kunye": "Kabacaly · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Taraklı",
+    "aciklama": "Osmanlı evleriyle bilinen sakin ilçe.",
+    "dosya": "sakarya-3.jpg",
+    "kunye": "Hamdigumus · CC0"
+   }
+  ]
+ },
+ {
+  "ad": "Samsun",
+  "sinir": "M572.8,54.0 L572.9,54.9 L573.1,54.9 L573.1,54.1 L573.0,53.8 L583.4,56.5 L590.4,60.3 L591.8,62.1 L591.5,65.0 L592.2,66.7 L598.4,69.3 L598.5,71.5 L590.6,75.8 L585.6,84.2 L581.4,87.2 L574.9,89.4 L575.1,87.1 L572.9,85.9 L562.3,88.0 L558.3,85.3 L558.1,82.4 L551.1,80.4 L549.4,80.5 L548.5,85.0 L547.3,86.5 L541.3,89.6 L536.5,87.5 L530.6,88.2 L523.1,87.2 L520.4,84.1 L511.9,78.2 L491.9,73.2 L486.4,74.0 L485.0,71.6 L484.0,65.7 L481.5,62.3 L483.8,58.7 L492.9,54.2 L499.0,61.6 L504.2,62.6 L506.8,61.6 L508.8,59.6 L510.5,55.4 L508.7,47.9 L512.2,40.1 L512.9,36.4 L516.4,37.1 L520.9,36.5 L536.4,30.2 L541.7,33.4 L544.8,37.5 L545.7,48.5 L551.3,55.6 L557.2,58.5 L556.5,58.4 L556.3,59.6 L558.6,61.0 L558.8,62.2 L561.6,62.9 L565.5,61.9 L568.2,60.0 L571.0,54.7 L572.8,54.0 Z",
+  "merkezX": 539.0,
+  "merkezY": 67.4,
+  "yerler": [
+   {
+    "ad": "Onur Anıtı",
+    "aciklama": "Atatürk'ün Samsun'a çıkışını anlatan atlı heykel.",
+    "dosya": "samsun-1.jpg",
+    "kunye": "Cobija · CC0"
+   },
+   {
+    "ad": "Amisos Tepesi",
+    "aciklama": "Mezar odaları bulunan, denize bakan tepe.",
+    "dosya": "samsun-2.jpg",
+    "kunye": "Cobija · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Kızılırmak Deltası",
+    "aciklama": "Yüzlerce kuş türünün görüldüğü sulak alan.",
+    "dosya": "samsun-3.jpg",
+    "kunye": "sami yılmaz · CC BY 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Siirt",
+  "sinir": "M869.8,270.2 L875.1,271.6 L887.0,278.1 L892.6,274.6 L898.7,275.5 L900.2,277.0 L903.1,283.2 L900.5,288.6 L900.3,291.7 L888.9,290.0 L884.6,287.1 L880.6,287.0 L874.9,289.9 L870.6,295.7 L866.2,299.1 L857.6,300.1 L847.7,299.2 L843.6,297.0 L841.9,294.7 L836.6,296.1 L833.9,293.8 L835.8,290.6 L835.5,288.6 L824.4,288.4 L821.0,286.7 L818.9,284.4 L820.0,281.9 L822.5,279.9 L822.5,277.5 L829.0,276.4 L831.0,272.1 L832.5,266.0 L845.0,269.1 L848.3,268.6 L850.7,270.3 L854.3,265.6 L860.1,264.5 L863.3,265.6 L869.8,270.2 Z",
+  "merkezX": 861.0,
+  "merkezY": 283.8,
+  "yerler": [
+   {
+    "ad": "Ulu Cami",
+    "aciklama": "Çini süslü eğik minaresiyle bilinen cami.",
+    "dosya": "siirt-1.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Botan Vadisi",
+    "aciklama": "Botan Çayı'nın kıvrılarak geçtiği millî park.",
+    "dosya": "siirt-2.jpg",
+    "kunye": "Fatih YILMAZ · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Tillo",
+    "aciklama": "Türbeleri ve İbrahim Hakkı'nın ışık düzeneğiyle bilinen ilçe.",
+    "dosya": "siirt-3.jpg",
+    "kunye": "Dûrzan Cîrano · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Sinop",
+  "sinir": "M484.3,6.1 L487.9,6.4 L489.8,8.6 L489.4,9.8 L491.1,10.8 L497.1,9.9 L497.8,11.7 L494.4,11.0 L492.0,14.9 L491.8,17.8 L493.8,22.0 L497.8,25.7 L497.1,26.4 L497.9,28.1 L500.8,30.0 L501.4,31.5 L508.5,33.7 L512.9,36.4 L512.2,40.1 L508.7,47.9 L510.5,55.0 L507.8,61.0 L504.2,62.6 L499.0,61.6 L492.9,54.2 L483.8,58.7 L479.1,66.1 L462.3,60.8 L460.0,58.9 L459.4,43.2 L464.7,39.7 L466.2,36.9 L466.4,34.6 L460.9,30.9 L449.3,30.0 L449.2,25.6 L447.0,21.0 L447.1,15.6 L451.4,16.5 L460.7,14.1 L461.6,15.4 L467.3,16.4 L476.6,15.6 L482.3,11.0 L484.5,7.7 L484.3,6.1 Z",
+  "merkezX": 485.0,
+  "merkezY": 43.6,
+  "yerler": [
+   {
+    "ad": "Sinop Kalesi",
+    "aciklama": "Yarımadayı saran, denize bakan surlar.",
+    "dosya": "sinop-1.jpg",
+    "kunye": "Ertly · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Tarihî Sinop Cezaevi",
+    "aciklama": "1999'da kapatılan, bugün gezilebilen eski cezaevi.",
+    "dosya": "sinop-2.jpg",
+    "kunye": "LegendJoker 00 · CC BY 4.0"
+   },
+   {
+    "ad": "Hamsilos",
+    "aciklama": "Karanın içine sokulan, fiyorda benzeyen koy.",
+    "dosya": "sinop-3.jpg",
+    "kunye": "Erturkercin · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Sivas",
+  "sinir": "M653.7,123.3 L655.1,132.2 L658.7,135.3 L665.8,139.3 L671.9,138.0 L682.4,142.5 L681.3,147.7 L679.8,148.7 L665.5,147.8 L663.8,149.5 L661.3,155.2 L662.2,157.3 L669.4,155.9 L671.0,157.3 L669.4,159.3 L665.4,160.2 L665.1,162.0 L663.8,162.7 L661.2,167.2 L660.4,176.6 L662.9,185.0 L662.5,199.9 L660.7,203.1 L656.5,203.9 L651.7,207.5 L639.2,208.4 L631.0,212.3 L621.0,211.7 L619.2,215.1 L619.2,217.3 L621.5,223.2 L620.3,227.3 L607.5,238.4 L593.7,240.5 L590.3,238.0 L586.5,237.1 L576.7,239.6 L578.1,234.0 L587.7,208.6 L586.3,205.2 L584.3,203.2 L579.1,200.7 L570.7,200.6 L562.6,203.7 L558.2,202.1 L554.8,203.7 L541.8,203.7 L536.8,199.9 L532.9,194.0 L529.1,192.4 L530.5,189.9 L537.7,184.2 L542.3,178.9 L542.4,176.6 L546.9,167.3 L545.2,166.2 L545.3,162.7 L542.5,160.2 L541.3,155.6 L537.1,152.4 L538.1,149.4 L544.9,149.4 L550.6,147.3 L554.7,148.6 L561.7,149.1 L570.2,146.2 L574.0,143.4 L575.7,139.8 L575.1,136.3 L578.9,130.9 L588.9,133.6 L594.6,130.9 L599.3,133.1 L613.1,135.6 L615.0,129.9 L619.6,127.4 L619.3,124.6 L620.7,122.6 L621.0,118.6 L624.1,115.8 L627.4,122.6 L630.5,123.9 L633.5,122.8 L637.3,119.5 L643.7,118.2 L650.4,111.9 L651.8,114.7 L653.7,123.3 Z",
+  "merkezX": 600.9,
+  "merkezY": 181.5,
+  "yerler": [
+   {
+    "ad": "Divriği Ulu Camii",
+    "aciklama": "Taş oymalı kapılarıyla UNESCO listesindeki cami ve hastane.",
+    "dosya": "sivas-1.jpg",
+    "kunye": "R.Tasci · CC BY 4.0"
+   },
+   {
+    "ad": "Çifte Minareli Medrese",
+    "aciklama": "1271'den kalan, iki minareli taç kapı.",
+    "dosya": "sivas-2.jpg",
+    "kunye": "Hüseyin Öcal · CC BY 3.0"
+   },
+   {
+    "ad": "Gökpınar Gölü",
+    "aciklama": "Gürün'de, dibi görünen turkuaz göl.",
+    "dosya": "sivas-3.jpg",
+    "kunye": "Beyyz · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Şanlıurfa",
+  "sinir": "M707.9,279.1 L716.9,280.0 L728.3,289.6 L733.5,290.0 L738.3,295.1 L738.7,305.3 L739.8,310.3 L751.8,336.8 L752.8,344.3 L755.2,349.1 L759.0,351.1 L737.7,361.8 L705.9,367.9 L695.1,365.3 L680.2,365.0 L671.5,356.3 L663.0,352.4 L652.4,351.7 L642.9,357.2 L642.9,349.8 L636.2,341.7 L633.8,332.8 L633.6,329.3 L634.5,324.7 L639.1,318.6 L642.5,316.2 L651.1,318.4 L659.4,313.3 L667.1,313.0 L674.2,307.1 L685.0,302.9 L685.8,301.7 L685.3,299.4 L691.9,295.2 L693.0,292.6 L692.9,286.3 L697.2,280.1 L703.3,276.9 L707.9,279.1 Z",
+  "merkezX": 693.5,
+  "merkezY": 337.5,
+  "yerler": [
+   {
+    "ad": "Göbeklitepe",
+    "aciklama": "Yaklaşık 12 bin yıllık anıtsal taşlar, UNESCO listesindedir.",
+    "dosya": "sanliurfa-1.jpg",
+    "kunye": "Teomancimit · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Balıklıgöl",
+    "aciklama": "Hz. İbrahim anlatısıyla anılan kutsal havuz.",
+    "dosya": "sanliurfa-2.jpg",
+    "kunye": "Anadolu · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Harran",
+    "aciklama": "Kubbeli toprak evleriyle bilinen eski kent.",
+    "dosya": "sanliurfa-3.jpg",
+    "kunye": "Zhengan · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Şırnak",
+  "sinir": "M889.3,290.1 L900.3,291.7 L903.9,294.7 L909.2,294.8 L917.5,297.1 L926.8,297.1 L923.7,310.7 L923.6,322.3 L927.0,327.7 L920.2,323.7 L917.9,325.3 L909.8,320.6 L903.1,321.9 L899.7,324.5 L893.3,322.4 L892.4,320.8 L890.7,320.4 L887.2,322.6 L887.8,324.4 L885.5,325.2 L885.6,326.5 L883.7,328.1 L880.0,335.7 L877.1,335.6 L868.2,338.3 L866.7,333.2 L867.8,330.4 L864.6,326.8 L860.8,327.1 L861.4,324.4 L852.3,333.0 L842.6,336.3 L843.5,331.6 L842.0,325.5 L837.9,326.4 L836.6,325.5 L835.8,323.1 L835.9,314.4 L844.3,312.4 L846.7,310.6 L845.9,306.5 L847.1,303.1 L843.6,297.0 L850.4,300.1 L865.5,299.3 L870.6,295.7 L874.9,289.9 L880.2,287.1 L884.6,287.1 L889.3,290.1 Z",
+  "merkezX": 885.3,
+  "merkezY": 306.3,
+  "yerler": [
+   {
+    "ad": "Cizre",
+    "aciklama": "Dicle kıyısında kurulu tarihî ilçe.",
+    "dosya": "sirnak-1.jpg",
+    "kunye": "Rehman Abubakr · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Cudi Dağı",
+    "aciklama": "Nuh'un gemisi anlatısıyla anılan dağ.",
+    "dosya": "sirnak-2.jpg",
+    "kunye": "Timo Roller · CC BY 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Tekirdağ",
+  "sinir": "M132.6,40.5 L134.3,41.1 L135.1,42.7 L134.1,43.9 L136.8,45.9 L132.8,62.7 L129.4,65.1 L127.8,69.1 L131.2,75.2 L125.5,76.9 L124.1,78.3 L124.2,79.8 L122.6,80.7 L123.0,81.5 L118.5,81.5 L116.6,79.7 L112.6,78.2 L99.5,80.9 L97.0,86.1 L96.6,89.5 L90.9,94.7 L89.1,99.0 L82.3,104.0 L74.6,106.4 L74.6,99.2 L75.3,96.0 L74.1,92.8 L71.5,92.5 L66.1,96.0 L64.0,96.3 L61.9,96.1 L59.2,92.3 L59.1,85.7 L61.9,79.2 L59.8,76.9 L60.0,74.5 L61.3,72.5 L67.5,70.0 L69.9,66.6 L69.9,63.4 L67.7,59.6 L67.8,56.3 L70.7,57.5 L79.3,56.0 L86.6,56.0 L92.6,58.5 L97.5,64.1 L100.0,64.5 L101.7,63.4 L106.4,55.9 L107.9,51.9 L108.0,48.7 L110.9,46.3 L112.9,45.3 L117.9,45.8 L123.7,43.0 L132.6,40.5 Z",
+  "merkezX": 85.3,
+  "merkezY": 79.0,
+  "yerler": [
+   {
+    "ad": "Şarköy",
+    "aciklama": "Marmara kıyısında, bağları ve plajıyla bilinen ilçe.",
+    "dosya": "tekirdag-1.jpg",
+    "kunye": "Basak · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Rákóczi Müzesi",
+    "aciklama": "Macar prensi II. Rákóczi'nin yaşadığı ev.",
+    "dosya": "tekirdag-2.jpg",
+    "kunye": "Pasztilla aka Attila Terbócs · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Rüstem Paşa Camii",
+    "aciklama": "Mimar Sinan'ın şehir merkezindeki camisi.",
+    "dosya": "tekirdag-3.jpg",
+    "kunye": "Ollios · CC BY-SA 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Tokat",
+  "sinir": "M575.1,87.1 L574.3,90.7 L575.0,91.9 L582.9,95.8 L587.1,96.5 L589.1,98.9 L594.6,99.9 L600.3,98.9 L605.8,101.3 L606.8,104.0 L608.6,104.0 L614.7,108.3 L622.2,109.1 L624.1,115.8 L621.0,118.6 L620.7,122.6 L619.3,124.6 L619.6,127.4 L615.0,129.9 L613.1,135.6 L599.3,133.1 L594.6,130.9 L588.9,133.6 L578.9,130.9 L575.1,136.3 L575.7,139.9 L573.2,144.6 L561.7,149.1 L554.7,148.6 L550.6,147.3 L544.9,149.4 L538.1,149.4 L536.9,146.7 L536.9,142.9 L535.6,140.5 L519.9,140.0 L513.6,133.1 L514.5,130.1 L516.9,127.5 L524.2,124.0 L530.8,112.4 L536.7,112.3 L540.9,115.1 L546.8,116.1 L555.7,110.9 L562.4,102.1 L563.3,97.8 L560.4,91.0 L562.0,87.9 L564.7,88.1 L570.9,85.9 L575.1,87.1 Z",
+  "merkezX": 586.3,
+  "merkezY": 115.0,
+  "yerler": [
+   {
+    "ad": "Ballıca Mağarası",
+    "aciklama": "Sarkıt ve dikitlerle dolu büyük mağara.",
+    "dosya": "tokat-1.jpg",
+    "kunye": "Ümit1991 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Gök Medrese",
+    "aciklama": "Mavi çinileriyle bilinen Selçuklu medresesi.",
+    "dosya": "tokat-2.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Saat Kulesi",
+    "aciklama": "Şehrin tepesindeki tarihî kule.",
+    "dosya": "tokat-3.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Trabzon",
+  "sinir": "M715.8,72.0 L719.3,73.1 L723.4,77.5 L727.2,79.2 L731.3,78.4 L734.5,79.0 L739.3,82.2 L747.7,81.9 L752.1,85.0 L757.8,83.9 L763.2,79.5 L764.8,80.2 L767.5,82.8 L769.8,87.4 L772.3,96.4 L772.3,99.8 L770.6,103.9 L770.9,110.1 L757.5,112.4 L750.7,111.7 L751.4,107.8 L747.9,103.3 L746.1,101.9 L744.9,102.7 L744.5,104.3 L745.6,106.7 L744.8,108.1 L743.4,108.3 L740.2,104.8 L737.0,104.4 L737.6,99.7 L735.8,98.1 L733.7,100.9 L731.8,107.1 L729.1,108.5 L710.0,101.2 L701.3,93.2 L700.2,88.9 L700.3,81.8 L703.3,74.3 L708.8,75.9 L715.8,72.0 Z",
+  "merkezX": 754.6,
+  "merkezY": 99.0,
+  "yerler": [
+   {
+    "ad": "Uzungöl",
+    "aciklama": "Çaykara'da, ormanlı dağların arasındaki göl.",
+    "dosya": "trabzon-1.jpg",
+    "kunye": "İhsan Deniz Kılıçoğlu · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Sümela Manastırı",
+    "aciklama": "Maçka'da, sarp kayalığa kurulmuş manastır.",
+    "dosya": "trabzon-2.jpg",
+    "kunye": "Hidayetgoktas · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Trabzon Ayasofyası",
+    "aciklama": "13. yüzyıldan kalan, freskleriyle ünlü yapı.",
+    "dosya": "trabzon-3.jpg",
+    "kunye": "Dosseman · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Tunceli",
+  "sinir": "M759.9,176.0 L774.0,175.9 L772.6,178.8 L763.2,183.9 L766.1,186.9 L763.1,189.0 L756.3,193.1 L751.0,191.4 L747.5,198.7 L748.1,202.4 L747.4,204.7 L746.3,206.4 L741.8,206.5 L739.1,209.2 L740.3,212.8 L740.2,216.2 L737.5,221.3 L734.4,224.5 L726.7,225.6 L719.5,229.1 L696.6,219.5 L691.1,219.4 L686.0,220.9 L682.2,219.1 L682.8,212.8 L680.0,204.7 L682.4,200.2 L688.6,198.1 L690.3,195.7 L685.5,195.2 L683.4,193.7 L685.5,190.4 L692.3,187.3 L699.1,181.6 L710.8,179.1 L718.8,180.6 L724.9,179.9 L725.9,182.7 L728.5,183.0 L730.2,182.3 L734.0,177.9 L738.3,176.1 L739.9,175.7 L745.1,177.8 L752.6,175.3 L759.9,176.0 Z",
+  "merkezX": 713.8,
+  "merkezY": 204.4,
+  "yerler": [
+   {
+    "ad": "Munzur Vadisi",
+    "aciklama": "Tunceli ile Ovacık arasında uzanan büyük millî park.",
+    "dosya": "tunceli-1.jpg",
+    "kunye": "Mahmut Bozarslan · Kamu malı"
+   },
+   {
+    "ad": "Pertek Kalesi",
+    "aciklama": "Keban Baraj Gölü'nün ortasında ada olarak kalan kale.",
+    "dosya": "tunceli-2.jpg",
+    "kunye": "Hüseyin Yıldız · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Munzur Çayı",
+    "aciklama": "Ovacık'taki gözelerden doğan berrak çay.",
+    "dosya": "tunceli-3.jpg",
+    "kunye": "Bodrumlu60 · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Uşak",
+  "sinir": "M222.8,227.2 L222.9,231.7 L221.7,236.1 L216.5,245.3 L215.7,248.7 L211.4,251.1 L210.1,256.0 L207.3,260.8 L206.4,266.2 L204.7,265.9 L198.6,261.5 L188.0,265.9 L181.6,264.4 L172.5,261.3 L167.5,255.3 L169.1,253.1 L168.4,243.9 L168.8,240.3 L170.3,236.5 L177.8,230.7 L181.3,229.7 L188.7,230.1 L192.4,226.9 L211.2,219.7 L221.2,222.0 L222.8,227.2 Z",
+  "merkezX": 193.8,
+  "merkezY": 241.0,
+  "yerler": [
+   {
+    "ad": "Ulubey Kanyonu",
+    "aciklama": "Cam seyir terası olan uzun kanyon.",
+    "dosya": "usak-1.jpg",
+    "kunye": "Cems77 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Blaundos",
+    "aciklama": "Kanyonla çevrili yarımadadaki antik kent.",
+    "dosya": "usak-2.jpg",
+    "kunye": "Thecatcherintherye · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Taşyaran Vadisi",
+    "aciklama": "Suyun şekil verdiği, kıvrımlı kaya duvarlı vadi.",
+    "dosya": "usak-3.jpg",
+    "kunye": "Fatih Renkligil · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Van",
+  "sinir": "M918.8,185.9 L923.2,186.5 L926.4,190.3 L931.4,193.2 L934.5,192.2 L938.2,187.7 L950.9,188.6 L954.5,187.6 L957.4,190.4 L957.4,192.6 L958.6,193.3 L957.9,195.4 L958.8,196.5 L958.7,198.9 L964.1,203.1 L964.9,205.7 L962.5,204.6 L960.7,206.2 L963.2,207.8 L964.2,210.4 L962.2,212.8 L964.4,219.6 L966.1,222.0 L967.9,222.0 L969.2,223.4 L969.3,225.7 L967.2,231.3 L968.4,234.2 L967.6,235.8 L970.3,237.5 L969.8,242.3 L970.4,245.5 L969.3,249.5 L969.3,253.3 L972.9,254.7 L976.5,253.3 L978.8,255.4 L979.2,257.1 L974.9,260.4 L974.0,262.2 L974.4,265.0 L973.8,269.3 L971.7,270.5 L972.5,272.5 L971.1,272.4 L969.5,274.3 L969.1,277.0 L966.1,281.6 L966.6,283.0 L965.2,286.5 L967.1,287.9 L970.4,287.3 L974.4,288.7 L974.3,290.8 L975.8,292.4 L977.2,292.4 L976.8,294.4 L982.6,294.5 L977.7,300.6 L974.7,302.5 L969.9,301.8 L965.1,303.7 L964.2,302.7 L965.6,298.3 L964.5,295.3 L963.3,294.3 L956.2,297.8 L951.3,297.1 L947.3,298.9 L941.7,297.2 L936.1,297.9 L917.5,297.1 L909.2,294.8 L903.5,294.6 L900.3,291.7 L900.5,288.6 L903.1,283.2 L900.2,277.0 L898.7,275.5 L892.6,274.6 L889.6,270.5 L890.7,267.7 L888.5,267.3 L886.6,265.4 L887.6,260.5 L884.9,252.6 L885.1,250.5 L887.1,248.4 L895.4,244.0 L898.3,238.0 L899.3,237.8 L904.0,230.8 L910.1,226.1 L911.3,223.8 L911.3,220.3 L907.7,216.8 L901.3,212.9 L902.3,206.0 L908.6,203.3 L909.8,201.3 L909.7,196.4 L905.5,193.4 L905.2,191.9 L906.4,190.9 L911.0,190.5 L916.1,185.6 L918.8,185.9 Z",
+  "merkezX": 931.7,
+  "merkezY": 259.4,
+  "yerler": [
+   {
+    "ad": "Van Kalesi",
+    "aciklama": "Urartuların başkenti Tuşba'nın kaya üstündeki kalesi.",
+    "dosya": "van-1.jpg",
+    "kunye": "Bjørn Christian Tørrissen · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Akdamar Adası",
+    "aciklama": "Van Gölü'nde, 10. yüzyıl kilisesinin bulunduğu ada.",
+    "dosya": "van-2.jpg",
+    "kunye": "gozturk · CC BY 3.0"
+   },
+   {
+    "ad": "Muradiye Şelalesi",
+    "aciklama": "18 metrelik, kışın donan şelale.",
+    "dosya": "van-3.jpg",
+    "kunye": "Ziegler175 · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Yalova",
+  "sinir": "M197.0,99.0 L199.5,99.7 L198.9,108.5 L195.4,107.1 L190.4,108.7 L178.9,108.5 L177.1,112.7 L178.3,113.9 L175.3,115.4 L170.5,113.9 L169.0,112.1 L165.2,111.2 L165.9,109.0 L173.0,105.8 L176.1,102.8 L191.2,101.8 L197.0,99.0 Z",
+  "merkezX": 185.2,
+  "merkezY": 106.5,
+  "yerler": [
+   {
+    "ad": "Yürüyen Köşk",
+    "aciklama": "Çınar ağacı kesilmesin diye raylar üstünde kaydırılan Atatürk köşkü.",
+    "dosya": "yalova-1.jpg",
+    "kunye": "vlyalcin · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Sudüşen Şelalesi",
+    "aciklama": "Üvezpınar yakınında, orman içindeki şelale.",
+    "dosya": "yalova-2.jpg",
+    "kunye": "Oğuz Han Erol · CC BY 3.0"
+   }
+  ]
+ },
+ {
+  "ad": "Yozgat",
+  "sinir": "M504.8,131.3 L506.9,133.0 L513.6,133.1 L519.9,140.0 L535.6,140.5 L536.9,142.9 L536.9,146.7 L538.1,149.4 L537.1,152.4 L541.3,155.6 L542.5,160.2 L545.3,162.7 L545.2,166.2 L546.9,167.3 L542.4,176.6 L542.3,178.9 L537.7,184.2 L530.5,189.9 L528.6,193.2 L524.5,197.3 L521.8,198.9 L515.6,198.8 L511.5,199.9 L511.1,201.9 L512.1,205.7 L499.6,212.0 L489.0,209.8 L487.2,205.9 L486.9,203.0 L481.7,197.2 L483.0,189.9 L476.6,186.5 L476.3,183.7 L467.7,179.5 L463.1,175.9 L462.3,174.4 L463.5,170.9 L459.6,167.6 L457.4,163.5 L453.8,162.5 L447.5,163.3 L438.9,158.5 L438.2,152.1 L439.8,151.1 L449.8,150.0 L455.8,146.3 L476.8,146.2 L482.1,142.5 L490.0,143.8 L496.3,139.7 L495.8,131.6 L502.0,131.5 L504.3,130.5 L504.8,131.3 Z",
+  "merkezX": 501.5,
+  "merkezY": 164.5,
+  "yerler": [
+   {
+    "ad": "Yozgat Çamlığı",
+    "aciklama": "1958'de ilan edilen, Türkiye'nin ilk millî parkı.",
+    "dosya": "yozgat-1.jpg",
+    "kunye": "D.Songül · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Sarıkaya Roma Hamamı",
+    "aciklama": "Sıcak suyu bugün de akan, Roma döneminden kalma hamam.",
+    "dosya": "yozgat-2.jpg",
+    "kunye": "Seraksin · CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "ad": "Zonguldak",
+  "sinir": "M332.9,41.7 L334.0,44.3 L347.6,58.8 L350.2,63.3 L347.3,63.4 L338.8,68.7 L336.7,74.1 L336.6,78.0 L302.8,75.4 L297.6,70.1 L301.3,65.0 L300.9,61.1 L301.7,61.7 L301.9,60.9 L300.3,59.6 L300.8,58.1 L312.2,53.7 L318.8,49.9 L319.1,48.9 L320.7,48.9 L326.4,44.3 L332.9,41.7 Z",
+  "merkezX": 325.5,
+  "merkezY": 62.8,
+  "yerler": [
+   {
+    "ad": "Gökgöl Mağarası",
+    "aciklama": "3.350 metre uzunluğunda, gezilebilen damlataş mağarası.",
+    "dosya": "zonguldak-1.jpg",
+    "kunye": "Nedim Ardoğa · CC BY-SA 3.0"
+   },
+   {
+    "ad": "Filyos",
+    "aciklama": "Tios antik kentinin bulunduğu sahil beldesi.",
+    "dosya": "zonguldak-2.jpg",
+    "kunye": "Gezgin67 · CC BY-SA 4.0"
+   },
+   {
+    "ad": "Cehennemağzı Mağaraları",
+    "aciklama": "Karadeniz Ereğli'de, Herakles söylencesiyle anılan mağaralar.",
+    "dosya": "zonguldak-3.jpg",
+    "kunye": "Oğuz67 · CC BY-SA 4.0"
+   }
+  ]
+ }
+]

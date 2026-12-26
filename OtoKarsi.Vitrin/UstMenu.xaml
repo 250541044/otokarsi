@@ -12,6 +12,7 @@
       <RadioButton x:Name="Ilanlar" Style="{StaticResource MenuYazi}" Content="İlanlar" Click="Sayfa_Click"/>
       <RadioButton x:Name="Markalar" Style="{StaticResource MenuYazi}" Content="Markalar" Click="Sayfa_Click"/>
       <RadioButton x:Name="Karsilastirma" Style="{StaticResource MenuYazi}" Content="Karşılaştır" Click="Sayfa_Click"/>
+      <RadioButton x:Name="Turkiye" Style="{StaticResource MenuYazi}" Content="Türkiye" Click="Sayfa_Click"/>
       <RadioButton x:Name="Yonetim" Style="{StaticResource MenuYazi}" Content="Yönetim" Click="Sayfa_Click"/>
       <Button x:Name="Giris" DockPanel.Dock="Right" Style="{StaticResource AltinDugme}" VerticalAlignment="Center" Content="Giriş yap" Click="Giris_Click"/>
       <TextBlock x:Name="HesapAdi" DockPanel.Dock="Right" FontSize="14" Foreground="{DynamicResource Metin2}" VerticalAlignment="Center" MaxWidth="180" TextTrimming="CharacterEllipsis" Margin="0,0,18,0"/>

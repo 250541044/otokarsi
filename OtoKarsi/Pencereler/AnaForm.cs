@@ -102,6 +102,8 @@ public class AnaForm : XtraForm
 
     public void KarsilastirmayiAc() => ((KarsilastirmaEkrani)Goster(Sayfa.Karsilastirma, () => new KarsilastirmaEkrani())).Yenile();
 
+    public void TurkiyeyiAc() => Goster(Sayfa.Turkiye, () => new ElementHost { Child = new TurkiyeSayfasi() });
+
     /// <summary>Yönetim ekranını yalnızca yönetici açabilir. Hiç yönetici yoksa ilk hesap burada açılır.</summary>
     public void YonetimiAc()
     {
@@ -133,6 +135,7 @@ public class AnaForm : XtraForm
             case Sayfa.Ilanlar: IlanlariAc(); break;
             case Sayfa.Markalar: MarkalariAc(); break;
             case Sayfa.Karsilastirma: KarsilastirmayiAc(); break;
+            case Sayfa.Turkiye: TurkiyeyiAc(); break;
             case Sayfa.Yonetim: YonetimiAc(); break;
         }
     }

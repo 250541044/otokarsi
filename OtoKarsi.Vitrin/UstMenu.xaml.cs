@@ -4,7 +4,7 @@ using OtoKarsi.Veri;
 
 namespace OtoKarsi.Vitrin;
 
-public enum Sayfa { Ana, Arama, Ilanlar, Markalar, Karsilastirma, Yonetim }
+public enum Sayfa { Ana, Arama, Ilanlar, Markalar, Karsilastirma, Turkiye, Yonetim }
 
 public partial class UstMenu : UserControl
 {
@@ -29,6 +29,7 @@ public partial class UstMenu : UserControl
         Ilanlar.IsChecked = acik == Sayfa.Ilanlar;
         Markalar.IsChecked = acik == Sayfa.Markalar;
         Karsilastirma.IsChecked = acik == Sayfa.Karsilastirma;
+        Turkiye.IsChecked = acik == Sayfa.Turkiye;
         Yonetim.IsChecked = acik == Sayfa.Yonetim;
         var sayi = Uygulama.Karsilastirma.Count;
         Karsilastirma.Content = sayi == 0 ? "Karşılaştır" : $"Karşılaştır ({sayi})";

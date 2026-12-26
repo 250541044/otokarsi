@@ -1,0 +1,101 @@
+<UserControl x:Class="OtoKarsi.Vitrin.TurkiyeSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:OtoKarsi.Vitrin" Background="{DynamicResource Zemin}">
+  <UserControl.Resources>
+    <Style x:Key="Kutu" TargetType="Border">
+      <Setter Property="Background" Value="{DynamicResource Yuzey2}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Cizgi3}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="18"/>
+    </Style>
+  </UserControl.Resources>
+  <ScrollViewer x:Name="Kaydirma" VerticalScrollBarVisibility="Auto" Focusable="False">
+    <Grid MaxWidth="1400" Margin="32,28,32,40">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="9*"/><ColumnDefinition Width="4*" MinWidth="340"/></Grid.ColumnDefinitions>
+
+      <StackPanel Margin="0,0,24,0">
+        <DockPanel Margin="0,0,0,18">
+          <ComboBox x:Name="Secim" DockPanel.Dock="Right" Style="{StaticResource Secim}" Width="240" VerticalAlignment="Bottom" AutomationProperties.Name="İl" SelectionChanged="Secim_SelectionChanged"/>
+          <StackPanel>
+            <TextBlock Style="{StaticResource Baslik}" FontSize="34" Text="Türkiye haritası"/>
+            <TextBlock FontSize="14" Foreground="{DynamicResource Metin3}" TextWrapping="Wrap" Margin="0,4,16,0" Text="Bir ile tıkla: gezilecek yerlerini ve orada ne tarz aracın işine yarayacağını gör."/>
+          </StackPanel>
+        </DockPanel>
+
+        <Border Style="{StaticResource Kutu}" Padding="8,14">
+          <Viewbox><Canvas x:Name="Harita" ClipToBounds="False"/></Viewbox>
+        </Border>
+
+        <Border Style="{StaticResource Kutu}" Padding="26,22" Margin="0,20,0,0">
+          <StackPanel>
+            <TextBlock Style="{StaticResource UstBaslik}" Text="NE TARZ ARAÇ UYGUN?"/>
+            <TextBlock x:Name="AracOzeti" Style="{StaticResource Baslik}" FontSize="23" Margin="0,6,0,4"/>
+            <TextBlock x:Name="Iklim" FontSize="13" Foreground="{DynamicResource Soluk}" TextWrapping="Wrap"/>
+            <Grid Margin="0,18,0,0">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="6*"/></Grid.ColumnDefinitions>
+              <ItemsControl x:Name="Kasalar" Focusable="False" Margin="0,0,30,0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="0,0,0,16">
+                      <DockPanel Margin="0,0,0,7">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Durum}" FontSize="13" Foreground="{DynamicResource Metin3}"/>
+                        <TextBlock Text="{Binding Kasa}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Metin}"/>
+                      </DockPanel>
+                      <Grid Height="8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="{Binding Dolu}"/><ColumnDefinition Width="{Binding Bos}"/></Grid.ColumnDefinitions>
+                        <Border Grid.ColumnSpan="2" CornerRadius="4" Background="{DynamicResource Cizgi3}"/>
+                        <Border CornerRadius="4" Background="{DynamicResource Vurgu}"/>
+                      </Grid>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="Araçta ara" FontSize="13" Foreground="{DynamicResource Soluk}" Margin="0,0,0,10"/>
+                <ItemsControl x:Name="Ozellikler" Focusable="False">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <DockPanel Margin="0,0,0,12">
+                        <Path Data="M1,7 L6,12 L15,2" Stroke="{DynamicResource VurguYazi}" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,4,14,0" VerticalAlignment="Top"/>
+                        <StackPanel>
+                          <TextBlock Text="{Binding Ad}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" TextWrapping="Wrap"/>
+                          <TextBlock Text="{Binding Neden}" FontSize="13" Foreground="{DynamicResource Metin3}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+        <TextBlock FontSize="12" Foreground="{DynamicResource Soluk}" TextWrapping="Wrap" Margin="4,16,0,0"
+                   Text="Araç tipi, ilin son iki yıllık havasına ve yol yapısına bakan basit kurallarla seçilir. Hava verisi: Open-Meteo.com (CC BY 4.0). İl sınırları: Turkey-Maps-GeoJSON (Apache 2.0), basitleştirilmiştir. Yer bilgileri Vikipedi'den, fotoğraflar Wikimedia Commons'tan."/>
+      </StackPanel>
+
+      <StackPanel Grid.Column="1">
+        <TextBlock x:Name="IlAdi" Style="{StaticResource Baslik}" FontSize="34"/>
+        <TextBlock FontSize="14" Foreground="{DynamicResource Metin3}" Margin="0,4,0,18" Text="Önemli yerler"/>
+        <ItemsControl x:Name="Yerler" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Style="{StaticResource Kutu}" Margin="0,0,0,16">
+                <StackPanel>
+                  <Border Height="190" CornerRadius="17,17,0,0">
+                    <Border.Background><ImageBrush ImageSource="{Binding Foto}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/></Border.Background>
+                    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10" Padding="8,3" CornerRadius="8" Background="#B0000000">
+                      <TextBlock Text="{Binding Yer.Kunye}" FontSize="11" Foreground="#F5F1E8" TextTrimming="CharacterEllipsis"/>
+                    </Border>
+                  </Border>
+                  <StackPanel Margin="18,13,18,16">
+                    <TextBlock Text="{Binding Yer.Ad}" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Yer.Aciklama}" FontSize="13" Foreground="{DynamicResource Metin3}" TextWrapping="Wrap" LineHeight="19" Margin="0,4,0,0"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

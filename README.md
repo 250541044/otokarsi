@@ -12,6 +12,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer
 - **İlanlar:** onaylı kurumlar ilan verir; rent a car yalnızca kiralar, galeri satar ve kiralar. Marka ve model listeden seçilir; koltuk, bagaj, tüketim, çekiş, hasar durumu, donanım ve kiralama koşulları yazılabilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
 - **Şehrine göre öneri:** 81 ilin canlı hava durumu, yedi günlük tahmini ve son iki yılın iklim verisine göre araç önerisi
+- **Türkiye haritası:** seçilen ilin fotoğraflı önemli yerleri ve iklimine, yollarına göre uygun araç tipi (SUV, sedan, hatchback, station wagon) ile aranacak özellikler
 - **otokarşı AI:** bütçe, şehir ve ihtiyaca göre Google Gemini ile araç önerisi. Gemini serbest yazılan isteği şartlara çevirir ("debriyajla uğraşmak istemiyorum" → otomatik vites); renk, vites, yakıt, kasa, marka, yıl, kilometre, güç ve bütçeyi program kayıtlarla denetler ve yalnızca uyan araçlardan seçim yaptırır. Gemini'nin yazdığı neden kayda uymuyorsa gösterilmez
 - **Yönetim:** yönetici için araç ekleme, düzenleme, silme, kurum başvuruları, veritabanı ve yapay zeka ayarları
 - **Ortak veritabanı:** hesaplar ve ilanlar internetteki PostgreSQL veritabanında tutulabilir; internet yoksa program bilgisayardaki kayıtlarla açılır
@@ -20,6 +21,10 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 | Katalog | Karşılaştır |
 | --- | --- |
 | ![Katalog](docs/ekranlar/arama.png) | ![Karşılaştır](docs/ekranlar/karsilastirma.png) |
+
+| Türkiye haritası |
+| --- |
+| ![Türkiye haritası](docs/ekranlar/turkiye.png) |
 
 | Kullanıcı girişi | Kurumsal giriş |
 | --- | --- |
@@ -30,6 +35,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - [x] Kurumların ilan verebilmesi
 - [x] Yapay zeka ile bütçeye ve ilanlara göre araç önerisi (Google Gemini)
 - [x] Şehrin gerçek hava durumuna göre öneri
+- [x] Türkiye haritası: önemli yerler ve ile uygun araç tipi
 - [ ] Haritada araç kiralama yerleri
 - [ ] Türkçe ve İngilizce dil seçeneği
 
@@ -52,7 +58,7 @@ Program veritabanına doğrudan bağlandığı için bu bilgiyi yalnızca güven
 | Alan | Kullanılan |
 | --- | --- |
 | Dil ve platform | C#, .NET 11, Windows Forms |
-| Arayüz | DevExpress WinForms 26.2 (GridControl, TileView, LayoutControl, ChartControl); ana sayfa ve marka sayfalarında WPF |
+| Arayüz | DevExpress WinForms 26.2 (GridControl, TileView, LayoutControl, ChartControl); ana sayfa, marka ve harita sayfalarında WPF |
 | Yapay zeka | Google Gemini API (HttpClient ile, JSON şemalı cevap) |
 | Veritabanı | Entity Framework Core 11; ortak kayıtlar PostgreSQL (Supabase), yerel kayıtlar ve ayarlar SQLite |
 
@@ -61,7 +67,7 @@ Program veritabanına doğrudan bağlandığı için bu bilgiyi yalnızca güven
 | Proje | Görevi |
 | --- | --- |
 | `OtoKarsi` | Pencereler ve DevExpress ekranları |
-| `OtoKarsi.Vitrin` | Üst menü, ana sayfa ve marka sayfaları |
+| `OtoKarsi.Vitrin` | Üst menü, ana sayfa, marka ve harita sayfaları |
 | `OtoKarsi.Veri` | Araç, hesap ve ilan sınıfları, arama ve veritabanı |
 
 ## Veritabanı
@@ -91,6 +97,7 @@ erDiagram
 - Araç fotoğrafları Wikimedia Commons'tandır. Her fotoğrafın sahibi ve lisansı kartında yazar.
 - Hava durumu ve iklim verisi [Open-Meteo.com](https://open-meteo.com) servisinden gelir (CC BY 4.0). Yalnızca seçilen ilin koordinatı gönderilir.
 - Şehir fotoğrafları Unsplash, videolar Pexels'tendir.
+- Türkiye haritasındaki il sınırları [Turkey-Maps-GeoJSON](https://github.com/alpers/Turkey-Maps-GeoJSON) projesindendir (Apache 2.0), basitleştirilmiştir. Yerlerin fotoğrafları Wikimedia Commons'tandır, [tam liste ve lisanslar](docs/harita-fotograflari.md) ayrı dosyadadır.
 - Marka adları ve logolar sahiplerine aittir. Bu proje markalarla bağlantılı değildir.
 
 Geliştirirken Claude Code yapay zeka aracından yararlanıldı.
