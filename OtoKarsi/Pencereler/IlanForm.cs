@@ -64,6 +64,7 @@ public class IlanForm : XtraForm
         foreach (var tur in _kurum.IlanTurleri)
             _tur.Properties.Items.Add(new RadioGroupItem(tur, tur == IlanTuru.Satilik ? "Satılık" : "Kiralık (günlük fiyat)"));
         _tur.Properties.BorderStyle = BorderStyles.NoBorder;
+        _tur.BackColor = Tema.Renk("Zemin");
 
         Kutular.Liste(_marka, [Kutular.TumMarkalar, .. Uygulama.Araclar.Markalar()], 14);
         _marka.SelectedIndexChanged += (_, _) => MarkaDegisti();
@@ -115,6 +116,7 @@ public class IlanForm : XtraForm
         d.DropDownRows = Ilan.DonanimSecenekleri.Count;
         d.NullValuePrompt = "Araçta olanları işaretle";
         _aciklama.Properties.MaxLength = 1000;
+        _aciklama.Properties.ScrollBars = ScrollBars.None; // kaydırma şeridi yuvarlak köşenin üstüne biniyor; fare tekeri yine kaydırır
         _aciklama.Properties.NullValuePrompt = "Aracın durumu, bakımı, hasar kaydı...";
     }
 

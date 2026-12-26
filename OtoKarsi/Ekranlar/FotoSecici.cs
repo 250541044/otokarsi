@@ -22,9 +22,11 @@ public class FotoSecici : PanelControl
         _foto.Properties.SizeMode = PictureSizeMode.Zoom;
         _foto.Properties.ShowMenu = false;
         _foto.Properties.NullText = "Fotoğraf yok";
+        Koseler.Yuvarla(_foto);
         var sec = new SimpleButton { Text = "Fotoğraf seç", Dock = DockStyle.Top, Height = 40 };
         sec.Click += (_, _) => DosyaSor();
         Controls.Add(sec);
+        Controls.Add(new PanelControl { Dock = DockStyle.Top, Height = 10, BorderStyle = BorderStyles.NoBorder });
         Controls.Add(_foto);
     }
 

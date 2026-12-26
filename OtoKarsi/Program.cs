@@ -31,6 +31,7 @@ public static class Program
 
         Localizer.Active = new TurkceMetinler();
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 10F);
+        WindowsFormsSettings.AllowRoundedWindowCorners = DevExpress.Utils.DefaultBoolean.True;
 
         Uygulama.Baslat(veritabaniYolu);
         Tema.Uygula(Uygulama.Yerel.Ayarlar.Oku("tema") != "gunduz");

@@ -22,9 +22,13 @@ public class IlanDetayForm : XtraForm
         MaximizeBox = MinimizeBox = ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
 
-        var foto = new PictureEdit { Dock = DockStyle.Left, Width = 480, BorderStyle = BorderStyles.NoBorder, Image = Resimler.IlanFotografi(ilan, 1280, 720) };
+        var foto = new PictureEdit { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder, Image = Resimler.IlanFotografi(ilan, 1280, 720) };
         foto.Properties.SizeMode = PictureSizeMode.Zoom;
         foto.Properties.ShowMenu = false;
+        foto.BackColor = Tema.Renk("Zemin");
+        Koseler.Yuvarla(foto);
+        var sol = new PanelControl { Dock = DockStyle.Left, Width = 480, BorderStyle = BorderStyles.NoBorder, Padding = new Padding(16, 0, 0, 0) };
+        sol.Controls.Add(foto);
 
         var bilgi = new HtmlContentControl { Dock = DockStyle.Fill, AllowContentSelection = DefaultBoolean.True };
         bilgi.DataContext = new
@@ -35,7 +39,7 @@ public class IlanDetayForm : XtraForm
             Foto = ilan.FotografNo > 0 ? "Fotoğrafı kurum ekledi." : $"Temsili fotoğraf: {arac.FotografKunyesi}"
         };
         bilgi.HtmlTemplate.Set(Sablon(ilan, arac), Stil);
-        Controls.AddRange([bilgi, foto, Dugmeler()]);
+        Controls.AddRange([bilgi, sol, Dugmeler()]);
         ResumeLayout(false);
     }
 
@@ -60,6 +64,7 @@ public class IlanDetayForm : XtraForm
         {
             var dugme = new SimpleButton { Text = yazi, Dock = DockStyle.Right, Width = 150 };
             dugme.Click += (_, _) => is_();
+            if (serit.Controls.Count > 0) serit.Controls.Add(new PanelControl { Dock = DockStyle.Right, Width = 8, BorderStyle = BorderStyles.NoBorder });
             serit.Controls.Add(dugme);
             return dugme;
         }

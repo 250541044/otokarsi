@@ -131,7 +131,7 @@ public class AramaEkrani : XtraUserControl
     {
         _bant.Appearance.BackColor = Tema.Renk("Bant");
         _filtreler.Appearance.BackColor = Tema.Renk("Yuzey");
-        _metinCercevesi.Appearance.BackColor = Tema.AltinYazi;
+        _metinCercevesi.Appearance.BackColor = _metin.Properties.Appearance.BackColor = _metin.Properties.AppearanceFocused.BackColor = Tema.KutuRengi;
         _altBaslik.Appearance.ForeColor = Tema.Renk("Metin3");
     }
 
@@ -159,9 +159,9 @@ public class AramaEkrani : XtraUserControl
         _metin.Properties.Appearance.Font = new Font("Segoe UI", 12F);
         _metin.Properties.AutoHeight = false;
         _metin.Properties.BorderStyle = BorderStyles.NoBorder;
-        _metin.Properties.Padding = new Padding(12, 0, 12, 0);
         _metinCercevesi.Bounds = new Rectangle(32, 104, 640, 48);
-        _metinCercevesi.Padding = new Padding(2); // altın çerçeve
+        _metinCercevesi.Padding = new Padding(22, 3, 22, 3);
+        Koseler.Yuvarla(_metinCercevesi, () => Tema.KutuRengi, () => Tema.AltinYazi, 24);
         _metinCercevesi.Controls.Add(_metin);
         _metin.EditValueChanged += (_, _) => Ara();
         _bant.Controls.AddRange([_baslik, _altBaslik, _ilanlar, _metinCercevesi]);
@@ -224,6 +224,8 @@ public class AramaEkrani : XtraUserControl
         Yerlestir(null, 38, temizle);
 
         _filtreler.Controls.Add(kaydirma);
+        _filtreler.Padding = new Padding(4, 12, 4, 12);
+        Koseler.Yuvarla(_filtreler, () => Tema.Renk("Yuzey"));
         var cerceve = Panel(DockStyle.Left, 0);
         cerceve.Width = 316;
         cerceve.Padding = new Padding(0, 0, 0, 16);

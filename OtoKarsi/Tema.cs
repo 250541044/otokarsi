@@ -11,7 +11,13 @@ namespace OtoKarsi;
 public static class Tema
 {
     public static readonly Color Altin = ColorTranslator.FromHtml("#D4AF37");
+    public static readonly Color AltinAcik = ColorTranslator.FromHtml("#E6C45C"), AltinKoyu = ColorTranslator.FromHtml("#B8962E");
+    /// <summary>Altın zeminin üstündeki yazı.</summary>
+    public static readonly Color AltinUstu = ColorTranslator.FromHtml("#0A0A0A");
     public static bool Gece => Renkler.Gece;
+
+    /// <summary>Yazı kutularının zemini.</summary>
+    public static Color KutuRengi => ColorTranslator.FromHtml((Gece ? GeceRenkleri : GunduzRenkleri)["Edit Background 0"]);
 
     /// <summary>Tasarımın adıyla bilinen rengi: Zemin, Yuzey, Metin3 ...</summary>
     public static Color Renk(string ad) => ColorTranslator.FromHtml(Renkler.Kod(ad));
@@ -73,19 +79,15 @@ public static class Tema
             bizim.Colors.Add(new SvgColor(renk.Name, yeni is null ? renk.Value : ColorTranslator.FromHtml(yeni)));
         }
         asil.CustomPalette = bizim;
+        Koseler.TemayaIsle(gorunum);
         LookAndFeelHelper.ForceDefaultLookAndFeelChanged();
     }
 
     /// <summary>Penceredeki asıl işi yapan düğme: altın zemin, siyah yazı.</summary>
     public static void AnaDugme(SimpleButton dugme, string yazi)
     {
-        // Hazır düğme biçimi yazı rengini kendisi seçip beyaz yapıyor; çerçevesiz biçim bizim rengimizi kullanır
+        if (dugme.ButtonStyle != BorderStyles.NoBorder) Koseler.AltinCiz(dugme); // yazısı sonradan değişen düğme bir kez hazırlanır
         dugme.ButtonStyle = BorderStyles.NoBorder;
-        dugme.Appearance.BackColor = Altin;
-        dugme.AppearanceHovered.BackColor = ColorTranslator.FromHtml("#E6C45C");
-        dugme.AppearancePressed.BackColor = ColorTranslator.FromHtml("#B8962E");
-        foreach (var durum in new[] { dugme.Appearance, dugme.AppearanceHovered, dugme.AppearancePressed })
-            durum.ForeColor = ColorTranslator.FromHtml("#0A0A0A");
         dugme.Text = yazi;
     }
 
