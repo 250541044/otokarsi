@@ -15,7 +15,8 @@
   <a href="#ekran-görüntüleri">Ekran görüntüleri</a> ·
   <a href="#çalıştırma">Çalıştırma</a> ·
   <a href="#yapı">Yapı</a> ·
-  <a href="#veritabanı">Veritabanı</a>
+  <a href="#veritabanı">Veritabanı</a> ·
+  <a href="docs/otokarsi-rapor.pdf">Proje raporu (PDF)</a>
 </p>
 
 ![Ana sayfa](docs/ekranlar/ana-sayfa.jpg)
