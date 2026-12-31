@@ -69,7 +69,7 @@ public class AracKartlari : KartListesi<Arac>
 
     protected override IReadOnlyDictionary<string, Func<Arac, string>> Yazilar => KartYazilari;
     protected override int GovdeYuksekligi => 262;
-    protected override Image? Foto(Arac a, int genislik, int yukseklik) => Resimler.Kucuk(a, genislik, yukseklik);
+    protected override Image? Foto(Arac a, int genislik, int yukseklik, Action hazir) => Resimler.Kucuk(a, genislik, yukseklik, hazir);
 
     protected override void Tiklandi(Arac a, string oge)
     {

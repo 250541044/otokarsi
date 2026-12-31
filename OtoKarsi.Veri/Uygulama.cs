@@ -36,9 +36,11 @@ public static class Uygulama
     }
 
     /// <summary>Kayıtların okunduğu yeri değiştirir. Numaralar öbür veritabanında başka kayıtları gösterdiği için hesap ve karşılaştırma sıfırlanır.</summary>
-    public static void VeritabaniniDegistir(Veritabani yeni)
+    public static void VeritabaniniDegistir(Veritabani yeni) => VeritabaniniDegistir(yeni, new AracDeposu(yeni.Araclar.Hepsi()));
+
+    /// <param name="araclar">Önceden okunur; okunamazsa hiçbir şey değişmemiş olur.</param>
+    public static void VeritabaniniDegistir(Veritabani yeni, AracDeposu araclar)
     {
-        var araclar = new AracDeposu(yeni.Araclar.Hepsi()); // okunamazsa hiçbir şey değişmesin
         HesapAyarla(null);
         KarsilastirmaAyarla([]);
         Db = yeni;
@@ -80,6 +82,12 @@ public static class Uygulama
     public static void HesabiTazele()
     {
         if (Hesap is not null) Hesap = Db.Hesaplar.Getir(Hesap.Id);
+    }
+
+    /// <summary>Arka planda yeniden okunan hesabı koyar. Bu sırada çıkış yapıldıysa ya da hesap değiştiyse dokunmaz.</summary>
+    public static void HesabiTazele(Hesap? okunan)
+    {
+        if (okunan is not null && Hesap?.Id == okunan.Id) Hesap = okunan;
     }
 
     /// <summary>Giriş yapan hesabı değiştirir. null verilirse çıkış yapılır.</summary>

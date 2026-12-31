@@ -26,7 +26,8 @@ public class IlanDetayForm : OtoForm
         MaximizeBox = MinimizeBox = ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
 
-        var foto = new PictureEdit { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder, Image = Resimler.IlanFotografi(ilan, 1280, 720) };
+        var foto = new PictureEdit { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
+        Shown += (_, _) => FotoKoy(foto);
         foto.Properties.SizeMode = PictureSizeMode.Zoom;
         foto.Properties.ShowMenu = false;
         foto.BackColor = Tema.Renk("Zemin");
@@ -91,6 +92,16 @@ public class IlanDetayForm : OtoForm
     private static string FavoriYazisi(bool favori) => favori ? "♥ Favorilerde" : "♡ Favorilere ekle";
 
     /// <summary>Müşteri giriş yapmamışsa önce giriş penceresi açılır.</summary>
+    /// <summary>Büyük fotoğraf arka planda okunur, pencere onu beklemeden açılır.</summary>
+    private void FotoKoy(PictureEdit foto)
+    {
+        if (!IsDisposed) foto.Image = Resimler.IlanFotografi(_ilan, 1280, 720, () =>
+        {
+            try { BeginInvoke(() => FotoKoy(foto)); }
+            catch (InvalidOperationException) { } // pencere kapandı
+        });
+    }
+
     private bool MusteriMi() => Uygulama.Hesap is KullaniciHesabi || (Uygulama.Hesap is null && GirisForm.Ac(this) && Uygulama.Hesap is KullaniciHesabi);
 
     private void TalepGonder()

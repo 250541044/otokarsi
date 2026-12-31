@@ -22,7 +22,8 @@ public abstract class KartListesi<T> : GridControl where T : class
     protected abstract int GovdeYuksekligi { get; }
     protected virtual string EkStil => "";
 
-    protected abstract Image? Foto(T kayit, int genislik, int yukseklik);
+    /// <summary>Fotoğraf henüz hazır değilse null döner, hazır olunca verilen işi çağırır.</summary>
+    protected abstract Image? Foto(T kayit, int genislik, int yukseklik, Action hazir);
     /// <summary>Karta tıklanınca çağrılır. Bir düğmeye denk gelmediyse öğe boştur.</summary>
     protected abstract void Tiklandi(T kayit, string oge);
 
@@ -68,8 +69,20 @@ public abstract class KartListesi<T> : GridControl where T : class
     {
         if (!e.IsGetData || e.Row is not T kayit) return;
         e.Value = e.Column.FieldName == "Foto"
-            ? Foto(kayit, LogicalToDeviceUnits(368), LogicalToDeviceUnits(207))
+            ? Foto(kayit, LogicalToDeviceUnits(368), LogicalToDeviceUnits(207), FotoHazir)
             : Dil.Cevir(Yazilar[e.Column.FieldName](kayit));
+    }
+
+    private int _cizilecek;
+
+    /// <summary>Arka planda hazırlanan fotoğraflar tek tek değil, kısa aralıkla topluca çizilir.</summary>
+    private async void FotoHazir()
+    {
+        if (Interlocked.Exchange(ref _cizilecek, 1) == 1) return;
+        await Task.Delay(40).ConfigureAwait(false);
+        _cizilecek = 0;
+        try { if (IsHandleCreated) BeginInvoke(YazilariYenile); }
+        catch (InvalidOperationException) { } // sayfa bu sırada kapandı
     }
 
     protected override void OnSizeChanged(EventArgs e)

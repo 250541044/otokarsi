@@ -27,6 +27,7 @@ public class AramaEkrani : XtraUserControl
     private readonly LabelControl _altBaslik = new(), _sayi = new() { AllowHtmlString = true };
     private readonly LabelControl _bos = new() { AllowHtmlString = true, Dock = DockStyle.Fill, AutoSizeMode = LabelAutoSizeMode.None, Visible = false };
     private readonly AracKartlari _kartlar = new() { Dock = DockStyle.Fill };
+    private readonly XtraScrollableControl _kaydirma = new() { Dock = DockStyle.Fill };
     private bool _dolduruluyor;
 
     public AramaEkrani(Action<string> markayiAc, Action<int> karsilastir, Action<Arac?> ilanlariAc)
@@ -130,7 +131,7 @@ public class AramaEkrani : XtraUserControl
     private void TemaDegisti(object? gonderen, EventArgs e)
     {
         _bant.Appearance.BackColor = Tema.Renk("Bant");
-        _filtreler.Appearance.BackColor = Tema.Renk("Yuzey");
+        _filtreler.Appearance.BackColor = _kaydirma.Appearance.BackColor = Tema.Renk("Yuzey");
         _metinCercevesi.Appearance.BackColor = _metin.Properties.Appearance.BackColor = _metin.Properties.AppearanceFocused.BackColor = Tema.KutuRengi;
         _altBaslik.Appearance.ForeColor = Tema.Renk("Metin3");
     }
@@ -196,7 +197,6 @@ public class AramaEkrani : XtraUserControl
     private PanelControl FiltrePaneli()
     {
         const int sol = 20, genislik = 262;
-        var kaydirma = new XtraScrollableControl { Dock = DockStyle.Fill };
         var y = 16;
 
         Kutular.Liste(_marka, [Kutular.TumMarkalar], 14);
@@ -223,7 +223,7 @@ public class AramaEkrani : XtraUserControl
         Yerlestir(null, 36, _menzil);
         Yerlestir(null, 38, temizle);
 
-        _filtreler.Controls.Add(kaydirma);
+        _filtreler.Controls.Add(_kaydirma);
         _filtreler.Padding = new Padding(4, 12, 4, 12);
         Koseler.Yuvarla(_filtreler, () => Tema.Renk("Yuzey"));
         var cerceve = Panel(DockStyle.Left, 0);
@@ -239,7 +239,7 @@ public class AramaEkrani : XtraUserControl
             {
                 var etiket = new LabelControl { Text = baslik, Location = new Point(sol, y) };
                 etiket.Appearance.Font = new Font("Segoe UI Semibold", 10F);
-                kaydirma.Controls.Add(etiket);
+                _kaydirma.Controls.Add(etiket);
                 y += 26;
             }
             var en = (genislik - 8 * (kutular.Length - 1)) / kutular.Length;
@@ -247,7 +247,7 @@ public class AramaEkrani : XtraUserControl
             {
                 if (kutular[i] is BaseEdit duzenleyici) duzenleyici.Properties.AutoHeight = false;
                 kutular[i].Bounds = new Rectangle(sol + i * (en + 8), y, en, yukseklik);
-                kaydirma.Controls.Add(kutular[i]);
+                _kaydirma.Controls.Add(kutular[i]);
             }
             y += yukseklik + 14;
         }

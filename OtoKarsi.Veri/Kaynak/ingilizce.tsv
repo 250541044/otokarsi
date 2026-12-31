@@ -986,6 +986,9 @@ Liste tarihi {}, gitmeden önce işletmenin uygulamasına bakmak iyi olur	List d
 Priz	Wall socket
 Şarj istasyonu	Charging station
 Yerler OpenStreetMap'ten alınıyor…	Getting places from OpenStreetMap…
+# Bağlantı ve okuma
+Bağlanıyor…	Connecting…
+İlanlar alınıyor…	Getting listings…
 # Yer adları
 {} Kalesi	{} Castle
 {} Köprüsü	{} Bridge

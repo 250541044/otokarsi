@@ -40,6 +40,7 @@ public class AnaForm : OtoForm
         _menu.SifreTiklandi += SifreDegistir;
         _menu.BaglantiIstendi += YenidenBaglan;
         _menu.MesajlarIstendi += MesajlariAc;
+        _menu.Baglaniyor = () => Program.Baglaniyor;
         _menu.OrtakBekleniyor = () => GizliAyar.Oku(GizliAyar.OrtakBaglanti) is not null;
         _ana.AramaIstendi += AramayiAc;
         _ana.MarkaIstendi += MarkayiAc;
@@ -57,11 +58,50 @@ public class AnaForm : OtoForm
         SayfayiAc(sayfa);
     }
 
+    protected override async void OnShown(EventArgs e)
+    {
+        base.OnShown(e);
+        await Program.BaglantiyiBekle();
+        if (IsDisposed) return;
+        _menu.Yenile(_acik); // "Bağlanıyor…" yazısı kalkar
+        _hazirlamaSaati.Tick += (_, _) => SiradakiSayfayiHazirla();
+        _hazirlamaSaati.Start();
+    }
+
+    // Katalog, ilanlar ve karşılaştırma ilk açılışta yavaş kurulur; kullanıcı bir şeye dokunmazken önceden hazırlanır
+    private readonly System.Windows.Forms.Timer _hazirlamaSaati = new() { Interval = 700 };
+
+    private void SiradakiSayfayiHazirla()
+    {
+        if (ActiveForm != this && ActiveForm is not null) return; // üstte başka pencere açık
+        if (BostaGecenSure() < 1200) return;
+        if (!_ekranlar.ContainsKey(Sayfa.Arama)) Ekle(Sayfa.Arama, AramaKur());
+        else if (!_ekranlar.ContainsKey(Sayfa.Ilanlar)) Ekle(Sayfa.Ilanlar, new IlanlarEkrani());
+        else if (!_ekranlar.ContainsKey(Sayfa.Karsilastirma)) Ekle(Sayfa.Karsilastirma, new KarsilastirmaEkrani());
+        else _hazirlamaSaati.Stop();
+    }
+
+    private AramaEkrani AramaKur() => new(MarkayiAc, KarsilastirmayaEkle, ModelIlanlariniAc);
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct SonGiris { public uint Boyut, An; }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool GetLastInputInfo(ref SonGiris bilgi);
+
+    /// <summary>Fareye ya da klavyeye son dokunuştan beri geçen süre, milisaniye.</summary>
+    private static uint BostaGecenSure()
+    {
+        var bilgi = new SonGiris { Boyut = 8 };
+        return GetLastInputInfo(ref bilgi) ? (uint)Environment.TickCount - bilgi.An : 0;
+    }
+
     protected override void Dispose(bool disposing)
     {
         if (disposing)
         {
             _bildirimSaati.Dispose();
+            _hazirlamaSaati.Dispose();
             Uygulama.AraclarDegisti -= AraclarDegisti;
             Uygulama.KarsilastirmaDegisti -= KarsilastirmaDegisti;
             Uygulama.HesapDegisti -= HesapDegisti;
@@ -94,7 +134,7 @@ public class AnaForm : OtoForm
     /// <summary>Metin verilirse önceki filtreler temizlenir ve o metin aranır.</summary>
     public void AramayiAc(string? metin = null)
     {
-        var ekran = (AramaEkrani)Goster(Sayfa.Arama, () => new AramaEkrani(MarkayiAc, KarsilastirmayaEkle, ModelIlanlariniAc));
+        var ekran = (AramaEkrani)Goster(Sayfa.Arama, AramaKur);
         ekran.IlanSayilariniYenile();
         if (metin is not null) ekran.MetinAra(metin);
     }
@@ -183,6 +223,7 @@ public class AnaForm : OtoForm
     /// <summary>Yönetim ekranını yalnızca yönetici açabilir. Hiç yönetici yoksa ilk hesap burada açılır.</summary>
     public void YonetimiAc()
     {
+        Program.BaglantiyiTamamla();
         if (Uygulama.Hesap is null)
         {
             if (Uygulama.Db.Hesaplar.YoneticiVarMi()) GirisForm.Ac(this, HesapTuru.Yonetici);
@@ -220,19 +261,22 @@ public class AnaForm : OtoForm
 
     private Control Goster(Sayfa sayfa, Func<Control> olustur)
     {
-        if (!_ekranlar.TryGetValue(sayfa, out var ekran))
-        {
-            _ekranlar[sayfa] = ekran = olustur();
-            ekran.Dock = DockStyle.Fill;
-            ekran.Visible = false;
-            _icerik.Controls.Add(ekran);
-        }
+        if (!_ekranlar.TryGetValue(sayfa, out var ekran)) ekran = Ekle(sayfa, olustur());
         // Önce yeni sayfa görünür, sonra eskisi gizlenir; arada boş zemin görünmez
         ekran.Visible = true;
         ekran.BringToFront();
         foreach (var diger in _ekranlar.Values) if (diger != ekran) diger.Visible = false;
         _acik = sayfa;
         _menu.Yenile(sayfa);
+        return ekran;
+    }
+
+    private Control Ekle(Sayfa sayfa, Control ekran)
+    {
+        _ekranlar[sayfa] = ekran;
+        ekran.Dock = DockStyle.Fill;
+        ekran.Visible = false;
+        _icerik.Controls.Add(ekran);
         return ekran;
     }
 
@@ -269,8 +313,16 @@ public class AnaForm : OtoForm
     /// <summary>Menüdeki "Çevrimdışı" yazısına basılınca ortak veritabanını yeniden dener.</summary>
     private async void YenidenBaglan()
     {
-        if (GizliAyar.Oku(GizliAyar.OrtakBaglanti) is not { } baglanti) return;
-        try { Uygulama.VeritabaniniDegistir(await Task.Run(() => new OrtakVeritabani(baglanti))); }
+        if (Program.Baglaniyor || GizliAyar.Oku(GizliAyar.OrtakBaglanti) is not { } baglanti) return;
+        try
+        {
+            var (db, araclar) = await Task.Run(() =>
+            {
+                var yeni = new OrtakVeritabani(baglanti);
+                return (yeni, new AracDeposu(yeni.Araclar.Hepsi()));
+            });
+            Uygulama.VeritabaniniDegistir(db, araclar);
+        }
         catch (BaglantiHatasi hata) { Kutucuk.Goster(this, hata.Message, "Ortak veritabanı", MessageBoxButtons.OK, MessageBoxIcon.Information); }
     }
 
@@ -313,6 +365,7 @@ public class AnaForm : OtoForm
         Resimler.IlanlariUnut();
         _ana.OneriyiTemizle();
         _menu.Yenile(_acik);
+        if (_acik is Sayfa.Ilanlar or Sayfa.Arama or Sayfa.RentACar) SayfayiAc(_acik); // açık sayfa yeni kayıtları göstersin
     }
 
     private void KarsilastirmaDegisti()

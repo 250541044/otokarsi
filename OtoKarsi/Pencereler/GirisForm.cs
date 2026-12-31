@@ -34,6 +34,7 @@ public class GirisForm : HesapFormu
     /// <summary>Giriş penceresini açar; kullanıcı ve kurumsal giriş arasında geçilirse ötekini gösterir. Giriş yapılırsa true döner.</summary>
     public static bool Ac(IWin32Window sahip, HesapTuru tur = HesapTuru.Kullanici)
     {
+        Program.BaglantiyiTamamla();
         while (true)
         {
             using var form = new GirisForm(tur);

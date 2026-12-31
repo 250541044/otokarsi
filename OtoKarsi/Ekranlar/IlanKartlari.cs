@@ -25,7 +25,7 @@ public class IlanKartlari : KartListesi<Ilan>
 
     protected override IReadOnlyDictionary<string, Func<Ilan, string>> Yazilar => KartYazilari;
     protected override int GovdeYuksekligi => 206;
-    protected override Image? Foto(Ilan i, int genislik, int yukseklik) => Resimler.IlanFotografi(i, genislik, yukseklik);
+    protected override Image? Foto(Ilan i, int genislik, int yukseklik, Action hazir) => Resimler.IlanFotografi(i, genislik, yukseklik, hazir);
     protected override void Tiklandi(Ilan i, string oge) => IlanIstendi?.Invoke(i);
 
     protected override string Sablon => """

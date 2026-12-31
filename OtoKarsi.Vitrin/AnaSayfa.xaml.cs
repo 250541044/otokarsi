@@ -39,7 +39,7 @@ public partial class AnaSayfa : UserControl
 
     private readonly FrameworkElement[] _bolumler;
     private AnimationClock? _seritSaati;
-    private bool _geceVideosu, _videoHazir;
+    private bool _geceVideosu, _videoHazir, _fareSeritte;
 
     public event Action<string>? AramaIstendi;
     public event Action<string>? MarkaIstendi;
@@ -65,6 +65,7 @@ public partial class AnaSayfa : UserControl
         IsVisibleChanged += (_, _) =>
         {
             VideoyuAyarla();
+            SeridiAyarla();
             if (IsVisible) HavayiYenile();
         };
     }
@@ -89,6 +90,7 @@ public partial class AnaSayfa : UserControl
         var kayma = new DoubleAnimation(0, -genislik, TimeSpan.FromSeconds(genislik / 45)) { RepeatBehavior = RepeatBehavior.Forever };
         _seritSaati = kayma.CreateClock();
         SeritKayma.ApplyAnimationClock(TranslateTransform.XProperty, _seritSaati);
+        SeridiAyarla();
     }
 
     public void KarsilastirmayiYenile()
@@ -234,12 +236,23 @@ public partial class AnaSayfa : UserControl
 
     // ---------- Hareketler ----------
 
-    private void Serit_MouseEnter(object gonderen, MouseEventArgs e) => _seritSaati?.Controller?.Pause();
-    private void Serit_MouseLeave(object gonderen, MouseEventArgs e) => _seritSaati?.Controller?.Resume();
+    private void Serit_MouseEnter(object gonderen, MouseEventArgs e) => SeridiAyarla(fare: true);
+    private void Serit_MouseLeave(object gonderen, MouseEventArgs e) => SeridiAyarla(fare: false);
+
+    /// <summary>Araç şeridi yalnızca ekranda görünürken ve fare üstünde değilken kayar; görünmeyen şerit bilgisayarı yormaz.</summary>
+    private void SeridiAyarla(bool? fare = null)
+    {
+        _fareSeritte = fare ?? _fareSeritte;
+        if (_seritSaati?.Controller is not { } saat) return;
+        var ust = SeritBolumu.TranslatePoint(new Point(), Kaydirma).Y;
+        if (IsVisible && !_fareSeritte && ust < Kaydirma.ViewportHeight && ust + SeritBolumu.ActualHeight > 0) saat.Resume();
+        else saat.Pause();
+    }
 
     private void Kaydirma_ScrollChanged(object gonderen, ScrollChangedEventArgs e)
     {
         if (_bolumler is null) return;
+        SeridiAyarla();
         foreach (var b in _bolumler)
             if (b.Opacity == 0 && b.TranslatePoint(new Point(), Kaydirma).Y < Kaydirma.ViewportHeight - 60) Belir(b);
     }

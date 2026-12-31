@@ -20,6 +20,9 @@ public partial class UstMenu : UserControl
     /// <summary>Bu bilgisayar ortak veritabanına bağlanacak biçimde ayarlı mı?</summary>
     public Func<bool> OrtakBekleniyor { get; set; } = () => false;
 
+    /// <summary>Ortak veritabanına şu an bağlanılıyor mu?</summary>
+    public Func<bool> Baglaniyor { get; set; } = () => false;
+
     public UstMenu()
     {
         InitializeComponent();
@@ -97,6 +100,6 @@ public partial class UstMenu : UserControl
         foreach (var secim in new[] { Gunduz, Gece, Turkce, Ingilizce }) secim.Visibility = dar && secim.IsChecked == true ? Visibility.Collapsed : Visibility.Visible; // darda yalnızca geçilecek seçenek görünür
         // Darda "Çevrimdışı" yazısı hesap adının yerini alır, ikisi birden sığmaz
         HesapDugmesi.Visibility = Uygulama.Hesap is null || (dar && Cevrimdisi.Visibility == Visibility.Visible) ? Visibility.Collapsed : Visibility.Visible;
-        CevrimdisiYazisi.Text = dar ? "Çevrimdışı" : "Çevrimdışı · yeniden dene";
+        CevrimdisiYazisi.Text = Baglaniyor() ? "Bağlanıyor…" : dar ? "Çevrimdışı" : "Çevrimdışı · yeniden dene";
     }
 }

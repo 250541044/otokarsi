@@ -29,9 +29,9 @@ public class IlanlarEkrani : XtraUserControl
     private readonly SpinEdit _fiyat = new();
     private readonly CheckEdit _musait = new() { Text = "Yalnızca müsait" }, _benim = new() { Text = "Benim ilanlarım" }, _kurum = new() { Visible = false };
     private readonly IlanKartlari _kartlar = new() { Dock = DockStyle.Fill };
-    private List<Ilan> _ilanlar = [];
-    private int _kurumId;
-    private bool _dolduruluyor;
+    private List<Ilan> _ilanlar = [], _benimkiler = [];
+    private int _kurumId, _okuma;
+    private bool _dolduruluyor, _okundu;
 
     public IlanlarEkrani()
     {
@@ -70,7 +70,7 @@ public class IlanlarEkrani : XtraUserControl
 
         _kurum.CheckedChanged += (_, _) => _kurum.Visible = _kurum.Checked; // işareti kaldırınca bütün ilanlar döner
         _kartlar.IlanIstendi += IlaniAc;
-        Uygulama.HesapDegisti += Yenile;
+        Uygulama.HesapDegisti += HesapDegisti;
         UserLookAndFeel.Default.StyleChanged += TemaDegisti;
         TemaDegisti(null, EventArgs.Empty);
     }
@@ -79,17 +79,33 @@ public class IlanlarEkrani : XtraUserControl
     {
         if (disposing)
         {
-            Uygulama.HesapDegisti -= Yenile;
+            Uygulama.HesapDegisti -= HesapDegisti;
             UserLookAndFeel.Default.StyleChanged -= TemaDegisti;
         }
         base.Dispose(disposing);
     }
 
-    /// <summary>İlanları veritabanından yeniden okur. Sayfa her açıldığında çağrılır.</summary>
-    public void Yenile()
+    private void HesapDegisti()
     {
-        _ilanlar = Uygulama.Db.Ilanlar.Yayindakiler();
-        if (Uygulama.Hesap is KurumHesabi) Uygulama.HesabiTazele(); // onay bu sırada gelmiş olabilir
+        if (Visible) Yenile(); // gizliyse sayfa açılınca zaten yenilenir
+    }
+
+    /// <summary>İlanları veritabanından yeniden okur. Sayfa her açıldığında çağrılır; okuma sürerken eldeki liste görünür, ekran beklemez.</summary>
+    public async void Yenile()
+    {
+        KutulariDoldur();
+        Listele();
+        var (db, hesap, sira) = (Uygulama.Db, Uygulama.Hesap, ++_okuma);
+        var (ilanlar, benimkiler, kurum) = await Task.Run(() => (db.Ilanlar.Yayindakiler(),
+            hesap is KurumHesabi ? db.Ilanlar.KurumIlanlari(hesap.Id) : [], hesap is KurumHesabi ? db.Hesaplar.Getir(hesap.Id) : null));
+        if (IsDisposed || sira != _okuma) return; // bu sırada yeniden istendi
+        (_ilanlar, _benimkiler, _okundu) = (ilanlar, benimkiler, true);
+        Uygulama.HesabiTazele(kurum); // onay bu sırada gelmiş olabilir
+        Listele();
+    }
+
+    private void KutulariDoldur()
+    {
         var kurumMu = Uygulama.Hesap is KurumHesabi;
         _dolduruluyor = true;
         _benim.Visible = kurumMu;
@@ -97,13 +113,12 @@ public class IlanlarEkrani : XtraUserControl
         Kutular.Doldur(_marka, [Kutular.TumMarkalar, .. Uygulama.Araclar.Markalar()]);
         Kutular.Doldur(_sehir, [TumSehirler, .. Iller.Hepsi]);
         _dolduruluyor = false;
-        Listele();
     }
 
     private void Listele()
     {
         if (_dolduruluyor) return;
-        var kaynak = _benim.Checked && Uygulama.Hesap is KurumHesabi kurum ? Uygulama.Db.Ilanlar.KurumIlanlari(kurum.Id)
+        var kaynak = _benim.Checked && Uygulama.Hesap is KurumHesabi ? _benimkiler
             : _kurum.Checked ? _ilanlar.Where(i => i.KurumId == _kurumId).ToList() : _ilanlar;
         var sonuc = new IlanFiltre
         {
@@ -119,11 +134,11 @@ public class IlanlarEkrani : XtraUserControl
         _altBaslik.Text = Uygulama.Hesap is KurumHesabi { Onayli: false }
             ? "Kurum hesabın yönetici onayı bekliyor. Onaylanınca ilan verebilirsin."
             : sonuc.Count == 0 ? "Rent a car'ların günlük kiralık araçları" : $"{sonuc.Count} ilan · {sonuc.Count(i => i.Yayinda && !i.Kirada)} müsait · Rent a car'ların günlük kiralık araçları";
-        _bos.Text = kaynak.Count == 0
+        _bos.Text = !_okundu ? "<br><br>İlanlar alınıyor…" : kaynak.Count == 0
             ? $"<br><br><size=16><b>Henüz ilan yok</b></size><br><br>{(Uygulama.Hesap is KurumHesabi ? "İlk ilanı sen ver." : "Rent a car'lar ilan verince burada görünecek.")}"
             : "<br><br><size=16><b>Bu filtrelere uyan ilan yok</b></size><br><br>Bir iki filtreyi kaldırmayı dene.";
         // Ortak veritabanına şu an ulaşılamıyorsa da gösterilmez, gerçek ilanlar birazdan gelebilir
-        _ornek.Visible = _ilanlar.Count == 0 && !_benim.Checked && GizliAyar.Oku(GizliAyar.OrtakBaglanti) is null && OrnekVeri.Yuklenebilir(Uygulama.Db);
+        _ornek.Visible = _okundu && _ilanlar.Count == 0 && !_benim.Checked && GizliAyar.Oku(GizliAyar.OrtakBaglanti) is null && OrnekVeri.Yuklenebilir(Uygulama.Db);
         _bos.Dock = _ornek.Visible ? DockStyle.Top : DockStyle.Fill; // düğme yazının altında kalır
         _bos.Height = LogicalToDeviceUnits(140);
         _ornek.Top = _govde.Padding.Top + _bos.Height;
