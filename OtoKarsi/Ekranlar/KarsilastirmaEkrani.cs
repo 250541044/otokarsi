@@ -9,6 +9,7 @@ using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using OtoKarsi.Pencereler;
 using OtoKarsi.Vitrin;
 
 namespace OtoKarsi.Ekranlar;
@@ -20,7 +21,7 @@ public class KarsilastirmaEkrani : XtraUserControl
     private record Ozellik(string Bolum, string Ad, Func<Arac, string> Metin, Func<Arac, double> Deger, int Yon);
 
     private const string Motor = "MOTOR VE PERFORMANS", Kira = "KİRALAMA", Deger = "ARAÇ DEĞERİ (ÖRNEK)", Puan = "PUANLAR (100 ÜZERİNDEN)", Genel = "GENEL BİLGİLER";
-    private const int SolSutun = 230, SatirYuksekligi = 36, KartYuksekligi = 330;
+    private const int SolSutun = 230, SatirYuksekligi = 36, YuvaYuksekligi = 372;
 
     /// <summary>Tablonun satırları. Bazıları seçilen öbür araçlara, bütün listeye ya da ilanlara göre hesaplanır.</summary>
     private List<Ozellik> Ozellikler(List<Arac> secilenler)
@@ -71,7 +72,7 @@ public class KarsilastirmaEkrani : XtraUserControl
         catch (BaglantiHatasi) { return null; }
     }
 
-    private readonly AracSutunu[] _sutunlar = Enumerable.Range(0, Uygulama.EnFazlaKarsilastirma).Select(_ => new AracSutunu()).ToArray();
+    private readonly AracSeridi _yuvalar = new();
     private readonly LabelControl _baslik = new() { AllowHtmlString = true };
     private readonly LabelControl _aciklama = new() { AllowHtmlString = true, Dock = DockStyle.Fill, AutoSizeMode = LabelAutoSizeMode.None };
     private readonly ToggleSwitch _sadeceFarklar = new() { Dock = DockStyle.Top, Height = 34 };
@@ -85,7 +86,6 @@ public class KarsilastirmaEkrani : XtraUserControl
     private readonly ElementHost _tavsiyeAlani;
     private readonly HashSet<(int Satir, string Kolon)> _enIyiler = [];
     private readonly HashSet<int> _bolumSatirlari = [];
-    private bool _dolduruluyor;
     // İnternet yoksa ikisi de null
     private List<Ilan>? _ilanlar;
     private Dictionary<int, ModelIlanlari>? _kiralar;
@@ -143,7 +143,16 @@ public class KarsilastirmaEkrani : XtraUserControl
         var pay = LogicalToDeviceUnits(8); // sütunların kendi iç boşluğu
         _baslik.Location = new Point(kenar, LogicalToDeviceUnits(16));
         _icerik.Padding = new Padding(kenar - pay, LogicalToDeviceUnits(18), kenar - pay, LogicalToDeviceUnits(24));
+        SeritYuksekliginiAyarla();
         TavsiyeYuksekliginiAyarla();
+    }
+
+    /// <summary>Hazır karşılaştırmalar görünürken araç bölümü uzar.</summary>
+    private void SeritYuksekliginiAyarla()
+    {
+        if (_kartSeridi is null) return;
+        var genislik = (_kartSeridi.Width - LogicalToDeviceUnits(SolSutun)) * 96.0 / DeviceDpi;
+        if (genislik > 100) _kartSeridi.Height = (int)Math.Ceiling(_yuvalar.GerekenYukseklik(genislik) * DeviceDpi / 96) + LogicalToDeviceUnits(16);
     }
 
     private void TavsiyeYuksekliginiAyarla()
@@ -188,22 +197,28 @@ public class KarsilastirmaEkrani : XtraUserControl
         return g;
     }
 
-    /// <summary>Solda açıklama ve "sadece farklar" anahtarı, sağda üç araç sütunu.</summary>
+    /// <summary>Solda açıklama ve "sadece farklar" anahtarı, sağda üç araç yuvası.</summary>
     private TableLayoutPanel KartSeridi()
     {
         _sadeceFarklar.Properties.OnText = _sadeceFarklar.Properties.OffText = "Sadece farkları göster";
         _sadeceFarklar.Properties.GlyphAlignment = HorzAlignment.Near;
         _sadeceFarklar.Toggled += (_, _) => TabloyuYenile(SeciliAraclar());
-        _aciklama.Appearance.TextOptions.VAlignment = VertAlignment.Bottom;
+        _aciklama.Appearance.TextOptions.VAlignment = VertAlignment.Top;
         _aciklama.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
 
         var sol = Panel(DockStyle.Fill, 0);
         sol.Margin = new Padding(0);
         sol.Padding = new Padding(8, 0, 8, 16);
+        _aciklama.Padding = new Padding(0, 10, 0, 0);
         sol.Controls.Add(_aciklama);
         sol.Controls.Add(_sadeceFarklar);
-        foreach (var s in _sutunlar) s.Secim.EditValueChanged += (_, _) => SecimDegisti();
-        return Serit(KartYuksekligi, [sol, .. _sutunlar], SolSutun);
+        _yuvalar.SecIstendi += yuva =>
+        {
+            if (AracSecForm.Sec(FindForm()!, Uygulama.Karsilastirma, yuva) is { } secilen) Uygulama.KarsilastirmaAyarla(secilen);
+        };
+        _yuvalar.CikarIstendi += id => Uygulama.KarsilastirmaDegistir(id);
+        _yuvalar.HazirSecildi += Uygulama.KarsilastirmaAyarla;
+        return Serit(YuvaYuksekligi, [sol, new ElementHost { Dock = DockStyle.Fill, Margin = new Padding(0), Child = _yuvalar }], SolSutun);
     }
 
     /// <summary>Kutuları yan yana eşit genişlikte dizer. İlk sütuna sabit genişlik verilebilir.</summary>
@@ -247,13 +262,6 @@ public class KarsilastirmaEkrani : XtraUserControl
 
     // ---------- Veri ----------
 
-    private void SecimDegisti()
-    {
-        if (_dolduruluyor) return;
-        Uygulama.KarsilastirmaAyarla(_sutunlar.Select(s => s.Secim.EditValue).OfType<int>());
-        Yenile(); // aynı araç iki kez seçilirse liste değişmez ama kutu geri alınmalı
-    }
-
     private void TemaDegisti(object? gonderen, EventArgs e) => Yenile();
 
     private static List<Arac> SeciliAraclar() =>
@@ -268,15 +276,15 @@ public class KarsilastirmaEkrani : XtraUserControl
         var araclar = SeciliAraclar();
         _ilanlar = araclar.Count == 0 ? null : YayindakiIlanlar();
         _kiralar = _ilanlar?.GroupBy(i => i.AracId).ToDictionary(g => g.Key, g => new ModelIlanlari(g.Count(), g.Min(i => i.Fiyat)));
-        _dolduruluyor = true;
-        for (var i = 0; i < _sutunlar.Length; i++) _sutunlar[i].Goster(i < araclar.Count ? araclar[i] : null);
-        _dolduruluyor = false;
+        _yuvalar.Goster(araclar, _ilanlar);
+        SeritYuksekliginiAyarla();
+        _sadeceFarklar.Visible = araclar.Count >= 2;
 
         _bant.Appearance.BackColor = Tema.Renk("Bant");
         var altin = ColorTranslator.ToHtml(Tema.AltinYazi);
         _baslik.Text = araclar.Count == 0 ? "Karşılaştır" : string.Join($" <color={altin}>vs</color> ", araclar.Select(a => WebUtility.HtmlEncode(a.Model)));
         _aciklama.Text = araclar.Count < 2
-            ? "Karşılaştırmak için en az iki araç seç."
+            ? string.Join("<br><br>", new[] { "Araçlarını seç", "Farkları yan yana gör", "Sana uyanı öğren" }.Select((adim, i) => $"<color={altin}><b>{i + 1}</b></color>   {adim}"))
             : $"<color={altin}><b>▲</b></color>  Daha iyi değer<br>Kiralar ilanlardan gelir. Araç değeri ve teknik bilgiler örnektir.";
         if (araclar.Count >= 2) _tavsiye.Goster(araclar, _kiralar);
         else TavsiyeYuksekliginiAyarla();
@@ -288,7 +296,7 @@ public class KarsilastirmaEkrani : XtraUserControl
     {
         var veri = new DataTable();
         veri.Columns.Add("Ozellik");
-        for (var i = 0; i < _sutunlar.Length; i++) veri.Columns.Add($"A{i}");
+        for (var i = 0; i < Uygulama.EnFazlaKarsilastirma; i++) veri.Columns.Add($"A{i}");
 
         _enIyiler.Clear();
         _bolumSatirlari.Clear();

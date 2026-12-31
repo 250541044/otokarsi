@@ -956,6 +956,27 @@ Dün	Yesterday
 Sen: 	You: 
 Sohbet: {}	Chat: {}
 Rent a car'lara müşteri hesabıyla yazılır.	You need a customer account to message rental companies.
+Marka, model, kasa ya da yakıt yaz. Örneğin: elektrikli SUV	Type a brand, model, body or fuel. For example: electric SUV
+Marka, model, kasa ya da yakıt yaz.	Type a brand, model, body or fuel.
+Örneğin: elektrikli SUV	For example: electric SUV
+Araç ara	Search cars
+Yalnızca ilanı olanlar	With listings only
+Aradığına uyan araç yok	No car matches your search
+Süzgeçleri temizle	Clear filters
+Şu an ilanı yok	No listing right now
+{#}. aracı seç	Choose car {#}
+Karşılaştırmadan çıkar	Remove from comparison
+Değiştir	Change
+Marka, model ya da kasaya göre bul	Find by brand, model or body
+İstersen üçüncü araç	A third car if you like
+Hazır karşılaştırmalar	Ready-made comparisons
+{} için rakipler	Rivals of the {}
+Araç değeri ₺ {} (örnek)	Car value ₺ {} (example)
+Karşılaştırılacak araçları seç	Choose the cars to compare
+<color={}><b>1</b></color>   Araçlarını seç	<color={}><b>1</b></color>   Choose your cars
+<color={}><b>2</b></color>   Farkları yan yana gör	<color={}><b>2</b></color>   See the differences side by side
+<color={}><b>3</b></color>   Sana uyanı öğren	<color={}><b>3</b></color>   Find out which one suits you
+Tamam	Done
 # Yer adları
 {} Kalesi	{} Castle
 {} Köprüsü	{} Bridge

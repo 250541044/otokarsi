@@ -1,0 +1,199 @@
+<UserControl x:Class="OtoKarsi.Vitrin.AracSecici" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:OtoKarsi.Vitrin" Background="{DynamicResource Zemin}">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="Gorunur"/>
+    <Style x:Key="KucukCip" TargetType="RadioButton" BasedOn="{StaticResource Cip}">
+      <Setter Property="GroupName" Value="Kasa"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="Padding" Value="14,0"/>
+      <Setter Property="Margin" Value="0,0,7,7"/>
+    </Style>
+    <Style x:Key="AcKapa" TargetType="ToggleButton" BasedOn="{StaticResource DugmeTemel}">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Border x:Name="Yol" Width="38" Height="22" CornerRadius="11" Background="{DynamicResource Yuzey3}" BorderBrush="{DynamicResource Cizgi4}" BorderThickness="1">
+                <Ellipse x:Name="Top" Width="14" Height="14" Fill="{DynamicResource Metin3}" HorizontalAlignment="Left" Margin="3,0"/>
+              </Border>
+              <ContentPresenter VerticalAlignment="Center" Margin="10,0,0,0"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Yol" Property="Background" Value="{DynamicResource Vurgu}"/>
+                <Setter TargetName="Yol" Property="BorderBrush" Value="{DynamicResource Vurgu}"/>
+                <Setter TargetName="Top" Property="Fill" Value="{DynamicResource Siyah}"/>
+                <Setter TargetName="Top" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="MarkaSatiri" TargetType="ListBoxItem">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="AutomationProperties.Name" Value="{Binding Ad}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Satir" Margin="8,0,6,2" Padding="10,7" CornerRadius="9" BorderThickness="1" BorderBrush="Transparent" Background="Transparent"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Satir" Property="Background" Value="{DynamicResource Yuzey2}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Satir" Property="Background" Value="{DynamicResource Yuzey3}"/>
+                <Setter TargetName="Satir" Property="BorderBrush" Value="{DynamicResource Vurgu}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="ModelDugmesi" TargetType="Button" BasedOn="{StaticResource DugmeTemel}">
+      <Setter Property="Height" Value="222"/>
+      <Setter Property="Margin" Value="0,0,12,12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Kutu" CornerRadius="14" BorderThickness="1.5" BorderBrush="{DynamicResource Cizgi2}" Background="{DynamicResource Yuzey}"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Kutu" Property="BorderBrush" Value="{DynamicResource VurguYazi}"/></Trigger>
+              <DataTrigger Binding="{Binding Secili}" Value="True">
+                <Setter TargetName="Kutu" Property="BorderBrush" Value="{DynamicResource Vurgu}"/>
+                <Setter TargetName="Kutu" Property="Background" Value="{DynamicResource Yuzey3}"/>
+              </DataTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="TepsiDugmesi" TargetType="Button" BasedOn="{StaticResource DugmeTemel}">
+      <Setter Property="Height" Value="62"/>
+      <Setter Property="Margin" Value="0,0,10,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid Background="Transparent">
+              <Rectangle x:Name="Cerceve" RadiusX="12" RadiusY="12" Stroke="{DynamicResource Cizgi4}" StrokeThickness="1.5" StrokeDashArray="4 3" Fill="{DynamicResource Yuzey}"/>
+              <ContentPresenter Margin="8,0"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Cerceve" Property="Fill" Value="{DynamicResource Yuzey2}"/></Trigger>
+              <DataTrigger Binding="{Binding Dolu}" Value="True"><Setter TargetName="Cerceve" Property="StrokeDashArray" Value="{x:Null}"/></DataTrigger>
+              <DataTrigger Binding="{Binding Acik}" Value="True"><Setter TargetName="Cerceve" Property="Stroke" Value="{DynamicResource Vurgu}"/></DataTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </UserControl.Resources>
+  <DockPanel>
+    <!-- Seçilenler -->
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Bant}" BorderBrush="{DynamicResource Cizgi3}" BorderThickness="0,1,0,0" Padding="20,14">
+      <DockPanel>
+        <Button x:Name="Tamam" DockPanel.Dock="Right" Style="{StaticResource AltinDugme}" Padding="26,0" Height="46" MinWidth="150" VerticalAlignment="Center" Click="Tamam_Click"/>
+        <Button DockPanel.Dock="Right" Style="{StaticResource YaziDugme}" Content="Vazgeç" Padding="16,12" VerticalAlignment="Center" Margin="0,0,6,0" Click="Vazgec_Click"/>
+        <ItemsControl x:Name="Tepsi" Focusable="False">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button Style="{StaticResource TepsiDugmesi}" Click="Yuva_Click" AutomationProperties.Name="{Binding Yazi}">
+                <DockPanel>
+                  <Border DockPanel.Dock="Left" Width="26" Height="26" CornerRadius="13" Background="{DynamicResource Yuzey3}" Margin="4,0,10,0" Visibility="{Binding Bos, Converter={StaticResource Gorunur}}">
+                    <TextBlock Text="{Binding No}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <Border DockPanel.Dock="Left" Width="66" Height="46" CornerRadius="8" Margin="0,0,10,0" Visibility="{Binding Dolu, Converter={StaticResource Gorunur}}"><Border.Background><ImageBrush ImageSource="{Binding Foto}" Stretch="UniformToFill"/></Border.Background></Border>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource YaziDugme}" Content="✕" Padding="8,6" VerticalAlignment="Center" Click="YuvaBosalt_Click" Visibility="{Binding Dolu, Converter={StaticResource Gorunur}}" ToolTip="Çıkar" AutomationProperties.Name="Çıkar"/>
+                  <TextBlock Text="{Binding Yazi}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Metin2}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </DockPanel>
+    </Border>
+
+    <!-- Arama ve süzgeçler -->
+    <StackPanel DockPanel.Dock="Top" Margin="20,8,20,8">
+      <Border Height="48" CornerRadius="24" BorderThickness="1" BorderBrush="{DynamicResource Cizgi4}" Background="{DynamicResource Yuzey2}" Padding="18,0">
+        <DockPanel>
+          <Path DockPanel.Dock="Left" Data="M7,1 A6,6 0 1 1 6.99,1 M11.5,11.5 L16,16" Stroke="{DynamicResource VurguYazi}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,12,0"/>
+          <TextBlock x:Name="Sayi" DockPanel.Dock="Right" FontSize="13" Foreground="{DynamicResource Metin3}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <Grid>
+            <TextBlock x:Name="AraIpucu" Text="Marka, model, kasa ya da yakıt yaz. Örneğin: elektrikli SUV" FontSize="15" Foreground="{DynamicResource Soluk}" IsHitTestVisible="False" VerticalAlignment="Center" Margin="3,0,0,0" TextTrimming="CharacterEllipsis"/>
+            <TextBox x:Name="Ara" FontFamily="{StaticResource YaziTipi}" FontSize="15" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Metin}" CaretBrush="{DynamicResource Metin}" VerticalContentAlignment="Center" MaxLength="60"
+                     TextChanged="Ara_TextChanged" PreviewKeyDown="Ara_KeyDown" AutomationProperties.Name="Araç ara"/>
+          </Grid>
+        </DockPanel>
+      </Border>
+      <DockPanel Margin="0,12,0,0">
+        <ToggleButton x:Name="IlanliOlanlar" DockPanel.Dock="Right" Style="{StaticResource AcKapa}" Content="Yalnızca ilanı olanlar" VerticalAlignment="Top" Margin="16,6,0,0" Checked="Suzgec_Degisti" Unchecked="Suzgec_Degisti"/>
+        <WrapPanel x:Name="Kasalar"/>
+      </DockPanel>
+    </StackPanel>
+
+    <Grid Margin="12,0,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <ListBox x:Name="Markalar" Background="Transparent" BorderThickness="0" Padding="0,0,0,8" ItemContainerStyle="{StaticResource MarkaSatiri}" SelectionChanged="Markalar_SelectionChanged"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Markalar">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <DockPanel>
+              <Border DockPanel.Dock="Left" Width="34" Height="26" CornerRadius="6" Background="#F5F1E8" Margin="0,0,11,0" Visibility="{Binding LogoVar, Converter={StaticResource Gorunur}}"><Image Source="{Binding Logo}" Margin="3" Stretch="Uniform"/></Border>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding Sayi}" FontSize="12" Foreground="{DynamicResource Soluk}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+              <TextBlock Text="{Binding Ad}" FontSize="14" Foreground="{DynamicResource Metin}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <!-- Satırlar göründükçe oluşturulur, fotoğraflar o anda açılır -->
+      <ItemsControl x:Name="Satirlar" Grid.Column="1" Focusable="False" Margin="10,0,0,0" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" SizeChanged="Satirlar_SizeChanged">
+        <ItemsControl.Template>
+          <ControlTemplate TargetType="ItemsControl"><ScrollViewer x:Name="Kaydirma" CanContentScroll="True" VerticalScrollBarVisibility="Auto" Focusable="False"><ItemsPresenter/></ScrollViewer></ControlTemplate>
+        </ItemsControl.Template>
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <ItemsControl ItemsSource="{Binding Kartlar}" Focusable="False">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="{Binding Sutun}" Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Style="{StaticResource ModelDugmesi}" Click="Model_Click" ToolTip="{Binding Kunye}" AutomationProperties.Name="{Binding Arac.TamAd}">
+                    <DockPanel>
+                      <Grid DockPanel.Dock="Top" Height="118">
+                        <Border CornerRadius="12,12,0,0" Background="{DynamicResource Yuzey3}"/>
+                        <Border CornerRadius="12,12,0,0"><Border.Background><ImageBrush ImageSource="{Binding Foto}" Stretch="UniformToFill"/></Border.Background></Border>
+                        <Border Visibility="{Binding Secili, Converter={StaticResource Gorunur}}" Width="30" Height="30" CornerRadius="15" Background="{DynamicResource Vurgu}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="9">
+                          <TextBlock Text="{Binding No}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Siyah}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                      </Grid>
+                      <StackPanel Margin="13,9,13,0">
+                        <TextBlock Text="{Binding Marka}" v:VitrinDil.Ozgun="True" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}"/>
+                        <TextBlock Text="{Binding Arac.Model}" v:VitrinDil.Ozgun="True" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Bilgi}" FontSize="12" Foreground="{DynamicResource Metin3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,4"/>
+                        <TextBlock x:Name="KiraYazisi" Text="{Binding Kira}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Musait}" TextTrimming="CharacterEllipsis"/>
+                      </StackPanel>
+                    </DockPanel>
+                  </Button>
+                  <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IlanVar}" Value="False">
+                      <Setter TargetName="KiraYazisi" Property="Foreground" Value="{DynamicResource Soluk}"/>
+                      <Setter TargetName="KiraYazisi" Property="FontWeight" Value="Normal"/>
+                    </DataTrigger>
+                  </DataTemplate.Triggers>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <StackPanel x:Name="SonucYok" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+        <TextBlock Text="Aradığına uyan araç yok" Style="{StaticResource Baslik}" FontSize="18" HorizontalAlignment="Center"/>
+        <Button Style="{StaticResource CizgiDugme}" Content="Süzgeçleri temizle" HorizontalAlignment="Center" Margin="0,14,0,0" Click="Temizle_Click"/>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>
