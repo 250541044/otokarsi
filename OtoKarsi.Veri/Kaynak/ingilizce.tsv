@@ -1,0 +1,1232 @@
+# Türkçe<sekme>İngilizce. {} her yazı, {#} sayı yerine geçer; sırası değişiyorsa {1}, {2} yazılır. ⏎ satır sonudur.
+# Menü ve ana sayfa
+Katalog	Catalogue
+İlanlar	Listings
+Markalar	Brands
+Karşılaştır	Compare
+Karşılaştır ({#})	Compare ({#})
+Türkiye	Türkiye
+Rent a car	Rent a car
+Yönetim	Admin
+Hesabım	My account
+Hesabım ({#})	My account ({#})
+Panelim	My panel
+Panelim ({#})	My panel ({#})
+Giriş yap	Sign in
+Çıkış yap	Sign out
+Şifre değiştir	Change password
+Çevrimdışı	Offline
+Çevrimdışı · yeniden dene	Offline · try again
+Ortak veritabanına ulaşılamadı, bu bilgisayardaki kayıtlar gösteriliyor. Yeniden denemek için tıkla.	The shared database could not be reached, so the records on this computer are shown. Click to try again.
+Gündüz modu	Day mode
+Gece modu	Night mode
+Ana sayfa	Home
+Türkçe	Türkçe
+Şehir	City
+Doğru aracı	Choose the right car
+verilerle	with data
+seç.	.
+Araçları karşılaştır, sana uygun olanı bul.	Compare cars and find the one that fits you.
+Ara	Search
+Hangi aracı arıyorsun?	Which car are you looking for?
+Marka, model veya kasa yaz	Type a brand, model or body type
+ÜLKEYE GÖRE MARKALAR	BRANDS BY COUNTRY
+ŞEHRİNE GÖRE ÖNERİ	SUGGESTIONS FOR YOUR CITY
+Yaşadığın iklime uygun araçlar	Cars suited to your climate
+Şehrini seç, son iki yılın soğuk, sıcak ve yağışlı günlerine göre öne çıkan araçları sıralayalım.	Pick your city and we will rank the cars that suit its cold, hot and rainy days over the last two years.
+Hava ve iklim verisi: Open-Meteo.com (CC BY 4.0)	Weather and climate data: Open-Meteo.com (CC BY 4.0)
+İncele →	View →
+Bütün araçları gör	See all cars
+ÖNE ÇIKAN ARAÇLAR	FEATURED CARS
+Her markadan bir araç	One car from every brand
+Araçlar kendiliğinden kayar, üzerine gelince durur. Fotoğraflar Wikimedia Commons'tan, fiyatlar örnektir.	Cars scroll on their own and pause on hover. Photos are from Wikimedia Commons, prices are examples.
+Hâlâ ne istediğini bilmiyor musun?	Still not sure what you want?
+Yazdıkların Google Gemini'ye gönderilir. Ad, telefon gibi kişisel bilgi yazma.	What you write is sent to Google Gemini. Do not include personal details such as your name or phone number.
+Marka adları ve logolar sahiplerine aittir. Bu program markalarla bağlantılı değildir.	Brand names and logos belong to their owners. This program is not affiliated with the brands.
+Video: Mohith Reddy · Pexels · Japonya	Video: Mohith Reddy · Pexels · Japan
+Yılda ortalama {#} gün don, {#} gün 30° ve üstü, {#} gün yağış.	On average {#} frost days, {#} days at 30° or above and {#} wet days a year.
+Hava durumu alınıyor...	Getting the weather...
+Canlı hava durumuna ulaşılamadı. Öneri kayıtlı iklim verisine göre yapıldı.	Live weather could not be reached. The suggestion uses the stored climate data.
+Şu an {}, {} · hissedilen {}	Now {}, {} · feels like {}
+Bugün	Today
+Pzt	Mon
+Sal	Tue
+Çar	Wed
+Per	Thu
+Cum	Fri
+Cmt	Sat
+Paz	Sun
+açık	clear
+az bulutlu	mostly clear
+parçalı bulutlu	partly cloudy
+kapalı	overcast
+sisli	foggy
+çisenti	drizzle
+yağmurlu	rainy
+karlı	snowy
+sağanak yağışlı	showers
+kar sağanaklı	snow showers
+gök gürültülü	thunderstorm
+bulutlu	cloudy
+Önümüzdeki yedi günün {#} gününde kar bekleniyor, kış lastiği şart.	Snow is expected on {#} of the next seven days; winter tyres are a must.
+Önümüzdeki yedi günün {#} gününde sıcaklık sıfırın altına iniyor, sabah buzlanmaya dikkat.	Temperatures drop below zero on {#} of the next seven days; watch for ice in the morning.
+Bu hafta çok sıcak, aracı gölgeye park et.	It is very hot this week; park in the shade.
+Önümüzdeki yedi günün {#} gününde yağmur bekleniyor, yol ıslak olabilir.	Rain is expected on {#} of the next seven days; roads may be wet.
+Önümüzdeki yedi günde kar, don ya da yağmur beklenmiyor.	No snow, frost or rain is expected in the next seven days.
+# Araç özellikleri
+Marka	Brand
+Model	Model
+Kasa	Body
+Yakıt	Fuel
+Fiyat	Price
+Beygir	Horsepower
+Menzil	Range
+Güç	Power
+Güç (örnek)	Power (example)
+örnek	example
+Araç	Car
+Araçlar	Cars
+Foto	Photo
+Elektrikli menzil	Electric range
+Markanın ülkesi	Brand's country
+Üretim yeri	Built in
+Üretim: {}	Built in: {}
+Fotoğraf yok	No photo
+Foto: {}	Photo: {}
+Fotoğraf: {}	Photo: {}
+✓ Eklendi	✓ Added
+{#} sn	{#} s
+{0:N1} sn	{0:N1} s
+{0:N0} litre	{0:N0} litres
+{0:0} yıl	{0:0} yr
+{#} ilan →	{#} listings →
+Benzin	Petrol
+Dizel	Diesel
+Hibrit	Hybrid
+Elektrikli	Electric
+Plug-in hibrit	Plug-in hybrid
+LPG	LPG
+Hatchback	Hatchback
+Ticari	Commercial
+Pikap	Pickup
+Spor	Sports
+Station wagon	Station wagon
+Otomatik	Automatic
+Manuel	Manual
+Bej	Beige
+Beyaz	White
+Bordo	Burgundy
+Gri	Grey
+Gümüş	Silver
+Kahverengi	Brown
+Kırmızı	Red
+Lacivert	Navy blue
+Mavi	Blue
+Mor	Purple
+Sarı	Yellow
+Siyah	Black
+Turuncu	Orange
+Yeşil	Green
+Önden çekiş	Front-wheel drive
+Arkadan itiş	Rear-wheel drive
+Hasarsız	No damage
+Boyalı	Repainted
+Değişen parçalı	Parts replaced
+Ağır hasar kayıtlı	Heavy damage on record
+Klima	Air conditioning
+Sunroof	Sunroof
+Geri görüş kamerası	Rear-view camera
+Park sensörü	Parking sensors
+Navigasyon	Navigation
+CarPlay / Android Auto	CarPlay / Android Auto
+Bluetooth	Bluetooth
+Isıtmalı koltuk	Heated seats
+Deri koltuk	Leather seats
+Anahtarsız çalıştırma	Keyless start
+Elektrikli bagaj	Power tailgate
+ISOFIX	ISOFIX
+Çocuk koltuğu	Child seat
+Kış lastiği	Winter tyres
+Hız sabitleyici	Cruise control
+{#} litre	{#} litres
+Yok	None
+Var	Yes
+{#} yıl	{#} years
+{#} koltuk	{#} seats
+{#} L bagaj	{#} L boot
+{#} km/gün	{#} km/day
+₺ {#} / gün	₺ {#} / day
+Sınırsız	Unlimited
+Koltuk sayısı	Seats
+Bagaj	Boot
+Tüketim	Consumption
+Çekiş	Drivetrain
+Hasar durumu	Damage history
+Günlük km sınırı	Daily km limit
+Depozito	Deposit
+En az yaş	Minimum age
+En az ehliyet yılı	Min. licence years
+Japonya	Japan
+Almanya	Germany
+Fransa	France
+Güney Kore	South Korea
+Kore	Korea
+Çin	China
+İtalya	Italy
+ABD	USA
+İngiltere	United Kingdom
+Çekya	Czechia
+İspanya	Spain
+İsveç	Sweden
+Romanya	Romania
+Diğer	Other
+Diğer Avrupa	Other Europe
+Aşağı Saksonya	Lower Saxony
+Barselona	Barcelona
+Bavyera	Bavaria
+Hessen	Hesse
+Hiroşima	Hiroshima
+Lombardiya	Lombardy
+Normandiya	Normandy
+Orta Bohemya	Central Bohemia
+Piemonte	Piedmont
+Seul	Seoul
+Teksas	Texas
+Şanghay	Shanghai
+Münih	Munich
+Torino	Turin
+İstanbul	Istanbul
+İzmir	Izmir
+{#}'den beri	since {#}
+{#}'dan beri	since {#}
+{#}'ten beri	since {#}
+{#}'tan beri	since {#}
+Tümü	All
+{#} model	{#} models
+Modeller	Models
+Fotoğraflar Wikimedia Commons'tan. Fiyat ve teknik değerler örnektir.	Photos are from Wikimedia Commons. Prices and technical values are examples.
+Alman markaları	German brands
+Amerikan markaları	American brands
+Fransız markaları	French brands
+Japon markaları	Japanese brands
+Kore markaları	Korean brands
+Türk markaları	Turkish brands
+Çin markaları	Chinese brands
+İngiliz markaları	British brands
+İtalyan markaları	Italian brands
+Diğer Avrupa markaları	Other European brands
+Çekya, İspanya, İsveç ve Romanya	Czechia, Spain, Sweden and Romania
+# Arama
+Araç kataloğu	Car catalogue
+İlanlara git	Go to listings
+<b>{#}</b> araç bulundu	<b>{#}</b> cars found
+Marka, model veya kasa yaz. Örneğin: Corolla, elektrikli SUV, Togg	Type a brand, model or body type. For example: Corolla, electric SUV, Togg
+<size=16><b>Bu filtrelere uyan araç yok</b></size><br><br>Bir iki filtreyi kaldırmayı ya da fiyat aralığını genişletmeyi dene.	<size=16><b>No cars match these filters</b></size><br><br>Try removing a filter or two, or widening the price range.
+Önerilen	Recommended
+Fiyat: düşükten yükseğe	Price: low to high
+Fiyat: yüksekten düşüğe	Price: high to low
+Beygir: en güçlü	Horsepower: most powerful
+0-100: en hızlı	0-100: quickest
+Menzil: en uzun	Range: longest
+En az	Min
+En çok	Max
+En az {0:N0} hp	At least {0:N0} hp
+En az beygir	Min horsepower
+En çok {0:N1} sn	At most {0:N1} s
+0-100 en çok	Max 0-100 time
+En az {0:N0} km	At least {0:N0} km
+En az elektrikli menzil	Min electric range
+Filtreleri temizle	Clear filters
+Marka ve model	Brand and model
+Kasa tipi	Body type
+Fiyat aralığı	Price range
+Teknik değerler	Technical values
+{#} modelin teknik bilgileri. Bunlar ilan değildir, satılık ve kiralık araçlar İlanlar sayfasındadır.	Technical details of {#} models. These are not listings; cars for sale and rent are on the Listings page.
+Tüm markalar	All brands
+Tüm modeller	All models
+# Karşılaştırma
+Karşılaştırma dolu	Comparison is full
+En fazla {#} araç karşılaştırabilirsin. Önce birini çıkar.	You can compare up to {#} cars. Remove one first.
+MOTOR VE PERFORMANS	ENGINE AND PERFORMANCE
+FİYAT	PRICE
+PUANLAR (100 ÜZERİNDEN)	SCORES (OUT OF 100)
+PROGRAMDAKİ İLANLAR	LISTINGS IN THE PROGRAM
+GENEL BİLGİLER	GENERAL
+Fiyat (örnek)	Price (example)
+En ucuza göre fark	Difference from the cheapest
+En ucuzu	Cheapest
+Aynı kasadakiler içinde	Within the same body type
+Beygir başına fiyat	Price per horsepower
+0-100 km/s	0-100 km/h
+Güç sırası	Power ranking
+{#} modelde {#}.	{2} of {1} models
+{#} {} modelinde en ucuzu	cheapest of {1} {2} models
+{#} {} modelinde {#}. en ucuz	no. {3} cheapest of {1} {2} models
+Bağlantı yok	No connection
+İlan yok	No listings
+{#} ilan, en ucuzu {}	{#} listings, from {}
+Sadece farkları göster	Show differences only
+Karşılaştırmak için en az iki araç seç.	Pick at least two cars to compare.
+<color={}><b>▲</b></color>  Daha iyi değer<br>Fiyat ve teknik değerler örnektir.	<color={}><b>▲</b></color>  Better value<br>Prices and technical values are examples.
+Fiyat (milyon ₺)	Price (million ₺)
+Beygir (hp)	Power (hp)
+0-100 (saniye, kısa olan hızlı)	0-100 (seconds, shorter is quicker)
+Araç seç	Choose a car
+Araç ekle	Add a car
+Çıkar	Remove
+Uygun fiyat	Good price
+Performans	Performance
+Yakıt gideri	Fuel cost
+Aile	Family
+Şehir içi	City driving
+Genel	Overall
+₺ {#} daha ucuz	₺ {#} cheaper
+Performansı daha iyi: {#} hp, 0-100 {#} sn	Better performance: {#} hp, 0-100 in {#} s
+{} seçeneği var, yakıt gideri genelde daha düşük olur	{} version available, fuel costs are usually lower
+{}, yakıt gideri genelde daha düşük olur	{}, fuel costs are usually lower
+{} kasa ailece kullanıma daha uygun	{} body, better suited to family use
+{} kasa şehirde park ve dar sokak için daha rahat	{} body, easier for city parking and narrow streets
+Senin için en önemlisi	What matters most to you
+Puanlar programdaki örnek fiyat ve teknik değerlerden hesaplanır. Aile ve şehir puanı kasa tipine göre genel bir değerlendirmedir.	Scores are calculated from the example prices and technical values in the program. The family and city scores are a general rating by body type.
+Hepsi eşit	All equal
+Az farkla, bence bu	By a small margin, I'd pick this
+Bence bu	I'd pick this
+Puanlar birbirine çok yakın, gönlüne yatanı seçebilirsin	The scores are very close, so pick the one you like
+{} puanı (100 üzerinden)	{} score (out of 100)
+: bu listede öne geçtiği bir yön yok.	: does not come out ahead in any area here.
+: önceliğin "{}" ise buna bak. {}.	: look at this one if your priority is "{}". {}.
+{} puanı	{} score
+# İlanlar
+İlan	Listing
+Satılık	For sale
+Kiralık	For rent
+Satıldı	Sold
+Yayında	Published
+Yayında değil	Not published
+Tüm şehirler	All cities
+En yeni	Newest
+Kilometre: en az	Mileage: lowest
+Benim ilanlarım	My listings
+Satılık ve kiralık	For sale and for rent
+En çok ₺ {0:N0}	Up to ₺ {0:N0}
+En çok fiyat	Max price
+Kurum hesabın yönetici onayı bekliyor. Onaylanınca ilan verebilirsin.	Your business account is waiting for admin approval. You can post listings once it is approved.
+Kurumların satılık ve kiralık araçları	Cars for sale and rent from businesses
+{#} ilan	{#} listings
+<br><br><size=16><b>Henüz ilan yok</b></size><br><br>İlk ilanı sen ver.	<br><br><size=16><b>No listings yet</b></size><br><br>Post the first one.
+<br><br><size=16><b>Henüz ilan yok</b></size><br><br>Kurumlar ilan verince burada görünecek.	<br><br><size=16><b>No listings yet</b></size><br><br>They will appear here when businesses post them.
+<br><br><size=16><b>Bu filtrelere uyan ilan yok</b></size><br><br>Bir iki filtreyi kaldırmayı dene.	<br><br><size=16><b>No listings match these filters</b></size><br><br>Try removing a filter or two.
+İlanı yalnızca kurum hesapları verebilir. Çıkış yapıp kurum hesabınla gir.	Only business accounts can post listings. Sign out and sign in with your business account.
+İlanın yayında. Herkes İlanlar sayfasında görebilir.	Your listing is live. Everyone can see it on the Listings page.
+Kurum hesabın henüz onaylanmadı. Yönetici onaylayınca ilan verebilirsin.	Your business account is not approved yet. You can post listings once an admin approves it.
+Ayrıntı belirtilmedi	No details given
+İlan fotoğrafı	Listing photo
+Temsili fotoğraf	Representative photo
+Temsili fotoğraf: {}	Representative photo: {}
+Fotoğrafı kurum ekledi.	Photo added by the business.
+Yıl	Year
+Kilometre	Mileage
+Vites	Gearbox
+Renk	Colour
+Belirtilmedi	Not specified
+belirtilmedi	not specified
+{} paketi	{} trim
+Donanımlar: {}	Equipment: {}
+Henüz yorum yok	No reviews yet
+Açıklama yazılmamış.	No description.
+İlan tarihi: {}	Listed on {}
+★ {#} ({#} yorum)	★ {#} ({#} reviews)
+Kapat	Close
+Mesaj yaz	Send message
+Yol tarifi	Directions
+Kirala	Rent
+Satın al	Buy
+Yorumlar	Reviews
+Yorumlar: {}	Reviews: {}
+♥ Favorilerde	♥ In favourites
+♡ Favorilere ekle	♡ Add to favourites
+Talebin kuruma gitti. Cevabı Hesabım sayfasından takip edebilirsin.	Your request was sent to the business. You can follow the reply on the My account page.
+Mesaj yaz: {}	Message to {}
+Konu: {}	Subject: {}
+Gönder	Send
+Mesajın gitti. Cevap Hesabım sayfasındaki Mesajlar bölümüne gelir.	Your message was sent. The reply will arrive in Messages on the My account page.
+Yorum yazmamış.	No written review.
+Bu ilan silinsin mi? Bu işlem geri alınamaz.	Delete this listing? This cannot be undone.
+İlanı sil	Delete listing
+Düzenle	Edit
+Yayından kaldır	Unpublish
+Yayınla	Publish
+Sil	Delete
+İlan ver	Post a listing
+İlanı düzenle	Edit listing
+Kiralık (günlük fiyat)	For rent (daily price)
+Listeden model seç	Choose a model from the list
+İsteğe bağlı. Örneğin: Dream, Elegance	Optional. For example: Dream, Elegance
+Belirtilmedi (yoksa 0 yaz)	Not specified (enter 0 if none)
+Araçta olanları işaretle	Tick what the car has
+Aracın durumu, bakımı, hasar kaydı...	Condition, service history, damage record...
+İlanı yayınla	Publish listing
+İlan türü	Listing type
+Donanım paketi	Trim level
+Ayrıntılar (yazarsan yapay zekâ ilanını daha doğru önerir)	Details (fill these in and the AI can recommend your listing more accurately)
+Donanımlar	Equipment
+Kiralama koşulları	Rental terms
+Açıklama	Description
+Tüketim (kWh/100 km)	Consumption (kWh/100 km)
+Tüketim (litre/100 km)	Consumption (litres/100 km)
+İlan kaydedilemedi: {}	The listing could not be saved: {}
+Kaydet	Save
+Vazgeç	Cancel
+Fotoğraf seç	Choose photo
+Bu dosya resim olarak açılamadı.	This file could not be opened as an image.
+Fotoğraf	Photo
+Araç fotoğrafı seç	Choose a car photo
+Resimler	Images
+Listeden bir model seç.	Choose a model from the list.
+Yakıt seç.	Choose a fuel type.
+Yıl {#} ile {#} arasında olmalı.	The year must be between {#} and {#}.
+Kilometre 0'dan küçük olamaz.	Mileage cannot be below 0.
+Renk seç.	Choose a colour.
+Fiyat 0'dan büyük olmalı.	The price must be above 0.
+Koltuk sayısı 1 ile 20 arasında olmalı. Bilmiyorsan boş bırak.	Seats must be between 1 and 20. Leave it empty if you don't know.
+Bagaj hacmi 1 ile 20.000 litre arasında olmalı. Bilmiyorsan boş bırak.	Boot capacity must be between 1 and 20,000 litres. Leave it empty if you don't know.
+Tüketim 0 ile 60 arasında olmalı. Bilmiyorsan boş bırak.	Consumption must be between 0 and 60. Leave it empty if you don't know.
+Beygir 1 ile 2.500 arasında olmalı. Bilmiyorsan boş bırak.	Horsepower must be between 1 and 2,500. Leave it empty if you don't know.
+Depozito 0'dan küçük olamaz.	The deposit cannot be below 0.
+Yaş 18 ile 80 arasında olmalı. Sınır yoksa boş bırak.	The age must be between 18 and 80. Leave it empty if there is no limit.
+Ehliyet yılı 0 ile 30 arasında olmalı.	Years licensed must be between 0 and 30.
+Şehir seç.	Choose a city.
+İlan vermek için kurum hesabının onaylı olması gerekir.	Your business account must be approved before you can post listings.
+Rent a car araç satamaz, yalnızca kiralık ilan verebilir.	A rent a car business cannot sell cars, it can only post rentals.
+Bu ilan silinmiş.	This listing has been deleted.
+Yalnızca kendi ilanını değiştirebilirsin.	You can only edit your own listing.
+Yalnızca kendi ilanını silebilirsin.	You can only delete your own listing.
+Henüz ilanın yok. "Yeni ilan" düğmesiyle ilk ilanını ver.	You have no listings yet. Post your first one with the "New listing" button.
+Tür	Type
+Durum	Status
+Görüntülenme	Views
+Favori	Favourites
+Talep	Request
+Yeni ilan	New listing
+Henüz yorum yok. Müşteriler işleri tamamlanınca puan verebilir.	No reviews yet. Customers can leave a rating once their deal is completed.
+Puan	Rating
+Yorum	Reviews
+Yazan	Author
+Tarih	Date
+# Giriş ve hesaplar
+Kullanıcı adı	Username
+Şifre	Password
+Google ile devam et	Continue with Google
+Kurumsal giriş	Business sign-in
+Hesabın yok mu? Üye ol	No account? Sign up
+Kurumun kayıtlı değil mi? Kurum hesabı aç	Business not registered? Open a business account
+Kurum veya yönetici misin? Kurumsal girişe geç	Business or admin? Go to business sign-in
+Kullanıcı girişine dön	Back to user sign-in
+Şifremi unuttum	Forgot my password
+Tarayıcıda Google hesabını seç...	Choose your Google account in the browser...
+Henüz yönetici hesabı yok. İlk hesabı şimdi oluşturabilirsin.	There is no admin account yet. You can create the first one now.
+Galeri ve kiralama şirketleri buradan girer.	Dealers and rental companies sign in here.
+Bu bölüm yalnızca otokarşı yöneticileri içindir.	This section is only for otokarşı admins.
+Hesabınla devam et.	Continue with your account.
+Yönetici hesabı oluştur	Create admin account
+Kurum girişi yap	Sign in as business
+Yönetici girişi yap	Sign in as admin
+Kullanıcı girişi yap	Sign in as user
+Kullanıcı adını yaz.	Enter your username.
+Şifreni yaz.	Enter your password.
+Kullanıcı adı veya şifre yanlış.	Wrong username or password.
+Bu hesap kurumsal girişten açılır. Alttaki bağlantıya bas.	This account uses business sign-in. Click the link below.
+Bu bir kullanıcı hesabı. Alttan kullanıcı girişine dön.	This is a user account. Go back to user sign-in below.
+Bu hesabın türü {}. Üstten {} seçeneğine geç.	This account's type is {}. Switch to {} above.
+Yönetici şifresi programdan sıfırlanamaz. Veritabanının sahibi eski yönetici hesabını silerse Yönetim sayfası yeni hesap açtırır. Adımlar README dosyasında yazıyor.	The admin password cannot be reset from the program. If the owner of the database deletes the old admin account, the Admin page lets you create a new one. The steps are in the README file.
+Yöneticiye kullanıcı adını söyle. Sana Yönetim sayfasından yeni şifre verir, girince onu değiştirebilirsin.	Tell the admin your username. They will give you a new password from the Admin page, and you can change it after signing in.
+Kurum	Business
+Yönetici	Admin
+Kullanıcı	User
+Galeri	Dealer
+Şifre en az {#} karakter olmalı.	The password must have at least {#} characters.
+Şifreler aynı değil.	The passwords do not match.
+Veritabanına ulaşılamadı, biraz sonra yeniden dene.	The database could not be reached, try again in a moment.
+Araçlarını ilana koy	List your cars
+Satılık ve kiralık araçlarını yayınla, ilanlarını buradan yönet.	Publish your cars for sale and rent, and manage your listings here.
+Her şey kontrolünde	Everything under control
+Araç listesini düzenle, kurum başvurularını onayla.	Edit the car list and approve business applications.
+Araçları yan yana koy	Put cars side by side
+Modelleri karşılaştır, ilanlara bak, kararını rahat ver.	Compare models, browse listings and decide with ease.
+Bu sayfayı yalnızca yöneticiler açabilir.	Only admins can open this page.
+Ortak veritabanı	Shared database
+Bu hesaba Google ile giriyorsun, ayrı bir şifresi yok.	You sign in to this account with Google, so it has no separate password.
+Şifren değişti. Bundan sonra yeni şifrenle gir.	Your password was changed. Use the new one from now on.
+Kurum adı	Business name
+Telefon	Phone
+Ad soyad	Full name
+Kurum hesabı aç	Open a business account
+Üye ol	Sign up
+Yönetici onaylayınca ilan verebilirsin.	You can post listings once an admin approves you.
+Araçları kendi hesabınla ara ve karşılaştır.	Search and compare cars with your own account.
+Galeri (satar ve kiralar)	Dealer (sells and rents)
+Rent a car (yalnızca kiralar)	Rent a car (rents only)
+Galeri ya da rent a car	Dealer or rent a car
+Kurum türü	Business type
+Şifre (tekrar)	Password (again)
+Kurum türünü seç.	Choose the business type.
+Kurum adını yaz.	Enter the business name.
+Telefonu 11 hane olarak yaz.	Enter the phone number with 11 digits.
+Adını ve soyadını yaz.	Enter your full name.
+Hesabı oluştur	Create account
+Araçları ve kurumları bu hesapla yöneteceksin. Şifreni unutma, programdan sıfırlanamaz.	You will manage cars and businesses with this account. Don't forget the password, it cannot be reset from the program.
+Bu kullanıcı adı alınmış, başka bir ad dene.	This username is taken, try another one.
+Şifreni değiştir	Change your password
+Şifreyi değiştir	Change password
+Hesap: {}	Account: {}
+Şu anki şifre	Current password
+Yeni şifre	New password
+Yeni şifre (tekrar)	New password (again)
+Şu anki şifreni yaz.	Enter your current password.
+Yeni şifreyi kaydet	Save new password
+{} · kullanıcı adı: {}	{} · username: {}
+Şu anki şifren yanlış.	Your current password is wrong.
+Yeni şifreyi yalnızca yönetici verebilir.	Only an admin can set a new password.
+Yönetici şifresini yalnızca sahibi değiştirebilir.	Only its owner can change an admin password.
+Giriş tamam	You're signed in
+Bu sekmeyi kapatıp otokarşı programına dönebilirsin.	You can close this tab and return to otokarşı.
+Giriş yapılmadı	Not signed in
+Programa dönüp yeniden deneyebilirsin.	You can return to the program and try again.
+# Yönetim
+Kurumlar	Businesses
+Kurumlar ({#} onay bekliyor)	Businesses ({#} pending)
+Kullanıcılar	Users
+Listede ara	Search the list
+{} silinsin mi? Bu işlem geri alınamaz.	Delete {}? This cannot be undone.
+Aracı sil	Delete car
+Yeni araç	New car
+Düzenle: {}	Edit: {}
+0-100 süresi	0-100 time
+Fotoğraf künyesi	Photo credit
+Marka yaz.	Enter a brand.
+Model yaz.	Enter a model.
+Ülke yaz.	Enter a country.
+Kasa tipi yaz.	Enter a body type.
+En az bir yakıt seç.	Choose at least one fuel type.
+Beygir 0'dan büyük olmalı.	Horsepower must be above 0.
+Süre 0'dan büyük olmalı.	The time must be above 0.
+Araç kaydedilemedi: {}	The car could not be saved: {}
+Kaydetme hatası	Save error
+Bu modelin ilanları var, bu yüzden silinemez.	This model has listings, so it cannot be deleted.
+Henüz kurum başvurusu yok.	No business applications yet.
+Başvuru tarihi	Applied on
+Onaylı	Approved
+Onay bekliyor	Pending approval
+Kurumu onayla	Approve business
+Onayı kaldır	Remove approval
+Henüz üye olan kullanıcı yok.	No users have signed up yet.
+Üyelik tarihi	Joined on
+Yeni şifre ver	Set new password
+{} artık yeni şifreyle girebilir. Şifreyi kendisine ilet, girince değiştirebilir.	{} can now sign in with the new password. Pass it on to them; they can change it after signing in.
+Bağlan	Connect
+Yalnızca bu bilgisayarı kullan	Use only this computer
+Bağlantı adresi	Connection address
+Veritabanı şifresi	Database password
+Veritabanı	Database
+Adres, Supabase'de Connect düğmesinin altındaki Session pooler bölümündedir. Adres ve şifre yalnızca bu bilgisayarda, şifrelenmiş olarak saklanır.	The address is in the Session pooler section under the Connect button in Supabase. The address and password are stored encrypted, only on this computer.
+Ortak veritabanına bağlı. Hesapları ve ilanları bağlanan bütün bilgisayarlar görür.	Connected to the shared database. Every connected computer sees the accounts and listings.
+Kayıtlar yalnızca bu bilgisayarda. İlanları başka bilgisayarlarla paylaşmak için ortak veritabanına bağlan.	Records are only on this computer. Connect to the shared database to share listings with other computers.
+Ortak veritabanına şu an ulaşılamıyor, bu bilgisayardaki kayıtlar kullanılıyor.	The shared database cannot be reached right now, so the records on this computer are used.
+Bağlanıyor...	Connecting...
+Ortak veritabanına bağlandın. Hesaplar artık orada tutuluyor, bu yüzden yeniden giriş yapman gerekir.	You are connected to the shared database. Accounts are now kept there, so you need to sign in again.
+Bu bilgisayar ortak veritabanından ayrılsın mı? Ortak kayıtlar silinmez, istediğinde yeniden bağlanabilirsin.	Disconnect this computer from the shared database? Shared records are not deleted and you can reconnect any time.
+Veritabanı şifresi yanlış.	The database password is wrong.
+Bu adreste böyle bir proje yok. Adresi Supabase'den yeniden kopyala.	There is no such project at this address. Copy the address from Supabase again.
+Sunucu bulunamadı. İnternetini denetle; adres "db." ile başlıyorsa Supabase'deki Session pooler adresini kullan.	The server was not found. Check your internet; if the address starts with "db.", use the Session pooler address from Supabase.
+Ortak veritabanına ulaşılamadı. İnternetini denetleyip yeniden dene.	The shared database could not be reached. Check your internet and try again.
+Adres "postgresql://" ile başlamalı. Supabase'de Connect düğmesinden kopyala.	The address must start with "postgresql://". Copy it from the Connect button in Supabase.
+Veritabanı şifresini yaz.	Enter the database password.
+Yapay zekâ	AI
+Anahtarı sil	Delete key
+Gemini API anahtarı	Gemini API key
+Anahtar, Google AI Studio'da (aistudio.google.com) Get API key bölümünden ücretsiz alınır. Yalnızca bu bilgisayarda, şifrelenmiş olarak saklanır.	The key is free from the Get API key section of Google AI Studio (aistudio.google.com). It is stored encrypted, only on this computer.
+Yapay zekâ hazır. Ana sayfadaki otokarşı AI bölümü araç önerebilir.	The AI is ready. The otokarşı AI section on the home page can suggest cars.
+Yapay zekâ anahtarı girilmemiş. Anahtarı yapıştırınca ana sayfadaki otokarşı AI bölümü çalışır.	No AI key has been entered. Paste the key and the otokarşı AI section on the home page will work.
+Anahtar çalışıyor ve kaydedildi.	The key works and has been saved.
+Anahtar bu bilgisayardan silinsin mi? Yeniden yapıştırana kadar yapay zekâ öneri yapamaz.	Delete the key from this computer? The AI cannot make suggestions until you paste it again.
+Anahtar silindi.	The key was deleted.
+Dene ve kaydet	Test and save
+Deneniyor...	Testing...
+Google girişi	Google sign-in
+Google girişini kapat	Turn off Google sign-in
+İkisi de Google Cloud'da Google Auth Platform → Clients bölümünde açılan Desktop app istemcisinden alınır. Yalnızca bu bilgisayarda, şifrelenmiş olarak saklanır.	Both come from the Desktop app client created in Google Cloud under Google Auth Platform → Clients. They are stored encrypted, only on this computer.
+Google ile giriş açık. Kullanıcı girişinde "Google ile devam et" düğmesi çalışır.	Google sign-in is on. The "Continue with Google" button works on the user sign-in.
+Google ile giriş ayarlanmamış. Bilgileri yapıştırınca kullanıcılar Google hesabıyla girebilir.	Google sign-in is not set up. Paste the details and users can sign in with their Google account.
+Bilgiler doğru ve kaydedildi.	The details are correct and have been saved.
+Google girişi kapatılsın mı? Google ile girenler, bilgileri yeniden yapıştırana kadar hesaplarına giremez.	Turn off Google sign-in? People who sign in with Google cannot reach their accounts until you paste the details again.
+Google girişi kapatıldı.	Google sign-in was turned off.
+Google girişi henüz ayarlanmamış. Yönetici, Yönetim sayfasındaki Google girişi bölümünden ayarlayabilir.	Google sign-in is not set up yet. An admin can set it up in the Google sign-in section of the Admin page.
+Google'dan zamanında cevap gelmedi. Yeniden dene.	Google did not reply in time. Try again.
+Google'a ulaşılamadı. İnternet bağlantını kontrol et.	Google could not be reached. Check your internet connection.
+Client ID {} ile bitmeli.	The Client ID must end with {}.
+Client secret'ı da yapıştır.	Paste the Client secret too.
+Google bu bilgileri tanımadı. Client ID ve Client secret'ı yeniden kopyala.	Google did not recognise these details. Copy the Client ID and Client secret again.
+Google beklenmeyen bir cevap verdi ({}). Biraz sonra yeniden dene.	Google gave an unexpected reply ({}). Try again in a moment.
+Google girişi başlatılamadı. Yeniden dene.	Google sign-in could not be started. Try again.
+Google girişinden vazgeçildi.	Google sign-in was cancelled.
+Google girişi tamamlanamadı. Yeniden dene.	Google sign-in could not be completed. Try again.
+Google girişinin ayarı geçersiz. Yönetici Client ID ve secret'ı yeniden girmeli.	The Google sign-in settings are invalid. An admin needs to enter the Client ID and secret again.
+Google'ın cevabı anlaşılamadı. Yeniden dene.	Google's reply could not be understood. Try again.
+Google'ın cevabı doğrulanamadı. Yeniden dene.	Google's reply could not be verified. Try again.
+Google hesap bilgisi gelmedi, yeniden dene.	No Google account details arrived, try again.
+Google kullanıcısı	Google user
+Beklenmeyen bir sorun oldu: {}	An unexpected problem occurred: {}
+# Müşteri sayfası, kurum paneli, talepler ve mesajlar
+Merhaba, {}	Hello, {}
+Mesajlar	Messages
+Mesajlar ({#})	Messages ({#})
+Taleplerim	My requests
+Favorilerim	My favourites
+Henüz favorin yok. Bir ilanı açıp "Favorilere ekle" düğmesine bas.	No favourites yet. Open a listing and press "Add to favourites".
+Özet	Overview
+Talepler	Requests
+İlanlarım	My listings
+Kurum bilgileri	Business details
+Son 6 ayda gelen talepler	Requests in the last 6 months
+{} · onay bekliyor	{} · pending approval
+Kiralama	Rental
+Satın alma	Purchase
+Yerimi haritada işaretle	Mark my place on the map
+Örnek: Hafta içi 09.00 - 19.00	Example: Weekdays 09:00 - 19:00
+Adres	Address
+Çalışma saatleri	Opening hours
+Hakkında	About
+Bu bilgileri ilanlarını açan müşteriler görür.	Customers who open your listings see these details.
+Kaydedildi.	Saved.
+Bekleyen talep	Pending requests
+Okunmamış mesaj	Unread messages
+Yayındaki ilan	Published listings
+Tamamlanan işler	Completed deals
+Favoriye ekleyen	Added to favourites
+Müşteri puanı	Customer rating
+Henüz yok	None yet
+Tamamlandı	Completed
+Kabul edildi	Accepted
+Reddedildi	Rejected
+İptal edildi	Cancelled
+Cevap bekliyor	Awaiting reply
+Tarihler	Dates
+Tutar	Amount
+Gönderildi	Sent on
+Henüz talebin yok. İlanlar sayfasından bir aracı kiralayabilir ya da satın almak isteyebilirsin.	You have no requests yet. You can rent a car or ask to buy one from the Listings page.
+Kuruma yaz	Message business
+Talebi iptal et	Cancel request
+Kurumun telefonu: {}	Business phone: {}
+Notun: {}	Your note: {}
+Kurumun cevabı: {}	Reply from the business: {}
+Ödemeyi kurumda yaparsın, programdan para alınmaz.	You pay at the business; the program takes no payment.
+Verdiğin puan: {}	Your rating: {}
+Bu talep iptal edilsin mi?	Cancel this request?
+Henüz talep gelmedi. Müşteriler ilanlarından kiralama ya da satın alma isteyince burada görünür.	No requests yet. They appear here when customers ask to rent or buy from your listings.
+Müşteri	Customer
+Kabul et	Accept
+Reddet	Reject
+İptal et	Cancel
+Müşteriye yaz	Message customer
+Excel'e aktar	Export to Excel
+talepler	requests
+Müşterinin telefonu: {}	Customer's phone: {}
+Müşterinin notu: {}	Customer's note: {}
+Cevabın: {}	Your reply: {}
+Müşterinin puanı: {}	Customer's rating: {}
+Talebi kabul et	Accept request
+Talebi reddet	Reject request
+Kabul edince ilan yayından kalkar ve araç bu müşteriye ayrılır. İstersen not yaz.	Once accepted, the listing is unpublished and the car is reserved for this customer. Add a note if you like.
+Araç bu tarihlerde müşteriye ayrılır. İstersen teslim yeri ve saatini yaz.	The car is reserved for the customer on these dates. Add the pick-up place and time if you like.
+Müşteriye nedenini yazabilirsin.	You can tell the customer why.
+Araç geri geldi mi? Kiralama tamamlandı olarak kaydedilir.	Has the car been returned? The rental will be marked as completed.
+Araç teslim edildi mi? Satış tamamlandı olarak kaydedilir.	Has the car been handed over? The sale will be marked as completed.
+Talebi tamamla	Complete request
+Kabul ettiğin bu talep iptal edilsin mi?	Cancel this request you accepted?
+Liste kaydedildi.	The list was saved.
+Dosya yazılamadı. Excel'de açıksa kapatıp yeniden dene.	The file could not be written. If it is open in Excel, close it and try again.
+Talep kuruma gider, kurum kabul edince haber gelir. Ödeme programdan alınmaz, kurumda yaparsın.	The request goes to the business and you are told when it is accepted. No payment is taken here; you pay at the business.
+Kirala: {}	Rent: {}
+Satın al: {}	Buy: {}
+Telefonun	Your phone
+Kuruma notun (isteğe bağlı)	Note to the business (optional)
+Alış günü	Pick-up day
+Geri verme günü	Return day
+Dolu tarihler: {}	Booked dates: {}
+Kiralama talebi gönder	Send rental request
+Geri verme günü alış gününden sonra olmalı.	The return day must be after the pick-up day.
+{#} gün × ₺ {#} = ₺ {#}	{#} days × ₺ {#} = ₺ {#}
+{#} gün × ₺ {#} = ₺ {#}  (depozito ₺ {#})	{#} days × ₺ {#} = ₺ {#}  (deposit ₺ {#})
+Teklifin (ilandaki fiyat ₺ {#})	Your offer (listed price ₺ {#})
+Satın alma talebi gönder	Send purchase request
+Başlangıç günü geçmişte olamaz.	The first day cannot be in the past.
+Bitiş günü başlangıçtan sonra olmalı.	The last day must be after the first.
+En fazla {#} gün kiralanabilir.	A rental can last up to {#} days.
+Teklif 0'dan büyük olmalı.	The offer must be above 0.
+Teklif ilandaki fiyattan yüksek olamaz.	The offer cannot be higher than the listed price.
+Talebi yalnızca kullanıcı hesabı gönderebilir.	Only a user account can send a request.
+Bu ilan artık yayında değil.	This listing is no longer published.
+Bu araç kiralık değil.	This car is not for rent.
+Bu araç satılık değil.	This car is not for sale.
+Bu ilan için cevap bekleyen bir talebin var. Hesabım sayfasından görebilirsin.	You already have a request awaiting a reply for this listing. You can see it on the My account page.
+Araç {} arasında dolu. Başka tarih seç.	The car is booked for {}. Choose other dates.
+Bu talep zaten cevaplanmış ya da iptal edilmiş.	This request has already been answered or cancelled.
+Bu ilan silinmiş, talep kabul edilemez.	This listing was deleted, so the request cannot be accepted.
+Bu araç başka bir alıcıya ayrılmış.	This car is reserved for another buyer.
+Araç başka bir alıcıya ayrıldı.	The car was reserved for another buyer.
+Bu talep artık yok.	This request no longer exists.
+Yalnızca kendi talebini iptal edebilirsin.	You can only cancel your own request.
+Bu talep artık iptal edilemez.	This request can no longer be cancelled.
+Yalnızca kabul edilen talep tamamlanabilir.	Only an accepted request can be completed.
+1 ile 5 arasında puan ver.	Give a rating from 1 to 5.
+Yalnızca kendi talebini puanlayabilirsin.	You can only rate your own request.
+Bu talep için zaten puan verdin.	You have already rated this request.
+Puan vermek için işin tamamlanması gerekir.	The deal must be completed before you can rate it.
+Bu talep senin kurumuna gelmemiş.	This request was not sent to your business.
+Puan ver	Rate
+Puanın	Your rating
+Yorumun (isteğe bağlı, herkes görür)	Your review (optional, visible to everyone)
+Bir şey yaz.	Write something.
+Henüz mesaj yok. Müşteriler ilanlarından sana yazınca burada görünür.	No messages yet. They appear here when customers write to you from your listings.
+Henüz mesajın yok. Bir ilanı açıp "Mesaj yaz" düğmesine basarak kuruma soru sorabilirsin.	You have no messages yet. Open a listing and press "Send message" to ask the business a question.
+Favorileri yalnızca kullanıcı hesabı kullanabilir.	Only a user account can use favourites.
+Boş mesaj gönderilemez.	An empty message cannot be sent.
+Mesaj en fazla {#} karakter olabilir.	A message can have up to {#} characters.
+Yönetici hesabıyla mesaj gönderilemez.	Messages cannot be sent from an admin account.
+Bu hesap artık yok.	This account no longer exists.
+Yalnızca sana yazan ya da talep gönderen müşterilere mesaj yazabilirsin.	You can only message customers who wrote to you or sent you a request.
+Bu kurum artık mesaj almıyor.	This business no longer receives messages.
+# Yapay zekâ önerisi
+Merhaba! Nasıl bir araç arıyorsun?	Hello! What kind of car are you looking for?
+Bütçeni ve aracı nasıl kullanacağını anlat, programdaki ilanlara bakıp sana uygun olanları nedenleriyle önereyim.	Tell me your budget and how you will use the car. I'll check the listings and suggest the ones that fit, with reasons.
+Buraya bas ve anlat...	Click here and tell me...
+Aracı nasıl kullanacaksın?	How will you use the car?
+Ne arıyorsun?	What are you looking for?
+Yaşadığın şehir	Your city
+Değiştir ya da yeniden sor	Change or ask again
+Fark etmez	Doesn't matter
+Araç öner	Suggest cars
+Satılık araç	Car to buy
+Kiralık araç	Car to rent
+Bütçeni ya da aracı nasıl kullanacağını yaz.	Enter your budget or how you will use the car.
+İlanlara bakıyorum, birkaç saniye sürebilir...	Checking the listings, this may take a few seconds...
+Şu an yayında kiralık ilan yok.	There are no rentals published right now.
+Günlüğü ₺ {#} ya da altında kiralık ilan yok. Bütçeni artırmayı dene.	There are no rentals at ₺ {#} a day or less. Try a higher budget.
+₺ {#} ya da altında araç yok. Bütçeni artırmayı dene.	There are no cars at ₺ {#} or less. Try a higher budget.
+Önerilecek araç yok.	There is no car to suggest.
+Seçimi Google Gemini yaptı, nedenlerde yanılabilir. Fiyat, renk ve şartları program kayıtlardan denetler.	Google Gemini made the choice. The program writes the reasons and checks price, colour and conditions against its records.
+Bilgiler programdaki kayıtlardan gelir.	The details come from the program's records.
+İlanda yazmıyor: {}	Not stated in the listing: {}
+₺ {#} · örnek fiyat, ilanı yok	₺ {#} · example price, no listing
+Katalogda gör →	See in catalogue →
+İlanı aç →	Open listing →
+Düşünüyor...	Thinking...
+Günlük bütçen (₺)	Your daily budget (₺)
+Bütçen (₺)	Your budget (₺)
+kiralık	rental
+satılık	for-sale
+en çok ₺ {#}	up to ₺ {#}
+günlük en çok ₺ {#}	up to ₺ {#} a day
+günlüğü en çok ₺ {#}	up to ₺ {#} a day
+Şartlarının hepsine uyan {} araç yok ({}). En yakın olanları gösteriyorum, uymayan yanları kartlarda yazıyor.	No {} car meets all your conditions ({}). I'm showing the closest ones; the cards say what doesn't match.
+Bu şartlara uyan satılık ilan yok ({}). Katalogdan modeller seçtim; renk, kilometre, koltuk gibi bilgiler ancak ilanda belli olur.	No car for sale matches these conditions ({}). I picked models from the catalogue; details such as colour, mileage and seats are only known from a listing.
+Şartlarının hepsini ilanında yazan {} araç yok ({}). Uyabilecek olanları gösteriyorum; ilanda yazmayan bilgiyi kuruma sor.	No {} listing states all your conditions ({}). I'm showing the possible matches; ask the business about anything not stated.
+Uygun satılık ilan yok, katalogdan seçtim.	There is no suitable listing for sale, so I picked from the catalogue.
+Uygun satılık ilan yok, katalogdan seçtim: {}.	There is no suitable listing for sale, so I picked from the catalogue: {}.
+Anlattığına göre {} araçlardan seçtim.	I picked from the {} cars based on what you told me.
+Şunlara uyan {} araçlardan seçtim: {}.	I picked from the {} cars that match: {}.
+{} için uygun ilan yok, başka şehirlerdekilere baktım.	There is no suitable listing in {}, so I looked at other cities.
+bagaj hacmi	boot capacity
+yakıt tüketimi	fuel consumption
+Kayıtlarda bulunmadığı için bakamadıklarım: {}.	Not in the records, so I could not check: {}.
+Yazında {} diyorsun ama üstte {} seçili.	Your text says {} but {} is selected above.
+Yapay zekâ şu an cevap vermedi, bu yüzden seçimi program yaptı.	The AI did not reply just now, so the program made the choice.
+Örnek fiyatı bütçene uyuyor.	Its example price fits your budget.
+Fiyatı bütçene uyuyor.	Its price fits your budget.
+{#} hp gücünde, 0-100 hızlanması {#} saniye.	It has {#} hp and does 0-100 in {#} seconds.
+Yaşadığın şehirde, {} ilanı.	In your city, a listing in {}.
+Yapay zekâ anahtarı girilmemiş. Yönetici, Yönetim sayfasının Yapay zekâ bölümünden ekleyebilir.	No AI key has been entered. An admin can add it in the AI section of the Admin page.
+Anahtarı yapıştır.	Paste the key.
+Anahtarda boşluk ya da Türkçe harf olamaz. Google AI Studio'dan yeniden kopyala.	The key cannot contain spaces or Turkish letters. Copy it from Google AI Studio again.
+Yapay zekâya ulaşılamadı. İnternetini denetleyip yeniden dene.	The AI could not be reached. Check your internet and try again.
+Yapay zekâ anahtarı geçersiz. Google AI Studio'dan yeniden kopyala.	The AI key is invalid. Copy it from Google AI Studio again.
+Google bu anahtara izin vermiyor. Google AI Studio'da anahtarın ve projenin durumunu denetle.	Google does not allow this key. Check the status of the key and the project in Google AI Studio.
+Yapay zekâ zamanında cevap vermedi. Biraz sonra yeniden dene.	The AI did not reply in time. Try again in a moment.
+Yapay zekânın ücretsiz kullanım sınırı doldu. Biraz sonra yeniden dene.	The AI's free usage limit has been reached. Try again in a while.
+Yapay zekâ şu an çok yoğun. Biraz sonra yeniden dene.	The AI is very busy right now. Try again in a moment.
+Yapay zekâ isteği kabul etmedi (hata {}).	The AI did not accept the request (error {}).
+Yapay zekânın cevabı anlaşılamadı. İsteğini biraz değiştirip yeniden dene.	The AI's reply could not be understood. Change your request a little and try again.
+{} olmasın	not {}
+en az {#} model	{#} or newer
+en çok {#} model	{#} or older
+{#} model araç	{#} model
+en çok {#} km	up to {#} km
+en az {#} hp	at least {#} hp
+en az {#} km elektrikli menzil	at least {#} km electric range
+0-100 en çok {#} sn	0-100 in at most {#} s
+en az {#} koltuk	at least {#} seats
+en az {#} litre bagaj	at least {#} litres of boot space
+100 km'de en çok {#} litre	at most {#} litres per 100 km
+depozitosu en çok ₺ {#}	deposit up to ₺ {#}
+depozitosuz	no deposit
+günde en az {#} km	at least {#} km a day
+{#} yaşında sürücü	driver aged {#}
+{#} yıllık ehliyet	{#} years licensed
+{} markası	{} brand
+Alman markası	German brand
+Amerikan markası	American brand
+Fransız markası	French brand
+Japon markası	Japanese brand
+Kore markası	Korean brand
+Rumen markası	Romanian brand
+Türk markası	Turkish brand
+Çek markası	Czech brand
+Çin markası	Chinese brand
+İngiliz markası	British brand
+İspanyol markası	Spanish brand
+İtalyan markası	Italian brand
+İsveç markası	Swedish brand
+{}: {}, sen {} istedin	{}: {}, you asked for {}
+{}: {}, bunu istememiştin	{}: {}, which you did not want
+Yıl: {#}	Year: {#}
+Kilometre: {#}	Mileage: {#}
+{}: ilanda işaretli değil	{}: not ticked in the listing
+{}: var, bunu istememiştin	{}: present, which you did not want
+Güç: {#} hp	Power: {#} hp
+Elektrikli değil	Not electric
+Elektrikli menzil: {#} km	Electric range: {#} km
+0-100: {#} sn	0-100: {#} s
+Koltuk: {}	Seats: {}
+Bagaj: {}	Boot: {}
+Tüketim: {}	Consumption: {}
+Depozito: {}	Deposit: {}
+Günlük km sınırı: {}	Daily km limit: {}
+En az yaş: {}	Minimum age: {}
+En az ehliyet yılı: {}	Min. licence years: {}
+Marka: {}	Brand: {}
+Vites: {}	Gearbox: {}
+Yakıt: {}	Fuel: {}
+Renk: {}	Colour: {}
+Kasa: {}	Body: {}
+otomatik	automatic
+manuel	manual
+benzin	petrol
+dizel	diesel
+hibrit	hybrid
+elektrikli	electric
+bej	beige
+beyaz	white
+bordo	burgundy
+gri	grey
+gümüş	silver
+kahverengi	brown
+kırmızı	red
+lacivert	navy blue
+mavi	blue
+mor	purple
+sarı	yellow
+siyah	black
+turuncu	orange
+yeşil	green
+dört çeker	four-wheel drive
+# Rent a car haritası
+Bütün Türkiye	All of Türkiye
+Yalnızca otokarşı'ya kayıtlılar	Only those registered with otokarşı
+Ad, ilçe ya da sokak ara	Search by name, district or street
+Harita ve yerler © OpenStreetMap katkıda bulunanlar	Map and places © OpenStreetMap contributors
+Yerler alınıyor…	Getting places…
+Yer listesi alınamadı. İnternetini denetleyip sayfayı yeniden aç.	The list of places could not be loaded. Check your internet and open the page again.
+Henüz haritada yerini işaretleyen kurum yok.	No business has marked its place on the map yet.
+Burada kayıtlı yer bulunamadı. Başka bir il ya da ad dene.	No places found here. Try another province or name.
+Haritayı yakınlaştır ve işyerinin tam yerine tıkla.	Zoom in and click exactly where your business is.
+Yer doğruysa kaydet, değilse başka bir noktaya tıkla.	Save if the place is right, otherwise click another spot.
+Araç kiralama yerleri OpenStreetMap'ten alınıyor…	Getting car rental places from OpenStreetMap…
+{#} yer	{#} places
+Liste tarihi {}, gitmeden önce arayıp sormak iyi olur	List dated {}, it is best to call before you go
+Yerimi işaretle	Mark my place
+Yerin kaydedildi. Artık herkes haritada görebilir.	Your place was saved. Everyone can now see it on the map.
+Yerin kaydedildi. Yönetici kurumunu onaylayınca haritada görünecek.	Your place was saved. It will appear on the map once an admin approves your business.
+Yerimi kaydet	Save my place
+Yerimi değiştir	Change my place
+Tarayıcı açılamadı.	The browser could not be opened.
+Türkiye içinde bir yer seç.	Choose a place in Türkiye.
+Haritaya yalnızca kurumlar yer ekleyebilir.	Only businesses can add a place to the map.
+otokarşı'ya kayıtlı	registered with otokarşı
+Web sitesi	Website
+İlanlarını gör ({#})	See listings ({#})
+Telefon: {}	Phone: {}
+Çalışma saatleri: {}	Opening hours: {}
+Her gün 24 saat açık	Open 24 hours, every day
+Her gün {}	Every day {}
+# İklim ve Türkiye sayfası
+Türkiye haritası	Map of Türkiye
+Bir ile tıkla: gezilecek yerlerini ve orada ne tarz aracın işine yarayacağını gör.	Click a province to see places to visit and what kind of car would suit you there.
+NE TARZ ARAÇ UYGUN?	WHAT KIND OF CAR FITS?
+Araçta ara	Look for these in the car
+Araç tipi, ilin son iki yıllık havasına ve yol yapısına bakan basit kurallarla seçilir. Hava verisi: Open-Meteo.com (CC BY 4.0). İl sınırları: Turkey-Maps-GeoJSON (Apache 2.0), basitleştirilmiştir. Yer bilgileri Vikipedi'den, fotoğraflar Wikimedia Commons'tan.	The car type is chosen with simple rules based on the province's weather over the last two years and its roads. Weather data: Open-Meteo.com (CC BY 4.0). Province borders: Turkey-Maps-GeoJSON (Apache 2.0), simplified. Place details are from Wikipedia, photos from Wikimedia Commons.
+Önemli yerler	Places to see
+{} için en uygun kasa: {}	Best body type for {}: {}
+Çok uygun	Very suitable
+Uygun	Suitable
+Daha az uygun	Less suitable
+Otomatik vites ve park sensörü	Automatic gearbox and parking sensors
+Trafik yoğun, park yeri dar	Heavy traffic, tight parking
+Kış lastiği ve dört çeker	Winter tyres and four-wheel drive
+Yılda {#} gün don oluyor	{#} frost days a year
+Yerden yüksek gövde ve güçlü motor	High ground clearance and a strong engine
+Yolları dağlık ve virajlı	Mountain roads with many bends
+Sis farı ve yağmur sensörü	Fog lights and rain sensor
+Yılda {#} gün yağış var	{#} wet days a year
+Güçlü klima	Strong air conditioning
+Yılda {#} gün sıcaklık 30 dereceyi geçiyor	Above 30 degrees on {#} days a year
+Açık renk gövde	Light-coloured body
+Güneşte daha az ısınır	Heats up less in the sun
+Şehirler arası yollar düz ve uzun	Long, straight intercity roads
+Hibrit ya da elektrikli	Hybrid or electric
+Dur-kalk trafikte az yakar	Uses little fuel in stop-and-go traffic
+Dizel ya da hibrit	Diesel or hybrid
+Uzun soğukta elektrikli aracın menzili düşer	Electric range drops in long cold spells
+Hibrit ya da benzinli	Hybrid or petrol
+Klima çok çalışır, hibrit yakıttan kazandırır	The air conditioning works hard and a hybrid saves fuel
+Hibrit, benzinli ya da dizel	Hybrid, petrol or diesel
+İklim yakıt seçimini zorlamıyor, yıllık kilometrene göre seç	The climate does not limit your fuel choice; go by your yearly mileage
+Uzun ve soğuk kış	Long, cold winters
+Sert kış profili	Harsh winter profile
+Yüksek gövde, karlı ve bozuk yolda rahat	High body, comfortable on snowy and rough roads
+Uzun ve sıcak yaz	Long, hot summers
+Sıcak iklim profili	Hot climate profile
+Hibrit motor, şehir içinde yakıttan kazandırır	Hybrid engine, saves fuel in the city
+Yoğun trafik, dar park yeri	Heavy traffic, tight parking
+Şehir içi profili	City profile
+Küçük gövde, dur-kalk trafikte az yakar	Small body, uses little fuel in stop-and-go traffic
+Bol yağış	Plenty of rain
+Yağışlı iklim profili	Rainy climate profile
+Yüksek gövde ve hibrit güç, ıslak yolda rahat	High body and hybrid power, at ease on wet roads
+Kışı ve yazı dengeli	Balanced winters and summers
+Dengeli iklim profili	Balanced climate profile
+Şehirde ve uzun yolda dengeli	Balanced in the city and on long trips
+Koltuk sayısı: {}	Seats: {}
+Çekiş: {}	Drivetrain: {}
+Hasar durumu: {}	Damage history: {}
+Markanın ülkesi: {}	Brand's country: {}
+Model: {}	Model: {}
+{} ya da {}	{} or {}
+▲ {}	▲ {}
+Örneğin: Ailem için, çoğunlukla şehir içi. Otomatik olsun, az yaksın.	For example: For my family, mostly in town. Automatic, with low fuel use.
+İsteğe bağlı	Optional
+# Yer adları
+{} Kalesi	{} Castle
+{} Köprüsü	{} Bridge
+{} Gölü	Lake {}
+{} Dağı	Mount {}
+{} Dağları	{} Mountains
+{} Şelalesi	{} Waterfall
+{} Şelaleleri	{} Waterfalls
+{} Kanyonu	{} Canyon
+{} Vadisi	{} Valley
+{} Mağarası	{} Cave
+{} Mağaraları	{} Caves
+{} Müzesi	{} Museum
+{} Medresesi	{} Madrasa
+{} Manastırı	{} Monastery
+{} Türbesi	Tomb of {}
+{} Yaylası	{} Highland
+{} Camii	{} Mosque
+{} Kilisesi	{} Church
+{} Adası	{} Island
+{} Millî Parkı	{} National Park
+{} Longozu	{} Flooded Forest
+{} Tepesi	{} Hill
+{} Nehri	{} River
+{} Çayı	{} Stream
+{} Parkı	{} Park
+İshak Paşa Sarayı	İshak Paşa Palace
+Tuz Gölü	Lake Tuz (Salt Lake)
+Kral Kaya Mezarları	Tombs of the Kings
+Anıtkabir	Anıtkabir (Atatürk's Mausoleum)
+Hadrian Kapısı	Hadrian's Gate
+Şeytan Kalesi	Devil's Castle
+Afrodisias	Aphrodisias
+Milet	Miletus
+Şeytan Sofrası	Devil's Table
+Yüzen Ada	Floating Island
+Buban Bacaları	Buban Fairy Chimneys
+Ahlat Selçuklu Mezarlığı	Ahlat Seljuk Cemetery
+Yeşil Türbe	Green Tomb
+Çanakkale Şehitleri Anıtı	Çanakkale Martyrs' Memorial
+Truva	Troy
+Büyük Cami	Great Mosque
+Ulu Cami	Ulu Cami (Great Mosque)
+Laodikya	Laodicea
+Diyarbakır Surları	Diyarbakır City Walls
+On Gözlü Köprü	Ten-Arched Bridge
+Üç Şerefeli Cami	Üç Şerefeli Mosque
+Karanlık Kanyon	Dark Canyon
+Zeugma Mozaik Müzesi	Zeugma Mosaic Museum
+Cennet Cehennem Vadisi	Heaven and Hell Valley
+Zap Suyu	Zap River
+Titus Tüneli	Titus Tunnel
+Hatay Arkeoloji Müzesi	Hatay Archaeology Museum
+Saint Pierre Kilisesi	Church of St Peter
+Tuzluca Tuz Mağaraları	Tuzluca Salt Caves
+Gökkuşağı Tepeleri	Rainbow Hills
+Yazılı Kanyon	Yazılı Canyon
+Ayasofya	Hagia Sophia
+Galata Kulesi	Galata Tower
+Kız Kulesi	Maiden's Tower
+Saat Kulesi	Clock Tower
+İzmit Saat Kulesi	İzmit Clock Tower
+Efes	Ephesus
+Eshab-ı Kehf Külliyesi	Eshab-ı Kehf (Seven Sleepers) Complex
+İncekaya Su Kemeri	İncekaya Aqueduct
+Oylum Höyük	Oylum Mound
+Kilis Çarşısı	Kilis Bazaar
+Mevlânâ Müzesi	Mevlana Museum
+İnce Minareli Medrese	İnce Minareli Madrasa
+Amintas Kaya Mezarları	Amyntas Rock Tombs
+Derinkuyu Yeraltı Şehri	Derinkuyu Underground City
+Yason Burnu	Cape Jason
+Onur Anıtı	Statue of Honour
+Kızılırmak Deltası	Kızılırmak Delta
+Tarihî Sinop Cezaevi	Historic Sinop Prison
+Çifte Minareli Medrese	Double Minaret Madrasa
+Gök Medrese	Gök Madrasa
+Trabzon Ayasofyası	Hagia Sophia of Trabzon
+Yürüyen Köşk	Walking Mansion
+Yozgat Çamlığı	Yozgat Pine Grove
+Sarıkaya Roma Hamamı	Sarıkaya Roman Bath
+Divriği Ulu Camii	Great Mosque of Divriği
+# Yer açıklamaları
+Seyhan Nehri üzerindeki Roma köprüsü. Şehrin iki yakasını birleştirir.	Roman bridge over the Seyhan River, linking the two sides of the city.
+Karaisalı'da vadiyi geçen taş kemerli demiryolu köprüsü.	Stone-arched railway bridge crossing a valley in Karaisalı.
+Ovaya bakan sarp kayalığın üstündeki kalesiyle antik kent.	Ancient city with a castle on a steep rock overlooking the plain.
+2.150 metredeki dev heykelleriyle Kommagene krallığının anıt mezarı.	Monumental tomb of the Commagene kingdom, with giant statues at 2,150 metres.
+Roma döneminden kalan, Cendere Çayı üzerindeki tek kemerli köprü.	Single-arch Roman bridge over the Cendere Stream.
+Kâhta'da, üstünde kartal olan sütunuyla bilinen Kommagene mezar tepesi.	Commagene burial mound in Kâhta, known for its column topped by an eagle.
+Şehrin ortasında, 226 metrelik volkanik kayanın tepesinde.	In the middle of the city, on top of a 226-metre volcanic rock.
+Frig Vadisi'nde kayaya oyulmuş kilise ve yerleşimleriyle bilinen köy.	Village in the Phrygian Valley known for its rock-cut churches and dwellings.
+13. yüzyıldan kalan, ahşap direkli Selçuklu camisi.	13th-century Seljuk mosque with wooden columns.
+Doğubayazıt'ta ovaya bakan, 1784'te tamamlanan Osmanlı sarayı.	Ottoman palace overlooking the plain in Doğubayazıt, completed in 1784.
+5.137 metreyle Türkiye'nin en yüksek dağı.	Türkiye's highest mountain at 5,137 metres.
+3.268 metrelik sönmüş yanardağ.	Extinct volcano, 3,268 metres high.
+Melendiz Çayı'nın oyduğu, içinde kaya kiliseleri olan kanyon.	Canyon carved by the Melendiz Stream, with rock churches inside.
+Yazın bembeyaz tuz düzlüğüne dönen büyük göl.	Large lake that turns into a white salt flat in summer.
+Yeşilırmak'a ve şehre tepeden bakan kale.	Castle looking down on the Yeşilırmak and the city.
+Pontus krallarının kayalara oyulmuş mezarları, altında eski Amasya evleri.	Rock-cut tombs of the Pontic kings, with old Amasya houses below.
+Taşova yakınında, ormanla çevrili heyelan set gölü.	Landslide lake surrounded by forest, near Taşova.
+Mustafa Kemal Atatürk'ün anıt mezarı.	Mausoleum of Mustafa Kemal Atatürk.
+Altındağ'da eski şehre bakan tarihî kale.	Historic castle in Altındağ overlooking the old town.
+Çankaya'da, şehri tepeden gösteren kule.	Tower in Çankaya with a view over the city.
+Serik'te, sahnesi ayakta kalan Roma tiyatrosuyla ünlü antik kent.	Ancient city in Serik, famous for its Roman theatre with a standing stage.
+Şehir merkezine yaklaşık 10 kilometredeki şelale.	Waterfall about 10 kilometres from the city centre.
+İmparator Hadrianus'un 130 yılındaki ziyareti için yapılan üç kemerli kapı.	Three-arched gate built for Emperor Hadrian's visit in the year 130.
+Şehir merkezinde, Kura Nehri kıyısındaki kale.	Castle in the city centre on the bank of the Kura River.
+Kışın buz tutan, üstünde atlı kızakla gezilen göl.	Lake that freezes in winter and is crossed by horse-drawn sleigh.
+Çıldır yakınında, derin bir vadinin üstündeki Orta Çağ kalesi.	Medieval castle above a deep valley near Çıldır.
+Ormanın içinde, heyelanla oluşmuş göl.	Lake in the forest formed by a landslide.
+Arhavi'de orman içindeki yüksek şelale.	High waterfall in the forest in Arhavi.
+Çoruh Vadisi'ne bakan, Livane adıyla da bilinen kale.	Castle overlooking the Çoruh Valley, also known as Livane.
+Afrodit'e adanmış antik kent. Tapınağı ve stadyumu ayaktadır.	Ancient city dedicated to Aphrodite. Its temple and stadium still stand.
+Ege kıyısındaki tatil ve liman ilçesi.	Holiday and port town on the Aegean coast.
+Büyük tiyatrosuyla bilinen İyon kenti.	Ionian city known for its large theatre.
+Ayvalık'a köprüyle bağlı, taş evleriyle ünlü ada.	Island linked to Ayvalık by a bridge, famous for its stone houses.
+Zeytini, adaları ve eski Rum evleriyle bilinen ilçe.	Town known for its olives, islands and old Greek houses.
+Ayvalık adalarını tepeden gösteren yer. Kayadaki çukura Şeytan'ın ayak izi denir.	Viewpoint over the Ayvalık islands. A hollow in the rock is said to be the Devil's footprint.
+Karadeniz'e uzanan burnun iki yanında kurulu tarihî ilçe.	Historic town on both sides of a cape reaching into the Black Sea.
+Romalılardan başlayıp Cenevizlilere kadar kullanılan surlar.	Walls used from Roman to Genoese times.
+Denize inen altıgen lav sütunlarıyla bilinen köy.	Village known for hexagonal lava columns going down to the sea.
+Dicle kıyısındaki tarihî ilçe. Eski yerleşimin büyük kısmı baraj gölünün altındadır.	Historic town on the Tigris. Most of the old settlement is under the dam lake.
+15. yüzyıldan kalan, çinili Akkoyunlu türbesi.	Tiled Akkoyunlu tomb from the 15th century.
+Silvan sınırında, Batman Çayı'nı tek büyük kemerle geçen Artuklu köprüsü.	Artuqid bridge near the Silvan border, crossing the Batman Stream with one great arch.
+Şehre hâkim tepedeki geniş surlu kale.	Castle with wide walls on the hill above the city.
+Köyde kurulan, çağdaş sanatla el sanatlarını buluşturan müze.	Village museum bringing contemporary art and handicrafts together.
+Şehrin içinden geçen, Karadeniz'e dökülen nehir.	River flowing through the city to the Black Sea.
+Osman Gazi'nin hocası ve kayınpederi Şeyh Edebali'nin türbesi.	Tomb of Sheikh Edebali, teacher and father-in-law of Osman Gazi.
+Söğüt'te, Osman Gazi'nin babasının türbesi.	Tomb in Söğüt of Osman Gazi's father.
+Osmanlı Beyliği'nin kurulduğu tarihî ilçe.	Historic town where the Ottoman Beylik was founded.
+Solhan'da, gölün üstünde yer değiştiren kara parçaları.	Pieces of land that drift on a lake in Solhan.
+Rüzgâr ve yağmurun oyduğu, peribacasına benzeyen kayalar.	Rocks shaped by wind and rain that look like fairy chimneys.
+Nemrut Kalderası'ndaki, Türkiye'nin en büyük krater gölü.	Türkiye's largest crater lake, in the Nemrut Caldera.
+İşlemeli yüksek mezar taşlarıyla ünlü Orta Çağ mezarlığı.	Medieval cemetery famous for its tall carved gravestones.
+Van Gölü'nün kuzeyinde yükselen volkan.	Volcano rising north of Lake Van.
+Yaklaşık 1.350 metrede, ormanla çevrili göl.	Lake surrounded by forest at about 1,350 metres.
+Orman içindeki yedi gölüyle, en çok sonbaharda gezilen park.	Park with seven lakes in the forest, most visited in autumn.
+Şehre yakın, ormanın ortasında küçük göl ve tabiat parkı.	Small lake and nature park in the forest near the city.
+Ağlasun'da dağ yamacındaki antik kent.	Ancient city on a mountainside in Ağlasun.
+Gölhisar'da, tiyatrosu ve büyük stadyumu olan antik kent.	Ancient city in Gölhisar with a theatre and a large stadium.
+Beyaz kıyıları ve turkuaz suyuyla bilinen göl.	Lake known for its white shores and turquoise water.
+2.543 metrelik dağ, ülkenin en bilinen kayak merkezi.	A 2,543-metre mountain, the country's best-known ski resort.
+Erken Osmanlı döneminden kalan evleriyle UNESCO listesindeki köy.	UNESCO-listed village with early Ottoman houses.
+Çelebi Mehmet'in 1421'de yapılan çinili türbesi.	Tiled tomb of Mehmed I, built in 1421.
+Gelibolu Yarımadası'nda, boğazın girişindeki anıt.	Monument at the entrance of the strait on the Gallipoli Peninsula.
+Homeros'un destanına konu olan, UNESCO listesindeki antik kent.	UNESCO-listed ancient city, the setting of Homer's epic.
+Kalesi, bağları ve plajlarıyla bilinen ada.	Island known for its castle, vineyards and beaches.
+Kanuni döneminde yaptırılan, Ulu Cami diye de bilinen cami.	Mosque built in the time of Suleiman the Magnificent, also called Ulu Cami.
+Şehri tepeden gören kale. Fotoğraf kaleden çekilmiştir.	Castle with a view over the city. The photo was taken from the castle.
+Kastamonu sınırında, kayak yapılan ormanlık dağ.	Forested mountain with skiing on the Kastamonu border.
+Hititlerin başkenti. Aslanlı Kapı buradadır, UNESCO listesindedir.	Capital of the Hittites, home of the Lion Gate and UNESCO-listed.
+Sfenksli kapısı ve kral mezarlarıyla bilinen höyük.	Mound known for its sphinx gate and royal tombs.
+Ortaköy'de, yürüyüş yolu olan kanyon.	Canyon with a walking trail in Ortaköy.
+Termal suyun oluşturduğu beyaz travertenler.	White travertines formed by thermal water.
+Sütunlu caddeleri ayağa kaldırılan antik kent.	Ancient city whose colonnaded streets have been restored.
+İçinde travertenler oluşan mağara.	Cave with travertines forming inside.
+Eski şehri çevreleyen, UNESCO listesindeki bazalt surlar.	UNESCO-listed basalt walls around the old city.
+Anadolu'nun en eski camilerinden biri.	One of the oldest mosques in Anatolia.
+Dicle üzerindeki on kemerli tarihî köprü.	Historic ten-arched bridge over the Tigris.
+Gölyaka yakınındaki, kuşlarıyla bilinen tatlı su gölü.	Freshwater lake near Gölyaka, known for its birds.
+Karadeniz kıyısında uzun kumsalı olan ilçe.	Black Sea town with a long sandy beach.
+Gölyaka'da, ormanın içinde 130 metreden dökülen şelale.	Waterfall dropping 130 metres in the forest in Gölyaka.
+Mimar Sinan'ın ustalık eseri, UNESCO listesindedir.	Mimar Sinan's masterpiece, UNESCO-listed.
+1847'de tamamlanan taş köprü.	Stone bridge completed in 1847.
+Üç şerefeli minaresiyle tanınan erken Osmanlı camisi.	Early Ottoman mosque known for its minaret with three balconies.
+Eski Harput şehrinde, Urartulardan kalan ve Süt Kalesi de denen kale.	Castle in old Harput dating from the Urartians, also called the Milk Castle.
+Şehrin güneyinde, kıyısında yüzülen göl.	Lake south of the city where people swim.
+Murat Nehri kıyısındaki ilçe. Yanındaki kayalıkta Urartu kalesi var.	Town on the Murat River, with an Urartian castle on the rock beside it.
+Şehrin 30 kilometre güneydoğusunda, kışın donan şelale.	Waterfall 30 kilometres southeast of the city that freezes in winter.
+Eski adıyla Eğin. Karasu kıyısındaki tarihî evleriyle bilinir.	Formerly Eğin, known for its historic houses on the Karasu.
+Karasu'nun Munzur Dağları'nda açtığı derin kanyon.	Deep canyon cut by the Karasu through the Munzur Mountains.
+3.125 metrelik dağ ve uzun pistli kayak merkezi.	A 3,125-metre mountain and ski resort with long runs.
+1310'da yapılan İlhanlı medresesi, bugün müze.	Ilkhanid madrasa built in 1310, now a museum.
+Uzundere'de, Tortum Çayı üzerindeki büyük şelale.	Large waterfall on the Tortum Stream in Uzundere.
+Renkli ahşap evleriyle eski şehir.	Old town with colourful wooden houses.
+Şehrin ortasından geçen, kıyısı kafelerle dolu çay.	Stream through the city centre, lined with cafés.
+Masal Şatosu ve göletiyle bilinen büyük park.	Large park known for its Fairy Tale Castle and pond.
+Çingene Kızı mozaiğinin sergilendiği büyük mozaik müzesi.	Large mosaic museum that displays the Gypsy Girl mosaic.
+Şehrin ortasındaki tepenin üstünde duran kale.	Castle on the hill in the middle of the city.
+Fırat'ın çevirdiği yarımadadaki kale.	Castle on a peninsula surrounded by the Euphrates.
+Kıyıdan 1,6 kilometre açıktaki ada.	Island 1.6 kilometres off the coast.
+Şehri ve denizi tepeden gören kale.	Castle looking over the city and the sea.
+Dağların arasında, kalesiyle bilinen eski ilçe.	Old town among the mountains, known for its castle.
+Torul'da sarkıt, dikit ve sütunlarla dolu mağara.	Cave in Torul full of stalactites, stalagmites and columns.
+Şiran'da, kayaların arasından çıkan sularla akan şelale.	Waterfall in Şiran fed by water flowing out between the rocks.
+Buzulları ve sivri zirveleriyle bilinen yüksek dağlar.	High mountains known for glaciers and sharp peaks.
+Dik yamaçların arasında uzanan vadi.	Valley between steep slopes.
+Dağların arasından geçen, vadisi dik ve virajlı akarsu.	River through the mountains with a steep, winding valley.
+Samandağ'da, Romalıların kayaya oyduğu su tüneli.	Water tunnel in Samandağ cut into the rock by the Romans.
+Roma mozaikleriyle ünlü müze.	Museum famous for its Roman mosaics.
+Kayaya oyulmuş, en eski kiliselerden sayılan yapı.	Cut into the rock and considered one of the oldest churches.
+Iğdır Ovası'nın üstünde yükselen, ülkenin en yüksek dağı.	The country's highest mountain, rising above the Iğdır Plain.
+İçi gezilebilen büyük tuz mağaraları.	Large salt caves open to visitors.
+Tuzluca'da, kat kat renkli toprak tepeler.	Hills of layered coloured earth in Tuzluca.
+Ortasına uzanan yarımadasıyla büyük tatlı su gölü.	Large freshwater lake with a peninsula reaching into its middle.
+Sütçüler'de, yürüyüş yolu olan kanyon ve tabiat parkı.	Canyon and nature park with a walking trail in Sütçüler.
+Eğirdir'in güneyinde, ormanla çevrili göl ve millî park.	Lake and national park surrounded by forest, south of Eğirdir.
+Bizans döneminde kilise olarak yapılan, bugün cami olan yapı.	Built as a church in Byzantine times, today a mosque.
+Beyoğlu'nda, şehri çepeçevre gösteren kule.	Tower in Beyoğlu with a view all around the city.
+Üsküdar açığında, küçük adacığın üstündeki kule.	Tower on a small islet off Üsküdar.
+Konak Meydanı'nda, 1901'de yapılan şehrin simgesi.	Symbol of the city in Konak Square, built in 1901.
+Celsus Kütüphanesi'yle ünlü, UNESCO listesindeki antik kent.	UNESCO-listed ancient city, famous for the Library of Celsus.
+Pergamon antik kentinin bulunduğu ilçe.	Town that is home to the ancient city of Pergamon.
+Şehir merkezindeki yığma tepenin üstündeki kale.	Castle on a man-made hill in the city centre.
+Afşin'de, Yedi Uyurlar anlatısıyla anılan külliye.	Complex in Afşin linked to the story of the Seven Sleepers.
+Mozaiklerin ve bölgeden çıkan buluntuların sergilendiği arkeoloji müzesi.	Archaeology museum with mosaics and finds from the region.
+Osmanlı evleriyle UNESCO listesindeki ilçe.	UNESCO-listed town with Ottoman houses.
+Tokatlı Kanyonu'nun üstünden geçen tarihî su kemeri.	Historic aqueduct over the Tokatlı Canyon.
+Şehir merkezinde, iç kalesi ayakta kalan kale.	Castle in the city centre whose inner fortress still stands.
+Karadağ eteğinde, erken Hristiyanlık döneminden kilise kalıntıları.	Early Christian church ruins at the foot of Karadağ.
+Taş işlemeli kapısıyla Karamanoğulları medresesi.	Karamanid madrasa with a carved stone gate.
+Arpaçay kıyısında, UNESCO listesindeki Orta Çağ şehri.	UNESCO-listed medieval city on the Arpaçay.
+Şehre tepeden bakan, 1152'den kalan kale.	Castle looking down on the city, dating from 1152.
+Sarıçam ormanları içindeki kayak merkezi.	Ski resort in Scots pine forests.
+Kayalığın üstünde, şehre bakan Orta Çağ kalesi.	Medieval castle on a rock overlooking the city.
+Küre Dağları'nda, Pınarbaşı'ndaki derin kanyon.	Deep canyon in Pınarbaşı in the Küre Mountains.
+Kasaba köyünde, içi boyalı ahşap olan UNESCO listesindeki cami.	UNESCO-listed mosque in Kasaba village with a painted wooden interior.
+Şehir merkezindeki bazalt surlu kale.	Castle with basalt walls in the city centre.
+Yahyalı'da, kayalardan fışkıran kaynak şelaleleri.	Spring waterfalls gushing from the rocks in Yahyalı.
+Şehrin hemen yanındaki sönmüş yanardağ ve kayak merkezi.	Extinct volcano and ski resort right next to the city.
+Kızılırmak üzerindeki tarihî taş köprü.	Historic stone bridge over the Kızılırmak.
+Bahşılı'da, ilin içinden geçen ülkenin en uzun nehri.	The country's longest river, passing through the province at Bahşılı.
+Demirköy'de, içinden yeraltı deresi geçen mağara.	Cave in Demirköy with an underground stream.
+Babaeski'deki Osmanlı taş köprüsü.	Ottoman stone bridge in Babaeski.
+Karadeniz kıyısında, su basan orman ve millî park.	Flooded forest and national park on the Black Sea coast.
+Göçmen kuşların uğradığı sığ göl.	Shallow lake visited by migratory birds.
+1272'de yapılan, gök bilimi de okutulduğu anlatılan Selçuklu medresesi.	Seljuk madrasa from 1272 where astronomy is said to have been taught.
+Şehrin 7 kilometre güneydoğusundaki büyük höyük.	Large mound 7 kilometres southeast of the city.
+Eski taş yapıların bulunduğu şehir merkezi.	City centre with old stone buildings.
+İzmit'in ve ilin simgesi.	Symbol of İzmit and the province.
+Ressam Osman Hamdi Bey'in Eskihisar'daki evi.	Home of the painter Osman Hamdi Bey in Eskihisar.
+İstanbul'a yakın kayak merkezi.	Ski resort close to Istanbul.
+Mevlânâ'nın türbesi, yeşil kubbesiyle bilinir.	Tomb of Rumi, known for its green dome.
+Yaklaşık 9 bin yıllık yerleşim, UNESCO listesindedir.	Settlement about 9,000 years old, UNESCO-listed.
+Taş işçiliğiyle ünlü Selçuklu medresesi.	Seljuk madrasa famous for its stonework.
+Çavdarhisar'da, Zeus Tapınağı ayakta kalan antik kent.	Ancient city in Çavdarhisar whose Temple of Zeus still stands.
+Yıldırım Bayezid Camii olarak da bilinen tarihî cami.	Historic mosque, also known as the Yıldırım Bayezid Mosque.
+Şehri tepeden gören, Bizans döneminden kalma kale.	Byzantine-era castle looking over the city.
+İlk devlet yapılarından izler taşıyan, UNESCO listesindeki höyük.	UNESCO-listed mound with traces of the first state structures.
+Darende'de, kayalardan dökülen şelale.	Waterfall over the rocks in Darende.
+Eski Malatya'nın bulunduğu ilçe.	District where old Malatya stood.
+Lidya krallığının başkenti. Gymnasium yapısı ayağa kaldırılmıştır.	Capital of the Lydian kingdom, with a restored gymnasium.
+Şehrin hemen güneyinde, yılkı atlarıyla bilinen millî park.	National park just south of the city, known for wild horses.
+Volkanik arazisi ve Osmanlı evleriyle bilinen ilçe.	Town known for volcanic land and Ottoman houses.
+Kayaya oyulmuş mezarları ve sarnıcıyla bilinen antik kent.	Ancient city known for its rock-cut tombs and cistern.
+Ovaya bakan, avlusu havuzlu medrese.	Madrasa overlooking the plain, with a pool in its courtyard.
+Midyat'ta, 4. yüzyılda kurulan Süryani manastırı.	Syriac monastery in Midyat founded in the 4th century.
+Denizin içindeki kalesi ve plajıyla bilinen belde.	Resort known for its castle in the sea and its beach.
+Anamur'da, deniz kıyısındaki büyük kale.	Large castle on the seashore in Anamur.
+Mut'ta, dağ yamacındaki erken Hristiyanlık yapıları.	Early Christian buildings on a mountainside in Mut.
+15. yüzyılda yapılan kale, içinde Sualtı Arkeoloji Müzesi var.	15th-century castle that houses the Museum of Underwater Archaeology.
+Fethiye'de, yamaca oyulmuş Likya mezarları.	Lycian tombs cut into the hillside in Fethiye.
+Seydikemer'de, içinden buz gibi su geçen dar ve derin kanyon.	Deep, narrow canyon in Seydikemer with ice-cold water running through it.
+1071 Malazgirt Savaşı'nın adını taşıyan ilçe.	Town that gave its name to the Battle of Manzikert in 1071.
+Murat Nehri üzerindeki tarihî köprü.	Historic bridge over the Murat River.
+Şehir merkezindeki tarihî cami.	Historic mosque in the city centre.
+Peribacalarının ortasındaki belde, balon turlarının merkezi.	Town among fairy chimneys, the centre of balloon tours.
+Kapadokya'yı tepeden gösteren kaya kalesi.	Rock castle with a view over Cappadocia.
+Yerin altında kat kat inen eski yerleşim.	Old settlement going down floor by floor underground.
+Dağcıların gözdesi, sivri zirveli millî park.	National park with sharp peaks, a favourite of climbers.
+Kayaya oyulmuş, fresklerle süslü manastır.	Rock-cut monastery decorated with frescoes.
+Eski şehrin tepesindeki kale ve saat kulesi.	Castle and clock tower on the hill of the old town.
+Denize uzanan burun ve üstündeki tarihî kilise.	Cape reaching into the sea, with a historic church on it.
+Şehri ve denizi tepeden gören, teleferikle çıkılan tepe.	Hill reached by cable car with a view over the city and the sea.
+Deniz kıyısında, bugün kültür merkezi olan eski kilise.	Old church on the shore, now a cultural centre.
+Sütunlu yolu ve kalesiyle antik kent.	Ancient city with a colonnaded street and a castle.
+Çukurova'nın en eski yaylalarından biri.	One of the oldest highland pastures of Çukurova.
+Hitit kabartmalarının yerinde sergilendiği açık hava müzesi.	Open-air museum showing Hittite reliefs where they were found.
+1.350 metrede, ormanlar ve kaplıcalarla çevrili yayla.	Highland at 1,350 metres surrounded by forests and hot springs.
+Fırtına Vadisi'ne bakan kale.	Castle overlooking the Fırtına Valley.
+Bulutların üstündeki ahşap evleriyle bilinen yayla.	Highland known for wooden houses above the clouds.
+İstanbul'a yakın, dağların eteğindeki göl.	Lake at the foot of the mountains, close to Istanbul.
+Karasu'da, suyun içinde yükselen subasar orman.	Flooded forest rising out of the water in Karasu.
+Osmanlı evleriyle bilinen sakin ilçe.	Quiet town known for its Ottoman houses.
+Atatürk'ün Samsun'a çıkışını anlatan atlı heykel.	Equestrian statue marking Atatürk's landing in Samsun.
+Mezar odaları bulunan, denize bakan tepe.	Hill with burial chambers, facing the sea.
+Yüzlerce kuş türünün görüldüğü sulak alan.	Wetland where hundreds of bird species are seen.
+Çini süslü eğik minaresiyle bilinen cami.	Mosque known for its leaning, tiled minaret.
+Botan Çayı'nın kıvrılarak geçtiği millî park.	National park where the Botan Stream winds through.
+Türbeleri ve İbrahim Hakkı'nın ışık düzeneğiyle bilinen ilçe.	Town known for its tombs and İbrahim Hakkı's light mechanism.
+Yarımadayı saran, denize bakan surlar.	Walls around the peninsula, facing the sea.
+1999'da kapatılan, bugün gezilebilen eski cezaevi.	Old prison closed in 1999, now open to visitors.
+Karanın içine sokulan, fiyorda benzeyen koy.	Fjord-like bay reaching into the land.
+Taş oymalı kapılarıyla UNESCO listesindeki cami ve hastane.	UNESCO-listed mosque and hospital with carved stone gates.
+1271'den kalan, iki minareli taç kapı.	Monumental gate with two minarets, dating from 1271.
+Gürün'de, dibi görünen turkuaz göl.	Clear turquoise lake in Gürün.
+Yaklaşık 12 bin yıllık anıtsal taşlar, UNESCO listesindedir.	Monumental stones about 12,000 years old, UNESCO-listed.
+Hz. İbrahim anlatısıyla anılan kutsal havuz.	Sacred pool linked to the story of Abraham.
+Kubbeli toprak evleriyle bilinen eski kent.	Old city known for its domed mud-brick houses.
+Dicle kıyısında kurulu tarihî ilçe.	Historic town on the Tigris.
+Nuh'un gemisi anlatısıyla anılan dağ.	Mountain linked to the story of Noah's Ark.
+Marmara kıyısında, bağları ve plajıyla bilinen ilçe.	Town on the Marmara coast known for its vineyards and beach.
+Macar prensi II. Rákóczi'nin yaşadığı ev.	House where the Hungarian prince Francis II Rákóczi lived.
+Mimar Sinan'ın şehir merkezindeki camisi.	Mimar Sinan's mosque in the city centre.
+Sarkıt ve dikitlerle dolu büyük mağara.	Large cave full of stalactites and stalagmites.
+Mavi çinileriyle bilinen Selçuklu medresesi.	Seljuk madrasa known for its blue tiles.
+Şehrin tepesindeki tarihî kule.	Historic tower on the hill above the city.
+Çaykara'da, ormanlı dağların arasındaki göl.	Lake among forested mountains in Çaykara.
+Maçka'da, sarp kayalığa kurulmuş manastır.	Monastery built on a steep cliff in Maçka.
+13. yüzyıldan kalan, freskleriyle ünlü yapı.	13th-century building famous for its frescoes.
+Tunceli ile Ovacık arasında uzanan büyük millî park.	Large national park between Tunceli and Ovacık.
+Keban Baraj Gölü'nün ortasında ada olarak kalan kale.	Castle left as an island in the Keban Dam lake.
+Ovacık'taki gözelerden doğan berrak çay.	Clear stream that rises from springs in Ovacık.
+Cam seyir terası olan uzun kanyon.	Long canyon with a glass viewing terrace.
+Kanyonla çevrili yarımadadaki antik kent.	Ancient city on a peninsula surrounded by a canyon.
+Suyun şekil verdiği, kıvrımlı kaya duvarlı vadi.	Valley with curved rock walls shaped by water.
+Urartuların başkenti Tuşba'nın kaya üstündeki kalesi.	Castle on the rock of Tushpa, capital of the Urartians.
+Van Gölü'nde, 10. yüzyıl kilisesinin bulunduğu ada.	Island in Lake Van with a 10th-century church.
+18 metrelik, kışın donan şelale.	An 18-metre waterfall that freezes in winter.
+Çınar ağacı kesilmesin diye raylar üstünde kaydırılan Atatürk köşkü.	Atatürk's mansion, moved on rails so that a plane tree would not be cut.
+Üvezpınar yakınında, orman içindeki şelale.	Waterfall in the forest near Üvezpınar.
+1958'de ilan edilen, Türkiye'nin ilk millî parkı.	Türkiye's first national park, declared in 1958.
+Sıcak suyu bugün de akan, Roma döneminden kalma hamam.	Roman bath whose hot water still flows today.
+3.350 metre uzunluğunda, gezilebilen damlataş mağarası.	Cave with dripstones, 3,350 metres long and open to visitors.
+Tios antik kentinin bulunduğu sahil beldesi.	Coastal town at the site of the ancient city of Tios.
+Karadeniz Ereğli'de, Herakles söylencesiyle anılan mağaralar.	Caves in Karadeniz Ereğli linked to the legend of Heracles.

@@ -25,7 +25,7 @@ public class KurumPaneli : PanelEkrani
     {
         var ozet = new PanelControl { BorderStyle = BorderStyles.NoBorder };
         ozet.Controls.AddRange([_grafik, new ElementHost { Dock = DockStyle.Top, Height = 216, Child = _kartlar }]);
-        _grafik.Titles.Add(new ChartTitle { Text = "Son 6 ayda gelen talepler", DXFont = new DevExpress.Drawing.DXFont("Segoe UI", 11F) });
+        _grafik.Titles.Add(new ChartTitle { Text = Dil.Cevir("Son 6 ayda gelen talepler"), DXFont = new DevExpress.Drawing.DXFont("Segoe UI", 11F) });
         _ozetSekmesi = Sekme("Özet", ozet);
         _talepSekmesi = Sekme("Talepler", _talepler);
         _ilanSekmesi = Sekme("İlanlarım", _ilanlar);
@@ -60,8 +60,8 @@ public class KurumPaneli : PanelEkrani
         foreach (var (ad, renk, deger) in new (string, Color, Func<(string Ay, int Kiralama, int Satis), int>)[]
                  { ("Kiralama", Tema.Altin, a => a.Kiralama), ("Satın alma", Tema.Renk("Soluk"), a => a.Satis) })
         {
-            var seri = new Series(ad, ViewType.Bar) { ArgumentScaleType = ScaleType.Qualitative, View = new SideBySideBarSeriesView { Color = renk, FillStyle = { FillMode = FillMode.Solid } } };
-            foreach (var ay in ozet.Aylar) seri.Points.Add(new SeriesPoint(ay.Ay, deger(ay)));
+            var seri = new Series(Dil.Cevir(ad), ViewType.Bar) { ArgumentScaleType = ScaleType.Qualitative, View = new SideBySideBarSeriesView { Color = renk, FillStyle = { FillMode = FillMode.Solid } } };
+            foreach (var ay in ozet.Aylar) seri.Points.Add(new SeriesPoint(Dil.Cevir(ay.Ay), deger(ay)));
             _grafik.Series.Add(seri);
         }
         if (_grafik.Diagram is not XYDiagram cizim) return;
@@ -113,7 +113,7 @@ public class KurumBilgileri : AyarBolumu
         _kurum = kurum;
         _unvan.Text = kurum.Unvan;
         _telefon.Text = kurum.Telefon;
-        _sehir.Text = kurum.Sehir;
+        _sehir.EditValue = kurum.Sehir;
         _adres.Text = kurum.Adres;
         _saatler.Text = kurum.CalismaSaatleri;
         _hakkinda.Text = kurum.Hakkinda;
@@ -124,7 +124,7 @@ public class KurumBilgileri : AyarBolumu
     private void Kaydet()
     {
         if (Uygulama.Db.Hesaplar.Getir(_kurum!.Id) is not KurumHesabi kurum) return;
-        (kurum.Unvan, kurum.Telefon, kurum.Sehir) = (_unvan.Text, _telefon.Text, _sehir.Text);
+        (kurum.Unvan, kurum.Telefon, kurum.Sehir) = (_unvan.Text, _telefon.Text, Kutular.Metin(_sehir));
         (kurum.Adres, kurum.CalismaSaatleri, kurum.Hakkinda) = (_adres.Text, _saatler.Text, _hakkinda.Text);
         try
         {

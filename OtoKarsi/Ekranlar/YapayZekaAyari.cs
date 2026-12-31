@@ -55,7 +55,7 @@ public class YapayZekaAyari : AyarBolumu
 
     private void Sil()
     {
-        var cevap = XtraMessageBox.Show(FindForm(), "Anahtar bu bilgisayardan silinsin mi? Yeniden yapıştırana kadar yapay zekâ öneri yapamaz.",
+        var cevap = Kutucuk.Goster(FindForm(), "Anahtar bu bilgisayardan silinsin mi? Yeniden yapıştırana kadar yapay zekâ öneri yapamaz.",
             "Yapay zekâ", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
         if (cevap != DialogResult.Yes) return;
         GizliAyar.Yaz(GizliAyar.GeminiAnahtari, null);

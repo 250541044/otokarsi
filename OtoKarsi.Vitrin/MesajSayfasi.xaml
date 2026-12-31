@@ -33,8 +33,8 @@
                 <TextBlock Text="{Binding Okunmamis}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Siyah}"/>
               </Border>
               <StackPanel>
-                <TextBlock Text="{Binding Ad}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" TextTrimming="CharacterEllipsis"/>
-                <TextBlock Text="{Binding Son}" FontSize="13" Foreground="{DynamicResource Metin3}" TextTrimming="CharacterEllipsis" Margin="0,2,8,0"/>
+                <TextBlock v:VitrinDil.Ozgun="True" Text="{Binding Ad}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock v:VitrinDil.Ozgun="True" Text="{Binding Son}" FontSize="13" Foreground="{DynamicResource Metin3}" TextTrimming="CharacterEllipsis" Margin="0,2,8,0"/>
               </StackPanel>
             </DockPanel>
           </DataTemplate>
@@ -58,7 +58,7 @@
                   <Border CornerRadius="14" Padding="14,9" Margin="0,0,8,8" MaxWidth="520" HorizontalAlignment="Left" Background="{DynamicResource Yuzey3}" x:Name="Balon">
                     <StackPanel>
                       <TextBlock x:Name="Konu" Text="{Binding Konu}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap"/>
-                      <TextBlock x:Name="Yazi" Text="{Binding Metin}" FontSize="14" Foreground="{DynamicResource Metin}" TextWrapping="Wrap"/>
+                      <TextBlock x:Name="Yazi" v:VitrinDil.Ozgun="True" Text="{Binding Metin}" FontSize="14" Foreground="{DynamicResource Metin}" TextWrapping="Wrap"/>
                       <TextBlock x:Name="Saat" Text="{Binding Zaman}" FontSize="11" Foreground="{DynamicResource Soluk}" HorizontalAlignment="Right" Margin="0,3,0,0"/>
                     </StackPanel>
                   </Border>

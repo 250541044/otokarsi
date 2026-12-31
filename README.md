@@ -9,14 +9,18 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Katalog:** 191 modelin bilgileri; ilanı olan modelden ilanlarına geçiş, marka, ülke, kasa, yakıt, fiyat ve teknik değerlere göre arama
 - **Karşılaştır:** en fazla üç aracı tablo ve grafiklerle yan yana gösterme, daha iyi değeri işaretleme ve önceliğe göre "Bence bu" önerisi
 - **Markalar:** 40 markanın sayfası ve modelleri
-- **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer. Herkes şifresini kendisi değiştirebilir, unutana yönetici yeni şifre verir
+- **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer. Kullanıcılar Google hesabıyla da girebilir. Herkes şifresini kendisi değiştirebilir, unutana yönetici yeni şifre verir
 - **İlanlar:** onaylı kurumlar ilan verir; rent a car yalnızca kiralar, galeri satar ve kiralar. Marka ve model listeden seçilir; koltuk, bagaj, tüketim, çekiş, hasar durumu, donanım ve kiralama koşulları yazılabilir. Herkes ilanları tür, marka, model, şehir ve fiyata göre süzebilir
+- **Kiralama ve satın alma:** kullanıcı ilandan tarih seçip kiralama isteği ya da fiyat teklifi gönderir, kurum kabul eder veya reddeder. Dolu günler yeniden kiralanamaz. Programda ödeme alınmaz, ödeme kurumda yapılır
+- **Hesabım:** kullanıcının talepleri, favori ilanları ve kurumlarla mesajları; tamamlanan işlemden sonra puan ve yorum
+- **Panelim:** kurumun özet sayıları ve son 6 ayın grafiği, gelen talepler, ilanları, mesajları, yorumları ve kurum bilgileri; talepleri Excel dosyasına aktarma
 - **Şehrine göre öneri:** 81 ilin canlı hava durumu, yedi günlük tahmini ve son iki yılın iklim verisine göre araç önerisi
 - **Türkiye haritası:** seçilen ilin fotoğraflı önemli yerleri ve iklimine, yollarına göre uygun araç tipi (SUV, sedan, hatchback, station wagon) ile aranacak özellikler
 - **Rent a car haritası:** araç kiralama yerleri sokak haritasında adresi, telefonu ve yol tarifiyle; kayıtlı kurumlar kendi yerini haritada işaretler
 - **otokarşı AI:** bütçe, şehir ve ihtiyaca göre Google Gemini ile araç önerisi. Gemini serbest yazılan isteği şartlara çevirir ("debriyajla uğraşmak istemiyorum" → otomatik vites); renk, vites, yakıt, kasa, marka, yıl, kilometre, güç ve bütçeyi program kayıtlarla denetler ve yalnızca uyan araçlardan seçim yaptırır. Gemini'nin yazdığı neden kayda uymuyorsa gösterilmez
 - **Yönetim:** yönetici için araç ekleme, düzenleme, silme, kurum başvuruları, veritabanı ve yapay zeka ayarları
 - **Ortak veritabanı:** hesaplar ve ilanlar internetteki PostgreSQL veritabanında tutulabilir; internet yoksa program bilgisayardaki kayıtlarla açılır
+- Türkçe ve İngilizce dil seçeneği (menüdeki TR | EN)
 - Gece ve gündüz modu
 
 | Katalog | Karşılaştır |
@@ -31,6 +35,10 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 | --- |
 | ![Rent a car haritası](docs/ekranlar/rent-a-car.png) |
 
+| Kurum paneli | İngilizce ilanlar |
+| --- | --- |
+| ![Kurum paneli](docs/ekranlar/panel.png) | ![İngilizce ilanlar](docs/ekranlar/ingilizce.png) |
+
 | Kullanıcı girişi | Kurumsal giriş |
 | --- | --- |
 | ![Kullanıcı girişi](docs/ekranlar/giris.png) | ![Kurumsal giriş](docs/ekranlar/kurumsal-giris.png) |
@@ -42,7 +50,9 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - [x] Şehrin gerçek hava durumuna göre öneri
 - [x] Türkiye haritası: önemli yerler ve ile uygun araç tipi
 - [x] Haritada araç kiralama yerleri
-- [ ] Türkçe ve İngilizce dil seçeneği
+- [x] Kiralama ve satın alma talepleri, favoriler, mesajlar, puan ve yorum
+- [x] Google ile giriş
+- [x] Türkçe ve İngilizce dil seçeneği
 
 ## Çalıştırma
 
@@ -64,12 +74,15 @@ delete from otokarsi.hesaplar where tur = 'yonetici';
 
 **Yapay zeka önerisi (isteğe bağlı):** [Google AI Studio](https://aistudio.google.com) üzerinde ücretsiz bir Gemini API anahtarı al ve Yönetim → Yapay zekâ sekmesine yapıştır. Anahtar kaydedilmeden önce denenir ve o da şifreli saklanır. Gemini'ye yalnızca yazılan ihtiyaç, bütçe, şehir ve aday araçların bilgileri gider; kurum adı ve telefonu gitmez.
 
+**Google ile giriş (isteğe bağlı):** [Google Cloud Console](https://console.cloud.google.com) üzerinde bir proje aç, Google Auth Platform bölümünde "Desktop app" türünde bir istemci oluştur. Client ID ve Client secret değerlerini programda Yönetim → Google girişi sekmesine yapıştır; şifreli saklanır, depoya yazılmaz. Proje "Testing" durumundayken yalnızca Test users listesine eklenen hesaplar girebilir. Giriş tarayıcıda yapılır (OAuth 2.0, PKCE), program Google şifresini görmez.
+
 ## Teknolojiler
 
 | Alan | Kullanılan |
 | --- | --- |
 | Dil ve platform | C#, .NET 11, Windows Forms |
 | Arayüz | DevExpress WinForms 26.2 (GridControl, TileView, LayoutControl, ChartControl, MapControl); ana sayfa, marka ve harita sayfalarında WPF |
+| Giriş | Google OAuth 2.0 (PKCE), PBKDF2 şifre özeti |
 | Yapay zeka | Google Gemini API (HttpClient ile, JSON şemalı cevap) |
 | Veritabanı | Entity Framework Core 11; ortak kayıtlar PostgreSQL (Supabase), yerel kayıtlar ve ayarlar SQLite |
 
@@ -79,7 +92,9 @@ delete from otokarsi.hesaplar where tur = 'yonetici';
 | --- | --- |
 | `OtoKarsi` | Pencereler ve DevExpress ekranları |
 | `OtoKarsi.Vitrin` | Üst menü, ana sayfa, marka ve harita sayfaları |
-| `OtoKarsi.Veri` | Araç, hesap ve ilan sınıfları, arama ve veritabanı |
+| `OtoKarsi.Veri` | Araç, hesap, ilan, talep ve mesaj sınıfları, arama ve veritabanı |
+
+Dil: yazılar kodda Türkçedir. `OtoKarsi.Veri/Dil.cs`, `Kaynak/ingilizce.tsv` sözlüğüyle ekranda gösterilen yazıyı çevirir; veritabanındaki değerler değişmez.
 
 ## Veritabanı
 
@@ -91,6 +106,12 @@ erDiagram
     araclar ||--o{ ilanlar : "modeli"
     hesaplar ||--o{ ilanlar : "kurumun ilanları"
     ilanlar ||--o| ilan_fotograflari : ""
+    ilanlar |o--o{ talepler : "kiralama ya da satın alma"
+    hesaplar ||--o{ talepler : "kullanıcı ve kurum"
+    talepler ||--o| degerlendirmeler : "puan ve yorum"
+    hesaplar ||--o{ favoriler : ""
+    ilanlar ||--o{ favoriler : ""
+    hesaplar ||--o{ mesajlar : "kullanıcı ve kurum"
     hesaplar {
         string tur "kullanici, kurum, yonetici"
     }

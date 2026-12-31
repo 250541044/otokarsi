@@ -24,7 +24,7 @@ public class GirisForm : HesapFormu
         _uyeOl.Text = _kullaniciGirisi ? "Hesabın yok mu? Üye ol" : "Kurumun kayıtlı değil mi? Kurum hesabı aç";
         _digerGiris.Text = _kullaniciGirisi ? "Kurum veya yönetici misin? Kurumsal girişe geç" : "Kullanıcı girişine dön";
         _unuttum.Text = "Şifremi unuttum";
-        _unuttum.Click += (_, _) => XtraMessageBox.Show(this, UnuttumYazisi, "Şifremi unuttum", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        _unuttum.Click += (_, _) => Kutucuk.Goster(this, UnuttumYazisi, "Şifremi unuttum", MessageBoxButtons.OK, MessageBoxIcon.Information);
         _uyeOl.Click += (_, _) => UyeOl();
         _digerGiris.Click += (_, _) => DigerGiriseGec();
         _google.Click += async (_, _) => await GoogleIleGir();

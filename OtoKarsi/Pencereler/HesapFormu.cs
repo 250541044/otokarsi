@@ -12,7 +12,7 @@ using OtoKarsi.Vitrin;
 namespace OtoKarsi.Pencereler;
 
 /// <summary>Giriş, üyelik ve şifre pencerelerinin ortak yanı: otokarşı görünümü, hesap türü seçimi, alanlar ve hata gösterimi.</summary>
-public abstract class HesapFormu : XtraForm
+public abstract class HesapFormu : OtoForm
 {
     private const int PanelGenisligi = 340, FormGenisligi = 480, AlanYuksekligi = 64;
 
@@ -119,7 +119,7 @@ public abstract class HesapFormu : XtraForm
 
     protected void Hata(Control kutu, string mesaj)
     {
-        _hatalar.SetError(kutu, mesaj);
+        _hatalar.SetError(kutu, Dil.Cevir(mesaj));
         if (_mesaj.Text == " ") _mesaj.Text = mesaj; // düğmenin üstünde ilk hata yazar
     }
 

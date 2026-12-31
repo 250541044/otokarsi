@@ -129,21 +129,21 @@ public class IlanlarEkrani : XtraUserControl
         Uygulama.HesabiTazele();
         if (Uygulama.Hesap is not KurumHesabi kurum)
         {
-            XtraMessageBox.Show(FindForm(), "İlanı yalnızca kurum hesapları verebilir. Çıkış yapıp kurum hesabınla gir.", "İlan ver",
+            Kutucuk.Goster(FindForm(), "İlanı yalnızca kurum hesapları verebilir. Çıkış yapıp kurum hesabınla gir.", "İlan ver",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
         Yenile();
         if (!kurum.IlanVerebilir)
         {
-            XtraMessageBox.Show(FindForm(), "Kurum hesabın henüz onaylanmadı. Yönetici onaylayınca ilan verebilirsin.", "İlan ver",
+            Kutucuk.Goster(FindForm(), "Kurum hesabın henüz onaylanmadı. Yönetici onaylayınca ilan verebilirsin.", "İlan ver",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
         using var form = new IlanForm(new Ilan(), kurum);
         if (form.ShowDialog(FindForm()) != DialogResult.OK) return;
         YeniIlaniGoster();
-        XtraMessageBox.Show(FindForm(), "İlanın yayında. Herkes İlanlar sayfasında görebilir.", "İlan ver", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        Kutucuk.Goster(FindForm(), "İlanın yayında. Herkes İlanlar sayfasında görebilir.", "İlan ver", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     /// <summary>Yalnızca bu modelin ilanlarını listeler.</summary>

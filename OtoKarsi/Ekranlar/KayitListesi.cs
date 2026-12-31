@@ -37,7 +37,7 @@ public abstract class KayitListesi<T> : PanelControl where T : class
             if (g.RowCount > 0) return;
             using var bicim = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
             using var firca = new SolidBrush(Tema.Renk("Metin3"));
-            e.Graphics.DrawString(bosYazisi, e.Appearance.Font, firca, e.Bounds, bicim);
+            e.Graphics.DrawString(Dil.Cevir(bosYazisi), e.Appearance.Font, firca, e.Bounds, bicim);
         };
         g.FocusedRowChanged += (_, _) => DugmeleriYenile();
         g.RowClick += (_, e) => { if (e.Clicks == 2 && Secili is { } kayit) CiftTiklandi(kayit); };
@@ -89,9 +89,9 @@ public abstract class KayitListesi<T> : PanelControl where T : class
     protected void Dene(Action is_)
     {
         try { is_(); }
-        catch (KayitHatasi hata) { XtraMessageBox.Show(FindForm(), hata.Message, "otokarşı", MessageBoxButtons.OK, MessageBoxIcon.Information); }
+        catch (KayitHatasi hata) { Kutucuk.Goster(FindForm(), hata.Message, "otokarşı", MessageBoxButtons.OK, MessageBoxIcon.Information); }
     }
 
     protected bool Sor(string soru, string baslik) =>
-        XtraMessageBox.Show(FindForm(), soru, baslik, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+        Kutucuk.Goster(FindForm(), soru, baslik, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
 }

@@ -69,7 +69,7 @@ public abstract class KartListesi<T> : GridControl where T : class
         if (!e.IsGetData || e.Row is not T kayit) return;
         e.Value = e.Column.FieldName == "Foto"
             ? Foto(kayit, LogicalToDeviceUnits(368), LogicalToDeviceUnits(207))
-            : Yazilar[e.Column.FieldName](kayit);
+            : Dil.Cevir(Yazilar[e.Column.FieldName](kayit));
     }
 
     protected override void OnSizeChanged(EventArgs e)
@@ -89,7 +89,7 @@ public abstract class KartListesi<T> : GridControl where T : class
         _gorunum.OptionsTiles.ColumnCount = sutun;
         _gorunum.OptionsTiles.IndentBetweenItems = Aralik;
         _gorunum.OptionsTiles.ItemSize = new Size(kart, foto + GovdeYuksekligi); // ekran ölçeğini DevExpress kendisi uygular
-        _gorunum.TileHtmlTemplate.Set(Sablon, OrtakStil(kart, foto) + EkStil);
+        _gorunum.TileHtmlTemplate.Set(Dil.SablonCevir(Sablon), OrtakStil(kart, foto) + EkStil);
     }
 
     private void TemaDegisti(object? gonderen, EventArgs e)

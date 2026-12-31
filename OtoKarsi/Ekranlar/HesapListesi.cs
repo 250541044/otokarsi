@@ -19,7 +19,7 @@ public abstract class HesapListesi<T> : KayitListesi<T> where T : Hesap
         if (Secili is not { } hesap) return;
         using var form = new SifreVerForm(hesap);
         if (form.ShowDialog(FindForm()) != DialogResult.OK) return;
-        XtraMessageBox.Show(FindForm(), $"{hesap.GorunenAd} artık yeni şifreyle girebilir. Şifreyi kendisine ilet, girince değiştirebilir.",
+        Kutucuk.Goster(FindForm(), $"{hesap.GorunenAd} artık yeni şifreyle girebilir. Şifreyi kendisine ilet, girince değiştirebilir.",
             "Yeni şifre", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 }

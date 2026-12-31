@@ -37,7 +37,7 @@ public class FotoSecici : PanelControl
     {
         if (Resimler.Yukle(yol) is not { } resim)
         {
-            XtraMessageBox.Show(FindForm(), "Bu dosya resim olarak açılamadı.", "Fotoğraf", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            Kutucuk.Goster(FindForm(), "Bu dosya resim olarak açılamadı.", "Fotoğraf", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
         YeniYol = yol;
@@ -47,7 +47,7 @@ public class FotoSecici : PanelControl
 
     private void DosyaSor()
     {
-        using var pencere = new OpenFileDialog { Title = "Araç fotoğrafı seç", Filter = "Resimler|*.jpg;*.jpeg;*.png" };
+        using var pencere = new OpenFileDialog { Title = Dil.Cevir("Araç fotoğrafı seç"), Filter = Dil.Cevir("Resimler") + "|*.jpg;*.jpeg;*.png" };
         if (pencere.ShowDialog(FindForm()) == DialogResult.OK) Sec(pencere.FileName);
     }
 }

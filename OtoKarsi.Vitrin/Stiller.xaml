@@ -201,6 +201,31 @@
     </Style.Triggers>
   </Style>
 
+  <!-- Menüdeki TR | EN düğmeleri -->
+  <Style x:Key="DilDugme" TargetType="RadioButton" BasedOn="{StaticResource DugmeTemel}">
+    <Setter Property="GroupName" Value="Dil"/>
+    <Setter Property="Width" Value="36"/>
+    <Setter Property="Height" Value="36"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid>
+            <Ellipse Fill="{TemplateBinding Background}"/>
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsChecked" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vurgu}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Siyah}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
   <!-- İnce kaydırma çubuğu -->
   <Style TargetType="ScrollBar">
     <Setter Property="Width" Value="12"/>

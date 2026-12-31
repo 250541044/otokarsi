@@ -8,6 +8,8 @@ namespace OtoKarsi;
 
 public static class Program
 {
+    private static readonly ApplicationContext Baglam = new();
+
     [STAThread]
     private static void Main()
     {
@@ -19,7 +21,19 @@ public static class Program
             e.Handled = true;
         };
         Hazirla(Path.Combine(AppContext.BaseDirectory, "otokarsi-veri.db"));
-        Application.Run(new AnaForm());
+        Baglam.MainForm = new AnaForm();
+        Application.Run(Baglam);
+    }
+
+    /// <summary>Dili değiştirir: pencere aynı yerde, aynı sayfayla yeni dilde yeniden açılır. Giriş ve karşılaştırma korunur.</summary>
+    public static void DiliDegistir(AnaForm eski, bool ingilizce, Vitrin.Sayfa sayfa)
+    {
+        Dil.Ingilizce = ingilizce;
+        Uygulama.Yerel.Ayarlar.Yaz("dil", ingilizce ? "en" : "tr");
+        var yeni = new AnaForm(sayfa) { StartPosition = FormStartPosition.Manual, Bounds = eski.WindowState == FormWindowState.Normal ? eski.Bounds : eski.RestoreBounds, WindowState = eski.WindowState };
+        Baglam.MainForm = yeni;
+        yeni.Show();
+        eski.Dispose();
     }
 
     /// <summary>Dil, yazı tipi, veritabanı ve temayı kurar.</summary>
@@ -34,6 +48,8 @@ public static class Program
         WindowsFormsSettings.AllowRoundedWindowCorners = DevExpress.Utils.DefaultBoolean.True;
 
         Uygulama.Baslat(veritabaniYolu);
+        Dil.Ingilizce = Uygulama.Yerel.Ayarlar.Oku("dil") == "en";
+        Vitrin.VitrinDil.Kur();
         Tema.Uygula(Uygulama.Yerel.Ayarlar.Oku("tema") != "gunduz");
         Uygulama.Onerici = new GeminiOnerici(() => GizliAyar.Oku(GizliAyar.GeminiAnahtari));
         Uygulama.Google = new GoogleGirisi(GizliAyar.GoogleOku, adres => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(adres) { UseShellExecute = true }));
@@ -50,6 +66,6 @@ public static class Program
 
     /// <summary>Hiçbir ekranın yakalamadığı hata programı kapatmasın.</summary>
     private static void HataGoster(Exception hata) =>
-        XtraMessageBox.Show(Form.ActiveForm, hata is KayitHatasi ? hata.Message : $"Beklenmeyen bir sorun oldu: {hata.Message}", "otokarşı",
+        Kutucuk.Goster(Form.ActiveForm, hata is KayitHatasi ? hata.Message : $"Beklenmeyen bir sorun oldu: {hata.Message}", "otokarşı",
             MessageBoxButtons.OK, MessageBoxIcon.Warning);
 }

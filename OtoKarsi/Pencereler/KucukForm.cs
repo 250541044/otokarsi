@@ -6,7 +6,7 @@ using DevExpress.XtraLayout;
 namespace OtoKarsi.Pencereler;
 
 /// <summary>Tek iş yapan küçük pencerelerin ortak yanı: üstte açıklama, ortada alanlar, altta hata yazısı ve iki düğme.</summary>
-public abstract class KucukForm : XtraForm
+public abstract class KucukForm : OtoForm
 {
     private readonly LayoutControl _duzen = new() { Dock = DockStyle.Fill, AllowCustomization = false };
     private readonly LabelControl _hata = new() { AutoSizeMode = LabelAutoSizeMode.None, Text = " " };

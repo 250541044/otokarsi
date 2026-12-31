@@ -7,7 +7,7 @@ using OtoKarsi.Vitrin;
 namespace OtoKarsi.Pencereler;
 
 /// <summary>Üstte sitedeki gibi menü, altında seçilen sayfa.</summary>
-public class AnaForm : XtraForm
+public class AnaForm : OtoForm
 {
     private readonly UstMenu _menu = new();
     private readonly PanelControl _icerik = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
@@ -18,7 +18,7 @@ public class AnaForm : XtraForm
     // Başka bilgisayardan gelen talep ve mesajlar yarım dakikada bir sayılır
     private readonly System.Windows.Forms.Timer _bildirimSaati = new() { Interval = 30_000 };
 
-    public AnaForm()
+    public AnaForm(Sayfa sayfa = Sayfa.Ana)
     {
         SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
@@ -35,6 +35,7 @@ public class AnaForm : XtraForm
 
         _menu.SayfaSecildi += SayfayiAc;
         _menu.TemaSecildi += TemaSec;
+        _menu.DilSecildi += DilSec;
         _menu.GirisTiklandi += GirisCikis;
         _menu.SifreTiklandi += SifreDegistir;
         _menu.BaglantiIstendi += YenidenBaglan;
@@ -52,7 +53,7 @@ public class AnaForm : XtraForm
         Uygulama.VeritabaniDegisti += VeritabaniDegisti;
         _bildirimSaati.Tick += (_, _) => BildirimleriSay();
         _bildirimSaati.Start();
-        AnaSayfayiAc();
+        SayfayiAc(sayfa);
     }
 
     protected override void Dispose(bool disposing)
@@ -190,7 +191,7 @@ public class AnaForm : XtraForm
         }
         _menu.Yenile(_acik);
         if (Uygulama.Hesap is not null)
-            XtraMessageBox.Show(this, "Bu sayfayı yalnızca yöneticiler açabilir.", "Yönetim", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(this, "Bu sayfayı yalnızca yöneticiler açabilir.", "Yönetim", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     private void SayfayiAc(Sayfa sayfa)
@@ -232,7 +233,7 @@ public class AnaForm : XtraForm
     public void KarsilastirmayaEkle(int aracId)
     {
         if (!Uygulama.KarsilastirmaDegistir(aracId))
-            XtraMessageBox.Show(this, $"En fazla {Uygulama.EnFazlaKarsilastirma} araç karşılaştırabilirsin. Önce birini çıkar.",
+            Kutucuk.Goster(this, $"En fazla {Uygulama.EnFazlaKarsilastirma} araç karşılaştırabilirsin. Önce birini çıkar.",
                 "Karşılaştırma dolu", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
@@ -251,12 +252,18 @@ public class AnaForm : XtraForm
         _menu.Yenile(_acik);
     }
 
+    /// <summary>Tıklama bittikten sonra çalışır, çünkü bu pencere kapanıp yenisi açılır.</summary>
+    private void DilSec(bool ingilizce)
+    {
+        if (ingilizce != Dil.Ingilizce) BeginInvoke(() => Program.DiliDegistir(this, ingilizce, _acik));
+    }
+
     /// <summary>Menüdeki "Çevrimdışı" yazısına basılınca ortak veritabanını yeniden dener.</summary>
     private async void YenidenBaglan()
     {
         if (GizliAyar.Oku(GizliAyar.OrtakBaglanti) is not { } baglanti) return;
         try { Uygulama.VeritabaniniDegistir(await Task.Run(() => new OrtakVeritabani(baglanti))); }
-        catch (BaglantiHatasi hata) { XtraMessageBox.Show(this, hata.Message, "Ortak veritabanı", MessageBoxButtons.OK, MessageBoxIcon.Information); }
+        catch (BaglantiHatasi hata) { Kutucuk.Goster(this, hata.Message, "Ortak veritabanı", MessageBoxButtons.OK, MessageBoxIcon.Information); }
     }
 
     private void GirisCikis()
@@ -277,12 +284,12 @@ public class AnaForm : XtraForm
         if (Uygulama.Hesap is not { } hesap) return;
         if (hesap is KullaniciHesabi { GoogleKimlik: not null })
         {
-            XtraMessageBox.Show(this, "Bu hesaba Google ile giriyorsun, ayrı bir şifresi yok.", "Şifre", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(this, "Bu hesaba Google ile giriyorsun, ayrı bir şifresi yok.", "Şifre", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
         using var form = new SifreDegistirForm(hesap);
         if (form.ShowDialog(this) == DialogResult.OK)
-            XtraMessageBox.Show(this, "Şifren değişti. Bundan sonra yeni şifrenle gir.", "Şifre", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(this, "Şifren değişti. Bundan sonra yeni şifrenle gir.", "Şifre", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     private void HesapDegisti()

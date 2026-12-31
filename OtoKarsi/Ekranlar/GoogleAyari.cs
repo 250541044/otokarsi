@@ -56,7 +56,7 @@ public class GoogleAyari : AyarBolumu
 
     private void Sil()
     {
-        var cevap = XtraMessageBox.Show(FindForm(), "Google girişi kapatılsın mı? Google ile girenler, bilgileri yeniden yapıştırana kadar hesaplarına giremez.",
+        var cevap = Kutucuk.Goster(FindForm(), "Google girişi kapatılsın mı? Google ile girenler, bilgileri yeniden yapıştırana kadar hesaplarına giremez.",
             "Google girişi", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
         if (cevap != DialogResult.Yes) return;
         GizliAyar.GoogleYaz(null);

@@ -146,13 +146,13 @@ public class KurumTalepleri : TalepListesi
 
     private void Aktar()
     {
-        using var kaydet = new SaveFileDialog { Filter = "Excel|*.xlsx", FileName = $"talepler-{DateTime.Today:yyyy-MM-dd}.xlsx" };
+        using var kaydet = new SaveFileDialog { Filter = "Excel|*.xlsx", FileName = $"{Dil.Cevir("talepler")}-{DateTime.Today:yyyy-MM-dd}.xlsx" };
         if (kaydet.ShowDialog(FindForm()) != DialogResult.OK) return;
         try
         {
             Gorunum.ExportToXlsx(kaydet.FileName);
-            XtraMessageBox.Show(FindForm(), "Liste kaydedildi.", "Excel'e aktar", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(FindForm(), "Liste kaydedildi.", "Excel'e aktar", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        catch (IOException) { XtraMessageBox.Show(FindForm(), "Dosya yazılamadı. Excel'de açıksa kapatıp yeniden dene.", "Excel'e aktar", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        catch (IOException) { Kutucuk.Goster(FindForm(), "Dosya yazılamadı. Excel'de açıksa kapatıp yeniden dene.", "Excel'e aktar", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
     }
 }

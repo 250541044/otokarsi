@@ -102,9 +102,9 @@ public class GoogleGirisi(Func<GoogleIstemci?> istemci, Action<string> tarayiciA
     {
         var (baslik, yazi) = oldu ? ("Giriş tamam", "Bu sekmeyi kapatıp otokarşı programına dönebilirsin.") : ("Giriş yapılmadı", "Programa dönüp yeniden deneyebilirsin.");
         var sayfa = Encoding.UTF8.GetBytes($"""
-            <!doctype html><html lang="tr"><meta charset="utf-8"><title>otokarşı</title>
+            <!doctype html><html lang="{(Dil.Ingilizce ? "en" : "tr")}"><meta charset="utf-8"><title>otokarşı</title>
             <body style="margin:0;height:100vh;display:grid;place-content:center;text-align:center;background:#0A0A0A;color:#F5F1E8;font-family:'Segoe UI',sans-serif">
-            <h1 style="color:#D4AF37">{baslik}</h1><p>{yazi}</p></body></html>
+            <h1 style="color:#D4AF37">{Dil.Cevir(baslik)}</h1><p>{Dil.Cevir(yazi)}</p></body></html>
             """);
         cevap.ContentType = "text/html; charset=utf-8";
         cevap.ContentLength64 = sayfa.Length;

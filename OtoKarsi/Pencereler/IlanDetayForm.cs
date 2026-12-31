@@ -6,7 +6,7 @@ using OtoKarsi.Vitrin;
 namespace OtoKarsi.Pencereler;
 
 /// <summary>Bir ilanın bütün bilgileri. Müşteri buradan kiralar, satın alır, favoriye ekler ya da yazar; ilanın sahibi düzenler, yayından kaldırır ya da siler.</summary>
-public class IlanDetayForm : XtraForm
+public class IlanDetayForm : OtoForm
 {
     private readonly Ilan _ilan;
     private readonly Arac _arac;
@@ -37,11 +37,11 @@ public class IlanDetayForm : XtraForm
         var bilgi = new HtmlContentControl { Dock = DockStyle.Fill, AllowContentSelection = DefaultBoolean.True };
         bilgi.DataContext = new
         {
-            Marka = arac.Marka.ToUpperInvariant(), arac.Model, Fiyat = ilan.FiyatMetni,
-            Donanim = ilan.Donanim == "" ? "" : $"{ilan.Donanim} paketi", Donanimlar = $"Donanımlar: {(ilan.Donanimlar is { } d ? string.Join(", ", d) : "belirtilmedi")}", Kurum = ilan.Kurum is { } k ? $"{k.Unvan} ({k.KurumTuruAdi})" : "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
-            Puan = puan?.Metin ?? "Henüz yorum yok", Tanitim = string.Join(" · ", new[] { ilan.Kurum?.Adres, ilan.Kurum?.CalismaSaatleri, ilan.Kurum?.Hakkinda }.Where(b => !string.IsNullOrWhiteSpace(b))),
-            Aciklama = ilan.Aciklama == "" ? "Açıklama yazılmamış." : ilan.Aciklama, Tarih = $"İlan tarihi: {ilan.Tarih.ToLocalTime():d MMMM yyyy}",
-            Foto = ilan.FotografNo > 0 ? "Fotoğrafı kurum ekledi." : $"Temsili fotoğraf: {arac.FotografKunyesi}"
+            Marka = arac.Marka.ToUpperInvariant(), arac.Model, Fiyat = Dil.Cevir(ilan.FiyatMetni),
+            Donanim = ilan.Donanim == "" ? "" : Dil.Cevir($"{ilan.Donanim} paketi"), Donanimlar = Dil.Cevir($"Donanımlar: {(ilan.Donanimlar is { } d ? string.Join(", ", d) : "belirtilmedi")}"), Kurum = ilan.Kurum is { } k ? $"{k.Unvan} ({Dil.Cevir(k.KurumTuruAdi)})" : "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
+            Puan = Dil.Cevir(puan?.Metin ?? "Henüz yorum yok"), Tanitim = string.Join(" · ", new[] { ilan.Kurum?.Adres, ilan.Kurum?.CalismaSaatleri, ilan.Kurum?.Hakkinda }.Where(b => !string.IsNullOrWhiteSpace(b))),
+            Aciklama = ilan.Aciklama == "" ? Dil.Cevir("Açıklama yazılmamış.") : ilan.Aciklama, Tarih = Dil.Cevir($"İlan tarihi: {ilan.Tarih.ToLocalTime():d MMMM yyyy}"),
+            Foto = Dil.Cevir(ilan.FotografNo > 0 ? "Fotoğrafı kurum ekledi." : $"Temsili fotoğraf: {arac.FotografKunyesi}")
         };
         bilgi.HtmlTemplate.Set(Sablon(ilan, arac), Stil);
         Controls.AddRange([bilgi, sol, Dugmeler(puan is not null)]);
@@ -102,7 +102,7 @@ public class IlanDetayForm : XtraForm
         {
             using var form = TalepForm.Olustur(_ilan, _arac);
             if (form.ShowDialog(this) != DialogResult.OK) return;
-            XtraMessageBox.Show(this, "Talebin kuruma gitti. Cevabı Hesabım sayfasından takip edebilirsin.", TalepYazisi, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(this, "Talebin kuruma gitti. Cevabı Hesabım sayfasından takip edebilirsin.", TalepYazisi, MessageBoxButtons.OK, MessageBoxIcon.Information);
             DialogResult = DialogResult.OK;
         });
     }
@@ -113,19 +113,19 @@ public class IlanDetayForm : XtraForm
         using var form = new MetinForm($"Mesaj yaz: {_ilan.Kurum?.Unvan}", $"Konu: {_arac.TamAd} · {_ilan.FiyatMetni}", "Gönder", true,
             metin => Uygulama.Db.Mesajlar.Gonder(Uygulama.Hesap!, _ilan.KurumId, metin, $"{_arac.TamAd} · {_ilan.FiyatMetni}"));
         if (form.ShowDialog(this) == DialogResult.OK)
-            XtraMessageBox.Show(this, "Mesajın gitti. Cevap Hesabım sayfasındaki Mesajlar bölümüne gelir.", "Mesaj yaz", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(this, "Mesajın gitti. Cevap Hesabım sayfasındaki Mesajlar bölümüne gelir.", "Mesaj yaz", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     private void YorumlariGoster() => Bildir(() =>
     {
         var yorumlar = Uygulama.Db.Talepler.Yorumlar(_ilan.KurumId).Take(8).Select(y => $"{y.Yildizlar}  {y.Yazan}\n{(y.Yorum == "" ? "Yorum yazmamış." : y.Yorum)}");
-        XtraMessageBox.Show(this, string.Join("\n\n", yorumlar), $"Yorumlar: {_ilan.Kurum?.Unvan}", MessageBoxButtons.OK, MessageBoxIcon.None);
+        Kutucuk.Goster(this, string.Join("\n\n", yorumlar), $"Yorumlar: {_ilan.Kurum?.Unvan}", MessageBoxButtons.OK, MessageBoxIcon.None);
     });
 
     private void Bildir(Action is_)
     {
         try { is_(); }
-        catch (KayitHatasi hata) { XtraMessageBox.Show(this, hata.Message, "İlan", MessageBoxButtons.OK, MessageBoxIcon.Information); }
+        catch (KayitHatasi hata) { Kutucuk.Goster(this, hata.Message, "İlan", MessageBoxButtons.OK, MessageBoxIcon.Information); }
     }
 
     /// <summary>Sayaç ve puan yan bilgidir, okunamazsa ilan yine açılır.</summary>
@@ -143,7 +143,7 @@ public class IlanDetayForm : XtraForm
 
     private void Sil()
     {
-        var cevap = XtraMessageBox.Show(this, "Bu ilan silinsin mi? Bu işlem geri alınamaz.", "İlanı sil",
+        var cevap = Kutucuk.Goster(this, "Bu ilan silinsin mi? Bu işlem geri alınamaz.", "İlanı sil",
             MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
         if (cevap == DialogResult.Yes) Dene(() => Uygulama.Db.Ilanlar.Sil(_ilan.Id, Uygulama.Hesap!));
     }
@@ -158,7 +158,7 @@ public class IlanDetayForm : XtraForm
         }
         catch (KayitHatasi hata)
         {
-            XtraMessageBox.Show(this, hata.Message, "İlan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            Kutucuk.Goster(this, hata.Message, "İlan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return false;
         }
     }
@@ -172,7 +172,7 @@ public class IlanDetayForm : XtraForm
             ilan.Beygir is { } b ? ("Güç", $"{b:N0} hp") : ("Güç (örnek)", $"{arac.Beygir:N0} hp"), .. ilan.Ayrintilar()
         ];
         return string.Concat(bilgiler.Chunk(2).Select(c => "<div class='satir'>" + string.Concat(c.Select(x =>
-            $"<div class='etiket'>{x.Ad}</div><div class='{(x.Deger is null ? "deger yok" : "deger")}'>{x.Deger ?? "Belirtilmedi"}</div>")) + "</div>"));
+            $"<div class='etiket'>{Dil.Cevir(x.Ad)}</div><div class='{(x.Deger is null ? "deger yok" : "deger")}'>{Dil.Cevir(x.Deger ?? "Belirtilmedi")}</div>")) + "</div>"));
     }
 
     private static string Sablon(Ilan ilan, Arac arac) => $$$"""

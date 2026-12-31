@@ -53,7 +53,7 @@ public class KayitForm : HesapFormu
         if (HataVar) return null;
 
         Hesap hesap = _kurum
-            ? new KurumHesabi { KurumTuru = (KurumTuru)_kurumTuru.SelectedIndex, Unvan = _unvan.Text.Trim(), Telefon = _telefon.Text.Trim(), Sehir = _sehir.Text }
+            ? new KurumHesabi { KurumTuru = (KurumTuru)_kurumTuru.SelectedIndex, Unvan = _unvan.Text.Trim(), Telefon = _telefon.Text.Trim(), Sehir = Kutular.Metin(_sehir) }
             : new KullaniciHesabi { AdSoyad = _adSoyad.Text.Trim() };
         hesap.GirisBilgisiVer(_ad.Text, _sifre.Text);
         Uygulama.Db.Hesaplar.Ekle(hesap);

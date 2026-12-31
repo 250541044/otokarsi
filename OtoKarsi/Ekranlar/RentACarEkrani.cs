@@ -310,7 +310,7 @@ public class RentACarEkrani : XtraUserControl
         try { Uygulama.Db.Hesaplar.KonumKaydet(kurum.Id, yer); }
         catch (KayitHatasi hata)
         {
-            XtraMessageBox.Show(FindForm(), hata.Message, "Yerimi işaretle", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(FindForm(), hata.Message, "Yerimi işaretle", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
         Uygulama.HesabiTazele();
@@ -319,7 +319,7 @@ public class RentACarEkrani : XtraUserControl
         _il.SelectedIndex = 0;
         Listele(false);
         _liste.Sec(_gorunen.FirstOrDefault(y => y.KurumId == kurum.Id));
-        XtraMessageBox.Show(FindForm(), Uygulama.Hesap is KurumHesabi { Onayli: true } ? "Yerin kaydedildi. Artık herkes haritada görebilir."
+        Kutucuk.Goster(FindForm(), Uygulama.Hesap is KurumHesabi { Onayli: true } ? "Yerin kaydedildi. Artık herkes haritada görebilir."
             : "Yerin kaydedildi. Yönetici kurumunu onaylayınca haritada görünecek.", "Yerimi işaretle", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
@@ -368,7 +368,7 @@ public class RentACarEkrani : XtraUserControl
         try { Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true }); }
         catch (System.ComponentModel.Win32Exception)
         {
-            XtraMessageBox.Show(FindForm(), "Tarayıcı açılamadı.", "Rent a car", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(FindForm(), "Tarayıcı açılamadı.", "Rent a car", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 

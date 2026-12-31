@@ -289,12 +289,12 @@ public class KarsilastirmaEkrani : XtraUserControl
         foreach (var bolum in gosterilecek.GroupBy(o => o.Bolum))
         {
             _bolumSatirlari.Add(veri.Rows.Count);
-            veri.Rows.Add(bolum.Key);
+            veri.Rows.Add(Dil.Cevir(bolum.Key));
             foreach (var o in bolum)
             {
                 var iyiler = EnIyiler(o, araclar);
                 foreach (var i in iyiler) _enIyiler.Add((veri.Rows.Count, $"A{i}"));
-                veri.Rows.Add([o.Ad, .. araclar.Select((a, i) => (iyiler.Contains(i) ? "▲ " : "") + o.Metin(a))]);
+                veri.Rows.Add([Dil.Cevir(o.Ad), .. araclar.Select((a, i) => (iyiler.Contains(i) ? "▲ " : "") + Dil.Cevir(o.Metin(a)))]);
             }
         }
 
@@ -325,7 +325,7 @@ public class KarsilastirmaEkrani : XtraUserControl
         void Ciz(ChartControl grafik, string baslik, Func<Arac, double> deger, string bicim)
         {
             grafik.BackColor = Tema.Renk("Zemin");
-            grafik.Titles[0].Text = baslik;
+            grafik.Titles[0].Text = Dil.Cevir(baslik);
             grafik.Series.Clear();
             var seri = new Series(baslik, ViewType.Bar) { LabelsVisibility = DefaultBoolean.True };
             seri.Label.TextPattern = bicim;

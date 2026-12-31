@@ -88,12 +88,12 @@ public class AracSutunu : XtraUserControl
         _kart.DataContext = _arac is null ? null : new
         {
             Foto = Resimler.Kucuk(_arac, LogicalToDeviceUnits(genislik), LogicalToDeviceUnits(fotoYuksekligi)),
-            Kunye = _arac.FotografKunyesi == "" ? "Fotoğraf yok" : $"Foto: {_arac.FotografKunyesi}",
+            Kunye = Dil.Cevir(_arac.FotografKunyesi == "" ? "Fotoğraf yok" : $"Foto: {_arac.FotografKunyesi}"),
             Marka = _arac.Marka.ToUpperInvariant(),
             _arac.Model,
             Fiyat = $"₺ {_arac.Fiyat:N0}"
         };
-        _kart.HtmlTemplate.Set(_arac is null ? BosSablon : Sablon, Stil(genislik, fotoYuksekligi));
+        _kart.HtmlTemplate.Set(Dil.SablonCevir(_arac is null ? BosSablon : Sablon), Stil(genislik, fotoYuksekligi));
     }
 
     // Çerçeve kalınlığı ölçüye eklendiği için kutular o kadar küçük tutulur, yoksa sağ ve alt çizgi kesilir

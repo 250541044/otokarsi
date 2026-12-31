@@ -8,7 +8,7 @@ using OtoKarsi.Ekranlar;
 namespace OtoKarsi.Pencereler;
 
 /// <summary>Yeni araç ekleme ve var olan aracı düzenleme penceresi.</summary>
-public class AracDuzenleForm : XtraForm
+public class AracDuzenleForm : OtoForm
 {
     private readonly Arac _arac;
     private readonly ComboBoxEdit _marka = new(), _ulke = new(), _kasa = new();
@@ -36,7 +36,7 @@ public class AracDuzenleForm : XtraForm
         _ulke.Properties.Items.AddRange(d.Ulkeler());
         _kasa.Properties.Items.AddRange(d.Kasalar());
         _yakit.Properties.SelectAllItemVisible = false;
-        foreach (var y in d.Yakitlar()) _yakit.Properties.Items.Add(y);
+        foreach (var y in d.Yakitlar()) _yakit.Properties.Items.Add(new CheckedListBoxItem(y, Dil.Cevir(y)));
         // Bilinen bir marka seçilince ülkesi kendiliğinden gelsin
         _marka.SelectedIndexChanged += (_, _) =>
         {
@@ -136,7 +136,7 @@ public class AracDuzenleForm : XtraForm
         }
         catch (Exception hata) when (hata is KayitHatasi or IOException or UnauthorizedAccessException or System.Data.Common.DbException or Microsoft.EntityFrameworkCore.DbUpdateException)
         {
-            XtraMessageBox.Show(this, $"Araç kaydedilemedi: {hata.Message}", "Kaydetme hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            Kutucuk.Goster(this, $"Araç kaydedilemedi: {hata.Message}", "Kaydetme hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
             Uygulama.AraclariYenile(); // kaydedilemeyen değerler listede görünmesin
             return;
         }
@@ -145,6 +145,6 @@ public class AracDuzenleForm : XtraForm
 
     private void Zorunlu(Control kutu, bool dogru, string mesaj)
     {
-        if (!dogru) _hatalar.SetError(kutu, mesaj);
+        if (!dogru) _hatalar.SetError(kutu, Dil.Cevir(mesaj));
     }
 }

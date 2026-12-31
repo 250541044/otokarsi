@@ -10,6 +10,8 @@ public partial class UstMenu : UserControl
 {
     public event Action<Sayfa>? SayfaSecildi;
     public event Action<bool>? TemaSecildi;
+    /// <summary>True: İngilizce.</summary>
+    public event Action<bool>? DilSecildi;
     public event Action? GirisTiklandi;
     public event Action? SifreTiklandi;
     public event Action? BaglantiIstendi;
@@ -40,12 +42,14 @@ public partial class UstMenu : UserControl
         Karsilastirma.Content = sayi == 0 ? "Karşılaştır" : $"Karşılaştır ({sayi})";
         Gece.IsChecked = Renkler.Gece;
         Gunduz.IsChecked = !Renkler.Gece;
+        Ingilizce.IsChecked = Dil.Ingilizce;
+        Turkce.IsChecked = !Dil.Ingilizce;
         Giris.Content = Uygulama.Hesap is null ? "Giriş yap" : "Çıkış yap";
         HesapAdi.Text = Uygulama.Hesap?.GorunenAd ?? "";
-        HesapDugmesi.Visibility = Uygulama.Hesap is null ? Visibility.Collapsed : Visibility.Visible;
         Cevrimdisi.Visibility = !Uygulama.Db.Ortak && OrtakBekleniyor() ? Visibility.Visible : Visibility.Collapsed;
         // Kullanıcı ve kurum hesapları yönetim sayfasını görmez
         Yonetim.Visibility = Uygulama.Hesap is null or { AraclariYonetebilir: true } ? Visibility.Visible : Visibility.Collapsed;
+        Sigdir();
     }
 
     /// <summary>Bekleyen talep, yeni cevap ve okunmamış mesaj sayısı.</summary>
@@ -61,6 +65,7 @@ public partial class UstMenu : UserControl
     private void Logo_Click(object gonderen, RoutedEventArgs e) => SayfaSecildi?.Invoke(Sayfa.Ana);
     private void Sayfa_Click(object gonderen, RoutedEventArgs e) => SayfaSecildi?.Invoke(Enum.Parse<Sayfa>(((RadioButton)gonderen).Name));
     private void Tema_Click(object gonderen, RoutedEventArgs e) => TemaSecildi?.Invoke(gonderen == Gece);
+    private void Dil_Click(object gonderen, RoutedEventArgs e) => DilSecildi?.Invoke(gonderen == Ingilizce);
     private void Cevrimdisi_Click(object gonderen, RoutedEventArgs e) => BaglantiIstendi?.Invoke();
     private void Sifre_Click(object gonderen, RoutedEventArgs e) => SifreTiklandi?.Invoke();
     private void Giris_Click(object gonderen, RoutedEventArgs e) => GirisTiklandi?.Invoke();
@@ -72,8 +77,12 @@ public partial class UstMenu : UserControl
         Logo.Margin = new Thickness(0, 0, dar ? 22 : 40, 0);
         foreach (var dugme in new[] { Arama, Ilanlar, Markalar, Karsilastirma, Turkiye, RentACar, Yonetim, Panel }) dugme.Margin = new Thickness(0, 0, dar ? 14 : 30, 0);
         Tema.Margin = new Thickness(0, 0, dar ? 14 : 28, 0);
+        DilSecimi.Margin = new Thickness(0, 0, dar ? 8 : 14, 0);
         HesapDugmesi.Margin = Cevrimdisi.Margin = new Thickness(0, 0, dar ? 12 : 18, 0);
         HesapAdi.MaxWidth = dar ? 100 : 180;
+        foreach (var secim in new[] { Gunduz, Gece, Turkce, Ingilizce }) secim.Visibility = dar && secim.IsChecked == true ? Visibility.Collapsed : Visibility.Visible; // darda yalnızca geçilecek seçenek görünür
+        // Darda "Çevrimdışı" yazısı hesap adının yerini alır, ikisi birden sığmaz
+        HesapDugmesi.Visibility = Uygulama.Hesap is null || (dar && Cevrimdisi.Visibility == Visibility.Visible) ? Visibility.Collapsed : Visibility.Visible;
         CevrimdisiYazisi.Text = dar ? "Çevrimdışı" : "Çevrimdışı · yeniden dene";
     }
 }

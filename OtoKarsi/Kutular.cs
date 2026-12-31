@@ -36,13 +36,14 @@ public static class Kutular
     {
         kutu.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
         kutu.Properties.DropDownRows = satir;
+        Ceviri.Secenekler(kutu.Properties); // değer verilmeden önce bağlanır, yoksa ilk yazı Türkçe kalır
         Doldur(kutu, secenekler);
     }
 
     /// <summary>Seçenekleri yeniler. Eski seçim hâlâ varsa korunur, yoksa ilk seçeneğe döner.</summary>
     public static void Doldur(ComboBoxEdit kutu, IEnumerable<string> secenekler)
     {
-        var eski = kutu.Text;
+        var eski = Metin(kutu);
         kutu.Properties.Items.Clear();
         kutu.Properties.Items.AddRange(secenekler.ToArray());
         var yer = kutu.Properties.Items.IndexOf(eski);
@@ -64,5 +65,8 @@ public static class Kutular
     }
 
     /// <summary>İlk seçenek "hepsi" demektir, o zaman null döner.</summary>
-    public static string? Secim(ComboBoxEdit kutu) => kutu.SelectedIndex <= 0 ? null : kutu.Text;
+    public static string? Secim(ComboBoxEdit kutu) => kutu.SelectedIndex <= 0 ? null : Metin(kutu);
+
+    /// <summary>Seçili değer. Text özelliği seçili dildeki yazıyı verir, bu yüzden kayıtta kullanılmaz.</summary>
+    public static string Metin(ComboBoxEdit kutu) => kutu.EditValue as string ?? "";
 }

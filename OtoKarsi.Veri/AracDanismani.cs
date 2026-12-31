@@ -60,7 +60,8 @@ public static class AracDanismani
         var yapayZeka = secilen.Count > 0;
         if (!yapayZeka) // cevap gelmedi ya da hiçbirini seçmedi: önce ilanlar, sonra bütçeye en yakın modeller
             secilen = adaylar.OrderBy(a => a.Ilan is null).ThenByDescending(a => a.Ilan is null ? a.Arac.Fiyat : 0).Take(EnCokOneri).Select(a => new Onerilen(a, "")).ToList();
-        secilen = secilen.Select(o => denetim.Uygun(o.Neden, o.Aday, istek) ? o : o with { Neden = NedenDenetimi.Yaz(o.Aday, istek) }).ToList();
+        // Denetim Türkçe yazıyı okuyabildiği için İngilizcede nedeni her zaman program yazar
+        secilen = secilen.Select(o => !Dil.Ingilizce && denetim.Uygun(o.Neden, o.Aday, istek) ? o : o with { Neden = NedenDenetimi.Yaz(o.Aday, istek) }).ToList();
         return new OneriSonucu(OzetYaz(istek, sartlar, uyum, adaylar, secilen, cevapYok), secilen, yapayZeka);
     }
 

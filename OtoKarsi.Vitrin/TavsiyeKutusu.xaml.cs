@@ -66,8 +66,8 @@ public partial class TavsiyeKutusu : UserControl
         {
             var satir = new TextBlock { FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) };
             satir.SetResourceReference(TextBlock.ForegroundProperty, "Metin3");
-            satir.Inlines.Add(new Run(arac.TamAd) { FontWeight = FontWeights.SemiBold });
-            satir.Inlines.Add(new Run(yon is null ? ": bu listede öne geçtiği bir yön yok." : $": önceliğin \"{yon}\" ise buna bak. {neden}."));
+            satir.Inlines.Add(new Run { Text = arac.TamAd, FontWeight = FontWeights.SemiBold });
+            satir.Inlines.Add(new Run { Text = yon is null ? ": bu listede öne geçtiği bir yön yok." : $": önceliğin \"{yon}\" ise buna bak. {neden}." });
             Digerleri.Children.Add(satir);
         }
         Degisti?.Invoke();

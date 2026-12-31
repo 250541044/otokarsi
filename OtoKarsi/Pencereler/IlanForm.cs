@@ -11,7 +11,7 @@ using OtoKarsi.Ekranlar;
 namespace OtoKarsi.Pencereler;
 
 /// <summary>Kurumun yeni ilan verdiği ya da ilanını değiştirdiği pencere. Marka ve model listeden seçilir.</summary>
-public class IlanForm : XtraForm
+public class IlanForm : OtoForm
 {
     private const string Belirtilmedi = "Belirtilmedi", Sinirsiz = "Sınırsız";
     private static readonly int[] KmSinirlari = [100, 150, 200, 250, 300, 400, 500, 750, 1000];
@@ -110,7 +110,7 @@ public class IlanForm : XtraForm
         Kutular.Liste(_hasar, [Belirtilmedi, .. Ilan.HasarDurumlari]);
         Kutular.Liste(_gunlukKm, [Belirtilmedi, Sinirsiz, .. KmSinirlari.Select(k => $"{k} km")]);
         var d = _donanimlar.Properties;
-        d.Items.AddRange(Ilan.DonanimSecenekleri.Select(s => new CheckedListBoxItem(s)).ToArray());
+        d.Items.AddRange(Ilan.DonanimSecenekleri.Select(s => new CheckedListBoxItem(s, Dil.Cevir(s))).ToArray());
         d.SeparatorChar = ',';
         d.SelectAllItemVisible = false;
         d.DropDownRows = Ilan.DonanimSecenekleri.Count;
@@ -162,7 +162,7 @@ public class IlanForm : XtraForm
     private void Doldur()
     {
         _tur.EditValueChanged += (_, _) => KosullariGoster();
-        _yakit.SelectedIndexChanged += (_, _) => _tuketimSatiri.Text = _yakit.Text == "Elektrikli" ? "Tüketim (kWh/100 km)" : "Tüketim (litre/100 km)";
+        _yakit.SelectedIndexChanged += (_, _) => _tuketimSatiri.Text = Kutular.Metin(_yakit) == "Elektrikli" ? "Tüketim (kWh/100 km)" : "Tüketim (litre/100 km)";
         _tur.EditValue = _kurum.IlanTurleri.Contains(_ilan.Tur) ? _ilan.Tur : _kurum.IlanTurleri[0];
         _model.EditValue = _ilan.AracId == 0 ? null : _ilan.AracId;
         _donanim.Text = _ilan.Donanim;
@@ -221,11 +221,11 @@ public class IlanForm : XtraForm
         var yeni = new Ilan
         {
             Id = _ilan.Id, Yayinda = _ilan.Yayinda, Tur = (IlanTuru)_tur.EditValue, AracId = SeciliArac?.Id ?? 0,
-            Donanim = _donanim.Text.Trim(), Yakit = _yakit.Text, Vites = (Vites)Math.Max(0, _vites.SelectedIndex), Yil = (int)_yil.Value,
-            Kilometre = (int)_kilometre.Value, Renk = _renk.Text, Fiyat = _fiyat.Value, Sehir = _sehir.Text, Aciklama = _aciklama.Text.Trim(),
+            Donanim = _donanim.Text.Trim(), Yakit = Kutular.Metin(_yakit), Vites = (Vites)Math.Max(0, _vites.SelectedIndex), Yil = (int)_yil.Value,
+            Kilometre = (int)_kilometre.Value, Renk = Kutular.Metin(_renk), Fiyat = _fiyat.Value, Sehir = Kutular.Metin(_sehir), Aciklama = _aciklama.Text.Trim(),
             Koltuk = (int?)Kutular.Deger(_koltuk), Bagaj = (int?)Kutular.Deger(_bagaj), Tuketim = (double?)Kutular.Deger(_tuketim), Beygir = (int?)Kutular.Deger(_beygir),
             Cekis = Kutular.Secim(_cekis), Hasar = Kutular.Secim(_hasar),
-            Donanimlar = _donanimlar.Text.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+            Donanimlar = (_donanimlar.EditValue?.ToString() ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
         };
         if (kiralik) // satılığa çevrilen ilanda gizli kalan koşullar denetlenmez
         {
@@ -235,7 +235,7 @@ public class IlanForm : XtraForm
             yeni.EnAzEhliyetYili = (int?)Kutular.Deger(_ehliyet);
         }
         _hatalar.ClearErrors();
-        foreach (var (alan, mesaj) in yeni.Hatalar()) _hatalar.SetError(_alanlar[alan], mesaj);
+        foreach (var (alan, mesaj) in yeni.Hatalar()) _hatalar.SetError(_alanlar[alan], Dil.Cevir(mesaj));
         if (_hatalar.HasErrors) return;
 
         try
@@ -245,7 +245,7 @@ public class IlanForm : XtraForm
         }
         catch (Exception hata) when (hata is KayitHatasi or IOException or UnauthorizedAccessException or DbException or DbUpdateException)
         {
-            XtraMessageBox.Show(this, hata is KayitHatasi ? hata.Message : $"İlan kaydedilemedi: {hata.Message}", "İlan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            Kutucuk.Goster(this, hata is KayitHatasi ? hata.Message : $"İlan kaydedilemedi: {hata.Message}", "İlan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 }

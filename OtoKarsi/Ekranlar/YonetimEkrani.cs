@@ -110,13 +110,13 @@ public class YonetimEkrani : XtraUserControl
     private void SeciliyiSil()
     {
         if (_tablo.Secili is not { } arac) return;
-        var cevap = XtraMessageBox.Show(FindForm(), $"{arac.TamAd} silinsin mi? Bu işlem geri alınamaz.", "Aracı sil",
+        var cevap = Kutucuk.Goster(FindForm(), $"{arac.TamAd} silinsin mi? Bu işlem geri alınamaz.", "Aracı sil",
             MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
         if (cevap != DialogResult.Yes) return;
         try { Uygulama.Db.Araclar.Sil(arac.Id); }
         catch (KayitHatasi hata)
         {
-            XtraMessageBox.Show(FindForm(), hata.Message, "Aracı sil", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(FindForm(), hata.Message, "Aracı sil", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
         Uygulama.AraclariYenile();

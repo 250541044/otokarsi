@@ -67,7 +67,7 @@ public class CipKutusu : HtmlContentControl
         {
             var c = _cipler[i];
             var bayrak = c.Bayrak == "" ? "" : $"<img class='bayrak' src='{c.Bayrak}'/>";
-            html.Append($"<div id='c{i}' class='cip{(_secili.Contains(c.Deger) ? " secili" : "")}'>{bayrak}<div>{WebUtility.HtmlEncode(c.Yazi)}</div><div class='sayi'>{c.Sayi}</div></div>");
+            html.Append($"<div id='c{i}' class='cip{(_secili.Contains(c.Deger) ? " secili" : "")}'>{bayrak}<div>{WebUtility.HtmlEncode(Dil.Cevir(c.Yazi))}</div><div class='sayi'>{c.Sayi}</div></div>");
         }
         html.Append("</div>");
         HtmlTemplate.Set(html.ToString(), $$"""

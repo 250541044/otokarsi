@@ -49,7 +49,7 @@ public class VeritabaniAyari : AyarBolumu
             _adres.Text = _sifre.Text = "";
             var form = FindForm();
             Uygulama.VeritabaniniDegistir(ortak); // hesaplar değiştiği için çıkış yapılır ve bu sayfa kapanır
-            XtraMessageBox.Show(form, "Ortak veritabanına bağlandın. Hesaplar artık orada tutuluyor, bu yüzden yeniden giriş yapman gerekir.",
+            Kutucuk.Goster(form, "Ortak veritabanına bağlandın. Hesaplar artık orada tutuluyor, bu yüzden yeniden giriş yapman gerekir.",
                 "Veritabanı", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (KayitHatasi hata) { Bildir(hata.Message, true); }
@@ -63,7 +63,7 @@ public class VeritabaniAyari : AyarBolumu
 
     private void YereleDon()
     {
-        var cevap = XtraMessageBox.Show(FindForm(), "Bu bilgisayar ortak veritabanından ayrılsın mı? Ortak kayıtlar silinmez, istediğinde yeniden bağlanabilirsin.",
+        var cevap = Kutucuk.Goster(FindForm(), "Bu bilgisayar ortak veritabanından ayrılsın mı? Ortak kayıtlar silinmez, istediğinde yeniden bağlanabilirsin.",
             "Veritabanı", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
         if (cevap != DialogResult.Yes) return;
         GizliAyar.Yaz(GizliAyar.OrtakBaglanti, null);
