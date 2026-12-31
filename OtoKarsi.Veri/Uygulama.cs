@@ -17,6 +17,7 @@ public static class Uygulama
     /// <summary>Modellerin yayındaki ilan sayıları, katalogda gösterilir.</summary>
     public static IReadOnlyDictionary<int, int> IlanSayilari { get; set; } = new Dictionary<int, int>();
     public static IAracOnerici Onerici { get; set; } = new GeminiOnerici(() => null);
+    public static GoogleGirisi Google { get; set; } = new(() => null, _ => { });
     public static IKiralamaYerleri KiralamaYerleri { get; set; } = new OsmYerleri(() => Yerel.Ayarlar);
     public static IHavaDurumu HavaDurumu { get; set; } = new OpenMeteo();
 

@@ -8,10 +8,13 @@ public class GirisForm : HesapFormu
 {
     private readonly TextEdit _ad = new(), _sifre = SifreKutusu();
     private readonly HyperlinkLabelControl _uyeOl = Baglanti(), _digerGiris = Baglanti(), _unuttum = Baglanti();
+    private readonly SimpleButton _google = new() { Text = GoogleYazisi };
+    private readonly CancellationTokenSource _googleIptal = new();
     private readonly LayoutControlItem[] _alanlar;
     private readonly bool _kullaniciGirisi;
     private LayoutControlItem? _uyeOlSatiri, _unuttumSatiri;
     private bool _ilkYonetici;
+    private const string GoogleYazisi = "Google ile devam et";
 
     public GirisForm(HesapTuru tur = HesapTuru.Kullanici)
         : base(tur == HesapTuru.Kullanici ? "Giriş yap" : "Kurumsal giriş", "Giriş yap", tur == HesapTuru.Kullanici ? [] : [HesapTuru.Kurum, HesapTuru.Yonetici])
@@ -24,7 +27,8 @@ public class GirisForm : HesapFormu
         _unuttum.Click += (_, _) => XtraMessageBox.Show(this, UnuttumYazisi, "Şifremi unuttum", MessageBoxButtons.OK, MessageBoxIcon.Information);
         _uyeOl.Click += (_, _) => UyeOl();
         _digerGiris.Click += (_, _) => DigerGiriseGec();
-        Bitir(tur, 2, _kullaniciGirisi ? 126 : 184);
+        _google.Click += async (_, _) => await GoogleIleGir();
+        Bitir(tur, _kullaniciGirisi ? 3 : 2, _kullaniciGirisi ? 126 : 184);
     }
 
     /// <summary>Giriş penceresini açar; kullanıcı ve kurumsal giriş arasında geçilirse ötekini gösterir. Giriş yapılırsa true döner.</summary>
@@ -41,9 +45,47 @@ public class GirisForm : HesapFormu
 
     protected override void AltSatirlar()
     {
+        if (_kullaniciGirisi)
+        {
+            var google = Satir(_google);
+            google.SizeConstraintsType = SizeConstraintsType.Custom;
+            google.MinSize = new Size(60, 48);
+            google.MaxSize = new Size(0, 48);
+        }
         _unuttumSatiri = Satir(_unuttum);
         _uyeOlSatiri = Satir(_uyeOl);
         Satir(_digerGiris);
+    }
+
+    /// <summary>Kişi tarayıcısında Google'a girer. Pencere kapanırsa bekleme biter.</summary>
+    private async Task GoogleIleGir()
+    {
+        HatalariTemizle();
+        _google.Enabled = false;
+        _google.Text = "Tarayıcıda Google hesabını seç...";
+        try
+        {
+            var kisi = await Uygulama.Google.GirisYap(_googleIptal.Token);
+            if (IsDisposed) return;
+            Activate();
+            Tamamla(Uygulama.Db.Hesaplar.GoogleIleGir(kisi.Kimlik, kisi.Ad));
+        }
+        catch (OperationCanceledException) { }
+        catch (KayitHatasi hata) { if (!IsDisposed) Bilgi(hata.Message); }
+        finally
+        {
+            if (!IsDisposed)
+            {
+                _google.Enabled = true;
+                _google.Text = GoogleYazisi;
+            }
+        }
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        _googleIptal.Cancel();
+        base.OnFormClosed(e);
     }
 
     protected override void TurDegisti()

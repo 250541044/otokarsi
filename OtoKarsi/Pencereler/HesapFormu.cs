@@ -123,6 +123,9 @@ public abstract class HesapFormu : XtraForm
         if (_mesaj.Text == " ") _mesaj.Text = mesaj; // düğmenin üstünde ilk hata yazar
     }
 
+    /// <summary>Düğmenin üstündeki satıra yazar. Boş metin satırı temizler.</summary>
+    protected void Bilgi(string metin) => _mesaj.Text = metin == "" ? " " : metin;
+
     /// <summary>İşlem bitince çağrılır: hesap giriş yapmış olur ve pencere kapanır.</summary>
     protected virtual void Tamamla(Hesap hesap)
     {

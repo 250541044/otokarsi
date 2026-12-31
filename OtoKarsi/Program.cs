@@ -36,6 +36,7 @@ public static class Program
         Uygulama.Baslat(veritabaniYolu);
         Tema.Uygula(Uygulama.Yerel.Ayarlar.Oku("tema") != "gunduz");
         Uygulama.Onerici = new GeminiOnerici(() => GizliAyar.Oku(GizliAyar.GeminiAnahtari));
+        Uygulama.Google = new GoogleGirisi(GizliAyar.GoogleOku, adres => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(adres) { UseShellExecute = true }));
         OrtagaBaglan();
     }
 

@@ -5,7 +5,7 @@ using OtoKarsi.Pencereler;
 
 namespace OtoKarsi.Ekranlar;
 
-/// <summary>Araç listesi, kurum başvuruları, kullanıcılar, veritabanı bağlantısı ve yapay zekâ anahtarı. Yalnızca yönetici görür.</summary>
+/// <summary>Araç listesi, kurum başvuruları, kullanıcılar, veritabanı bağlantısı, yapay zekâ ve Google girişi ayarları. Yalnızca yönetici görür.</summary>
 public class YonetimEkrani : XtraUserControl
 {
     private readonly PanelControl _icerik = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyles.NoBorder };
@@ -15,7 +15,8 @@ public class YonetimEkrani : XtraUserControl
     private readonly AracTablosu _tablo = new() { Dock = DockStyle.Fill };
     private readonly KurumListesi _kurumlar = new() { Dock = DockStyle.Fill };
     private readonly KullaniciListesi _kullanicilar = new() { Dock = DockStyle.Fill };
-    private readonly AyarBolumu _veritabani = new VeritabaniAyari { Dock = DockStyle.Fill }, _yapayZeka = new YapayZekaAyari { Dock = DockStyle.Fill };
+    private readonly AyarBolumu _veritabani = new VeritabaniAyari { Dock = DockStyle.Fill }, _yapayZeka = new YapayZekaAyari { Dock = DockStyle.Fill },
+        _google = new GoogleAyari { Dock = DockStyle.Fill };
 
     public YonetimEkrani()
     {
@@ -48,7 +49,9 @@ public class YonetimEkrani : XtraUserControl
         veritabani.Controls.Add(_veritabani);
         var yapayZeka = new XtraTabPage { Text = "Yapay zekâ", Padding = new Padding(0, 10, 0, 0) };
         yapayZeka.Controls.Add(_yapayZeka);
-        sekmeler.TabPages.AddRange([araclar, kurumlar, kullanicilar, veritabani, yapayZeka]);
+        var google = new XtraTabPage { Text = "Google girişi", Padding = new Padding(0, 10, 0, 0) };
+        google.Controls.Add(_google);
+        sekmeler.TabPages.AddRange([araclar, kurumlar, kullanicilar, veritabani, yapayZeka, google]);
         _icerik.Controls.AddRange([sekmeler, _baslik]);
         Controls.Add(_icerik);
         ResumeLayout(false);
@@ -67,6 +70,7 @@ public class YonetimEkrani : XtraUserControl
     {
         _veritabani.Yenile();
         _yapayZeka.Yenile();
+        _google.Yenile();
         _kurumlar.Listele();
         _kullanicilar.Listele();
     }
