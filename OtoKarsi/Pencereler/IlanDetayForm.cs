@@ -40,7 +40,7 @@ public class IlanDetayForm : OtoForm
             Marka = arac.Marka.ToUpperInvariant(), arac.Model, Fiyat = Dil.Cevir(ilan.FiyatMetni),
             Donanim = ilan.Donanim == "" ? "" : Dil.Cevir($"{ilan.Donanim} paketi"), Donanimlar = Dil.Cevir($"Donanımlar: {(ilan.Donanimlar is { } d ? string.Join(", ", d) : "belirtilmedi")}"), Kurum = ilan.Kurum is { } k ? $"{k.Unvan} ({Dil.Cevir(k.KurumTuruAdi)})" : "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
             Puan = Dil.Cevir(puan?.Metin ?? "Henüz yorum yok"), Tanitim = string.Join(" · ", new[] { ilan.Kurum?.Adres, ilan.Kurum?.CalismaSaatleri, ilan.Kurum?.Hakkinda }.Where(b => !string.IsNullOrWhiteSpace(b))),
-            Aciklama = ilan.Aciklama == "" ? Dil.Cevir("Açıklama yazılmamış.") : ilan.Aciklama, Tarih = Dil.Cevir($"İlan tarihi: {ilan.Tarih.ToLocalTime():d MMMM yyyy}"),
+            Aciklama = ilan.Aciklama is "" or OrnekVeri.Not ? Dil.Cevir(ilan.Aciklama == "" ? "Açıklama yazılmamış." : ilan.Aciklama) : ilan.Aciklama, Tarih = Dil.Cevir($"İlan tarihi: {ilan.Tarih.ToLocalTime():d MMMM yyyy}"),
             Foto = Dil.Cevir(ilan.FotografNo > 0 ? "Fotoğrafı kurum ekledi." : $"Temsili fotoğraf: {arac.FotografKunyesi}")
         };
         bilgi.HtmlTemplate.Set(Sablon(ilan, arac), Stil);

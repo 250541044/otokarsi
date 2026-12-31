@@ -1,6 +1,7 @@
 # Derleme çıktıları
 bin/
 obj/
+cikti/
 .vs/
 *.user
 

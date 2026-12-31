@@ -22,6 +22,7 @@ public class IlanlarEkrani : XtraUserControl
     private readonly LabelControl _baslik = new() { Text = "İlanlar", Top = 14 };
     private readonly LabelControl _altBaslik = new() { Top = 64 };
     private readonly LabelControl _bos = new() { AllowHtmlString = true, Dock = DockStyle.Fill, AutoSizeMode = LabelAutoSizeMode.None };
+    private readonly SimpleButton _ornek = new() { Size = new Size(240, 44), Visible = false };
     private readonly SimpleButton _ver = new() { Size = new Size(150, 42), Top = 26 };
     private readonly FlowLayoutPanel _filtreler = new() { Top = 98, Height = 44, WrapContents = false };
     private readonly ComboBoxEdit _tur = new(), _marka = new(), _model = new(), _sehir = new(), _siralama = new();
@@ -42,6 +43,8 @@ public class IlanlarEkrani : XtraUserControl
         _altBaslik.Appearance.Font = new Font("Segoe UI", 11F);
         Tema.AnaDugme(_ver, "İlan ver");
         _ver.Click += (_, _) => IlanVer();
+        Tema.AnaDugme(_ornek, "Örnek ilanları yükle");
+        _ornek.Click += (_, _) => OrnekleriYukle();
         Kutular.Liste(_tur, ["Satılık ve kiralık", "Satılık", "Kiralık"]);
         Kutular.Liste(_marka, [Kutular.TumMarkalar], 14);
         Kutular.ModeliMarkayaBagla(_marka, _model);
@@ -61,7 +64,7 @@ public class IlanlarEkrani : XtraUserControl
         _bos.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
 
         _bant.Controls.AddRange([_baslik, _altBaslik, _ver, _filtreler]);
-        _govde.Controls.AddRange([_kartlar, _bos]);
+        _govde.Controls.AddRange([_ornek, _kartlar, _bos]);
         Controls.AddRange([_govde, _bant]);
         Size = new Size(1360, 760);
         ResumeLayout(false);
@@ -120,6 +123,31 @@ public class IlanlarEkrani : XtraUserControl
         _bos.Text = kaynak.Count == 0
             ? $"<br><br><size=16><b>Henüz ilan yok</b></size><br><br>{(Uygulama.Hesap is KurumHesabi ? "İlk ilanı sen ver." : "Kurumlar ilan verince burada görünecek.")}"
             : "<br><br><size=16><b>Bu filtrelere uyan ilan yok</b></size><br><br>Bir iki filtreyi kaldırmayı dene.";
+        // Ortak veritabanına şu an ulaşılamıyorsa da gösterilmez, gerçek ilanlar birazdan gelebilir
+        _ornek.Visible = _ilanlar.Count == 0 && !_benim.Checked && GizliAyar.Oku(GizliAyar.OrtakBaglanti) is null && OrnekVeri.Yuklenebilir(Uygulama.Db);
+        _bos.Dock = _ornek.Visible ? DockStyle.Top : DockStyle.Fill; // düğme yazının altında kalır
+        _bos.Height = LogicalToDeviceUnits(140);
+        _ornek.Top = _govde.Padding.Top + _bos.Height;
+    }
+
+    private void OrnekleriYukle()
+    {
+        string sifre;
+        try
+        {
+            Cursor.Current = Cursors.WaitCursor;
+            sifre = OrnekVeri.Yukle(Uygulama.Db, Uygulama.Araclar);
+        }
+        catch (KayitHatasi hata)
+        {
+            Kutucuk.Goster(FindForm(), hata.Message, "Örnek veri", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        finally { Cursor.Current = Cursors.Default; }
+        Yenile();
+        Kutucuk.Goster(FindForm(), "Örnek ilanlar yüklendi. Bu üç hesapla giriş yapıp deneyebilirsin:\n\n"
+            + $"Müşteri: {OrnekVeri.Musteri}\nRent a car: {OrnekVeri.RentACar}\nGaleri: {OrnekVeri.Galeri}\nÜçünün şifresi: {sifre}\n\n"
+            + "Şifre bir daha gösterilmez, not al. Unutursan yönetici yeni şifre verebilir.", "Örnek veri", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     private void IlanVer()
@@ -204,6 +232,7 @@ public class IlanlarEkrani : XtraUserControl
         var genislik = Math.Min(LogicalToDeviceUnits(180), _filtreler.Width / _filtreler.Controls.Count - aralik);
         foreach (Control kutu in _filtreler.Controls) kutu.Width = genislik;
         _ver.Left = Width - kenar - _ver.Width;
+        _ornek.Left = (_govde.Width - _ornek.Width) / 2;
         _govde.Padding = new Padding(kenar, LogicalToDeviceUnits(16), kenar - LogicalToDeviceUnits(24), 0);
     }
 }

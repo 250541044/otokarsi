@@ -56,11 +56,23 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 
 ## Çalıştırma
 
-Gerekenler: Windows 10 veya 11, [.NET 11 SDK](https://dotnet.microsoft.com/download) ve DevExpress WinForms 26.2 (deneme sürümü yeterli). Paketler NuGet.org'dan kendiliğinden iner.
+**Gerekenler:** Windows 10 veya 11 (64 bit), [.NET 11 SDK](https://dotnet.microsoft.com/download) ve ilk derlemede internet. DevExpress ve öbür paketler NuGet.org'dan kendiliğinden iner, ayrı bir veritabanı kurmak gerekmez.
 
-Visual Studio 2026 ile `OtoKarsi.slnx` dosyasını açıp F5'e bas ya da `Programi-Ac.cmd` dosyasına çift tıkla.
+1. Bu sayfada **Code → Download ZIP** ile projeyi indir ve kısa adlı bir klasöre çıkar, örneğin `C:\otokarsi`.
+2. `Programi-Ac.cmd` dosyasına çift tıkla ya da `OtoKarsi.slnx` dosyasını Visual Studio 2026 ile açıp F5'e bas. İlk derleme birkaç dakika sürebilir.
+3. **İlanlar** sayfasında **Örnek ilanları yükle** düğmesine bas. 14 örnek ilan ile müşteri, rent a car ve galeri hesapları eklenir. Hesapların şifresi o anda rastgele üretilir ve ekranda gösterilir.
+4. **Yönetim** sayfası ilk girişte bir yönetici hesabı açmanı ister.
 
-Veritabanı ilk açılışta kendiliğinden oluşur. Yönetim ekranı ilk girişte bir yönetici hesabı açmanı ister.
+Veritabanı ilk açılışta kendiliğinden oluşur. Yapay zeka önerisi, Google ile giriş ve ortak veritabanı kendi anahtarlarını ister, aşağıda anlatılıyor. Öbür bölümler anahtarsız çalışır.
+
+| Belirti | Çözüm |
+| --- | --- |
+| `NETSDK1045`: .NET 11 hedeflenemiyor | .NET 11 SDK'yı kur, Visual Studio'yu güncelle |
+| `DX1000` uyarısı ya da açılışta DevExpress penceresi | Proje DevExpress'in deneme sürümüyle geliştirildi. Pencereyi kapatınca program açılır |
+| Paketler inmiyor | İnternet bağlantısını kontrol edip yeniden derle |
+| "Yol çok uzun" hatası | Projeyi `C:\otokarsi` gibi kısa bir klasöre taşı |
+
+**.NET kurmadan çalışan sürüm:** `Exe-Yap.cmd`, programı `cikti\otokarsi` klasörüne .NET ile birlikte hazırlar; o klasördeki `OtoKarsi.exe` doğrudan açılır. DevExpress deneme sürümünün dosyalarını içerdiği için bu depoda paylaşılmaz.
 
 **Ortak veritabanına bağlanmak (isteğe bağlı):** [Supabase](https://supabase.com) üzerinde ücretsiz bir proje aç, Connect bölümünden Session pooler adresini kopyala. Programda Yönetim → Veritabanı sekmesine adresi ve veritabanı şifresini yaz. Tablolar ilk bağlantıda kurulur. Bağlantı bilgisi koda ya da bu depoya yazılmaz, bilgisayarda Windows hesabına bağlı olarak şifrelenir (DPAPI).
 

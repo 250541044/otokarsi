@@ -914,6 +914,16 @@ Model: {}	Model: {}
 ▲ {}	▲ {}
 Örneğin: Ailem için, çoğunlukla şehir içi. Otomatik olsun, az yaksın.	For example: For my family, mostly in town. Automatic, with low fuel use.
 İsteğe bağlı	Optional
+Örnek ilanları yükle	Load sample listings
+Örnek veri	Sample data
+Örnek veri daha önce yüklenmiş.	The sample data has already been loaded.
+Örnek ilanlar yüklendi. Bu üç hesapla giriş yapıp deneyebilirsin:	Sample listings loaded. You can sign in with these three accounts to try them:
+Müşteri: {}	Customer: {}
+Rent a car: {}	Rent a car: {}
+Galeri: {}	Dealer: {}
+Üçünün şifresi: {}	Password for all three: {}
+Şifre bir daha gösterilmez, not al. Unutursan yönetici yeni şifre verebilir.	The password is not shown again, so write it down. If you forget it, an admin can set a new one.
+Bu bir örnek ilandır, gerçek bir araç değildir.	This is a sample listing, not a real car.
 # Yer adları
 {} Kalesi	{} Castle
 {} Köprüsü	{} Bridge
