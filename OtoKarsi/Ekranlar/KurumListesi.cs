@@ -6,7 +6,7 @@ namespace OtoKarsi.Ekranlar;
 /// <summary>Kurum başvuruları: yönetici onaylar ya da onayı kaldırır.</summary>
 public class KurumListesi : HesapListesi<KurumHesabi>
 {
-    private readonly SimpleButton _onayla = new() { Dock = DockStyle.Right, Width = 170, Enabled = false };
+    private readonly SimpleButton _onayla;
 
     public KurumListesi() : base("Henüz kurum başvurusu yok.")
     {
@@ -22,8 +22,7 @@ public class KurumListesi : HesapListesi<KurumHesabi>
         {
             if (e.Column.FieldName == nameof(KurumHesabi.Onayli)) e.DisplayText = e.Value is true ? "Onaylı" : "Onay bekliyor";
         };
-        _onayla.Click += (_, _) => OnayiDegistir();
-        DugmeEkle(_onayla);
+        _onayla = Dugme("Kurumu onayla", 170, OnayiDegistir);
     }
 
     /// <summary>Onay bekleyen kurum sayısı değişince haber verir.</summary>

@@ -1,0 +1,84 @@
+<UserControl x:Class="OtoKarsi.Vitrin.MesajSayfasi" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:OtoKarsi.Vitrin" Background="{DynamicResource Zemin}">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="Gorunur"/>
+    <Style x:Key="Kisi" TargetType="ListBoxItem">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Kutu" Margin="0,0,10,8" Padding="14,10" CornerRadius="14" BorderThickness="1" BorderBrush="{DynamicResource Cizgi3}" Background="{DynamicResource Yuzey2}">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Kutu" Property="BorderBrush" Value="{DynamicResource Cizgi4}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Kutu" Property="BorderBrush" Value="{DynamicResource Vurgu}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </UserControl.Resources>
+  <Grid Margin="0,12,0,0">
+    <Grid x:Name="Icerik">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="320"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <ListBox x:Name="Kisiler" Background="Transparent" BorderThickness="0" Padding="0" ItemContainerStyle="{StaticResource Kisi}" SelectionChanged="Kisiler_SelectionChanged"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Konuşmalar">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <DockPanel>
+              <Border DockPanel.Dock="Right" Background="{DynamicResource Vurgu}" CornerRadius="10" Padding="7,1" VerticalAlignment="Center" Visibility="{Binding Yeni, Converter={StaticResource Gorunur}}">
+                <TextBlock Text="{Binding Okunmamis}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Siyah}"/>
+              </Border>
+              <StackPanel>
+                <TextBlock Text="{Binding Ad}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Son}" FontSize="13" Foreground="{DynamicResource Metin3}" TextTrimming="CharacterEllipsis" Margin="0,2,8,0"/>
+              </StackPanel>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <Border Grid.Column="1" CornerRadius="16" BorderThickness="1" BorderBrush="{DynamicResource Cizgi3}" Background="{DynamicResource Yuzey}" Margin="6,0,0,0">
+        <DockPanel Margin="18,14">
+          <TextBlock x:Name="Kiminle" DockPanel.Dock="Top" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" Margin="0,0,0,10"/>
+          <TextBlock x:Name="Uyari" DockPanel.Dock="Bottom" FontSize="13" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap"/>
+          <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,4">
+            <Button x:Name="Gonder" DockPanel.Dock="Right" Style="{StaticResource AltinDugme}" Content="Gönder" Click="Gonder_Click" VerticalAlignment="Bottom" Margin="10,0,0,0"/>
+            <Border CornerRadius="14" BorderThickness="1" BorderBrush="{DynamicResource Cizgi4}" Background="{DynamicResource Yuzey2}" Padding="12,8">
+              <TextBox x:Name="Metin" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Metin}" CaretBrush="{DynamicResource Metin}" FontSize="14" TextWrapping="Wrap"
+                       MaxLength="1000" MaxHeight="90" VerticalScrollBarVisibility="Auto" KeyDown="Metin_KeyDown" AutomationProperties.Name="Mesajın"/>
+            </Border>
+          </DockPanel>
+          <ScrollViewer x:Name="Kaydirma" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="Satirlar" Focusable="False">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border CornerRadius="14" Padding="14,9" Margin="0,0,8,8" MaxWidth="520" HorizontalAlignment="Left" Background="{DynamicResource Yuzey3}" x:Name="Balon">
+                    <StackPanel>
+                      <TextBlock x:Name="Konu" Text="{Binding Konu}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" TextWrapping="Wrap"/>
+                      <TextBlock x:Name="Yazi" Text="{Binding Metin}" FontSize="14" Foreground="{DynamicResource Metin}" TextWrapping="Wrap"/>
+                      <TextBlock x:Name="Saat" Text="{Binding Zaman}" FontSize="11" Foreground="{DynamicResource Soluk}" HorizontalAlignment="Right" Margin="0,3,0,0"/>
+                    </StackPanel>
+                  </Border>
+                  <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Benim}" Value="True">
+                      <Setter TargetName="Balon" Property="HorizontalAlignment" Value="Right"/>
+                      <Setter TargetName="Balon" Property="Background" Value="{DynamicResource Vurgu}"/>
+                      <Setter TargetName="Yazi" Property="Foreground" Value="{DynamicResource Siyah}"/>
+                      <Setter TargetName="Konu" Property="Foreground" Value="{DynamicResource Siyah}"/>
+                      <Setter TargetName="Saat" Property="Foreground" Value="{DynamicResource Siyah}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Konu}" Value=""><Setter TargetName="Konu" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                  </DataTemplate.Triggers>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+    <TextBlock x:Name="Bos" FontSize="15" Foreground="{DynamicResource Metin3}" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="460"/>
+  </Grid>
+</UserControl>

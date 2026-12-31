@@ -5,14 +5,18 @@ using OtoKarsi.Vitrin;
 
 namespace OtoKarsi.Pencereler;
 
-/// <summary>Bir ilanın bütün bilgileri. İlanın sahibi buradan düzenler, yayından kaldırır ya da siler.</summary>
+/// <summary>Bir ilanın bütün bilgileri. Müşteri buradan kiralar, satın alır, favoriye ekler ya da yazar; ilanın sahibi düzenler, yayından kaldırır ya da siler.</summary>
 public class IlanDetayForm : XtraForm
 {
     private readonly Ilan _ilan;
+    private readonly Arac _arac;
 
     public IlanDetayForm(Ilan ilan, Arac arac)
     {
-        _ilan = ilan;
+        (_ilan, _arac) = (ilan, arac);
+        if (Uygulama.Hesap?.Id != ilan.KurumId) Sessizce(() => Uygulama.Db.Ilanlar.GoruntulendiSay(ilan.Id));
+        KurumPuani? puan = null;
+        Sessizce(() => puan = Uygulama.Db.Talepler.Puan(ilan.KurumId));
         SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -35,15 +39,16 @@ public class IlanDetayForm : XtraForm
         {
             Marka = arac.Marka.ToUpperInvariant(), arac.Model, Fiyat = ilan.FiyatMetni,
             Donanim = ilan.Donanim == "" ? "" : $"{ilan.Donanim} paketi", Donanimlar = $"Donanımlar: {(ilan.Donanimlar is { } d ? string.Join(", ", d) : "belirtilmedi")}", Kurum = ilan.Kurum is { } k ? $"{k.Unvan} ({k.KurumTuruAdi})" : "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
+            Puan = puan?.Metin ?? "Henüz yorum yok", Tanitim = string.Join(" · ", new[] { ilan.Kurum?.Adres, ilan.Kurum?.CalismaSaatleri, ilan.Kurum?.Hakkinda }.Where(b => !string.IsNullOrWhiteSpace(b))),
             Aciklama = ilan.Aciklama == "" ? "Açıklama yazılmamış." : ilan.Aciklama, Tarih = $"İlan tarihi: {ilan.Tarih.ToLocalTime():d MMMM yyyy}",
             Foto = ilan.FotografNo > 0 ? "Fotoğrafı kurum ekledi." : $"Temsili fotoğraf: {arac.FotografKunyesi}"
         };
         bilgi.HtmlTemplate.Set(Sablon(ilan, arac), Stil);
-        Controls.AddRange([bilgi, sol, Dugmeler()]);
+        Controls.AddRange([bilgi, sol, Dugmeler(puan is not null)]);
         ResumeLayout(false);
     }
 
-    private PanelControl Dugmeler()
+    private PanelControl Dugmeler(bool puanVar)
     {
         var serit = new PanelControl { Dock = DockStyle.Bottom, Height = 62, BorderStyle = BorderStyles.NoBorder, Padding = new Padding(12) };
         CancelButton = Ekle("Kapat", () => DialogResult = DialogResult.Cancel);
@@ -58,18 +63,76 @@ public class IlanDetayForm : XtraForm
             });
         }
         if (sahibi is not null || Uygulama.Hesap is { AraclariYonetebilir: true }) Ekle("Sil", Sil);
+        if (Uygulama.Hesap is null or KullaniciHesabi)
+        {
+            Ekle("Mesaj yaz", MesajYaz);
+            SimpleButton favori = null!;
+            favori = Ekle(FavoriYazisi(Uygulama.Hesap is not null && Uygulama.Db.Favoriler.Numaralar(Uygulama.Hesap.Id).Contains(_ilan.Id)), () =>
+            {
+                if (MusteriMi()) Bildir(() => favori.Text = FavoriYazisi(Uygulama.Db.Favoriler.Degistir(_ilan.Id, Uygulama.Hesap!)));
+            });
+        }
+        if (puanVar) Ekle("Yorumlar", YorumlariGoster);
         if (_ilan.Kurum?.Konum is { } konum)
             Ekle("Yol tarifi", () => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(konum.YolTarifi) { UseShellExecute = true }));
+        if (_ilan.Yayinda && (Uygulama.Hesap is null or KullaniciHesabi)) Tema.AnaDugme(Ekle(TalepYazisi, TalepGonder), TalepYazisi);
         return serit;
 
         SimpleButton Ekle(string yazi, Action is_)
         {
-            var dugme = new SimpleButton { Text = yazi, Dock = DockStyle.Right, Width = 150 };
+            var dugme = new SimpleButton { Text = yazi, Dock = DockStyle.Right, Width = 146 };
             dugme.Click += (_, _) => is_();
             if (serit.Controls.Count > 0) serit.Controls.Add(new PanelControl { Dock = DockStyle.Right, Width = 8, BorderStyle = BorderStyles.NoBorder });
             serit.Controls.Add(dugme);
             return dugme;
         }
+    }
+
+    private string TalepYazisi => _ilan.Tur == IlanTuru.Kiralik ? "Kirala" : "Satın al";
+
+    private static string FavoriYazisi(bool favori) => favori ? "♥ Favorilerde" : "♡ Favorilere ekle";
+
+    /// <summary>Müşteri giriş yapmamışsa önce giriş penceresi açılır.</summary>
+    private bool MusteriMi() => Uygulama.Hesap is KullaniciHesabi || (Uygulama.Hesap is null && GirisForm.Ac(this) && Uygulama.Hesap is KullaniciHesabi);
+
+    private void TalepGonder()
+    {
+        if (!MusteriMi()) return;
+        Bildir(() =>
+        {
+            using var form = TalepForm.Olustur(_ilan, _arac);
+            if (form.ShowDialog(this) != DialogResult.OK) return;
+            XtraMessageBox.Show(this, "Talebin kuruma gitti. Cevabı Hesabım sayfasından takip edebilirsin.", TalepYazisi, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            DialogResult = DialogResult.OK;
+        });
+    }
+
+    private void MesajYaz()
+    {
+        if (!MusteriMi()) return;
+        using var form = new MetinForm($"Mesaj yaz: {_ilan.Kurum?.Unvan}", $"Konu: {_arac.TamAd} · {_ilan.FiyatMetni}", "Gönder", true,
+            metin => Uygulama.Db.Mesajlar.Gonder(Uygulama.Hesap!, _ilan.KurumId, metin, $"{_arac.TamAd} · {_ilan.FiyatMetni}"));
+        if (form.ShowDialog(this) == DialogResult.OK)
+            XtraMessageBox.Show(this, "Mesajın gitti. Cevap Hesabım sayfasındaki Mesajlar bölümüne gelir.", "Mesaj yaz", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void YorumlariGoster() => Bildir(() =>
+    {
+        var yorumlar = Uygulama.Db.Talepler.Yorumlar(_ilan.KurumId).Take(8).Select(y => $"{y.Yildizlar}  {y.Yazan}\n{(y.Yorum == "" ? "Yorum yazmamış." : y.Yorum)}");
+        XtraMessageBox.Show(this, string.Join("\n\n", yorumlar), $"Yorumlar: {_ilan.Kurum?.Unvan}", MessageBoxButtons.OK, MessageBoxIcon.None);
+    });
+
+    private void Bildir(Action is_)
+    {
+        try { is_(); }
+        catch (KayitHatasi hata) { XtraMessageBox.Show(this, hata.Message, "İlan", MessageBoxButtons.OK, MessageBoxIcon.Information); }
+    }
+
+    /// <summary>Sayaç ve puan yan bilgidir, okunamazsa ilan yine açılır.</summary>
+    private static void Sessizce(Action is_)
+    {
+        try { is_(); }
+        catch (KayitHatasi) { }
     }
 
     private void YayiniDegistir(KurumHesabi sahibi)
@@ -122,7 +185,9 @@ public class IlanDetayForm : XtraForm
           <div class='donanim'>${Donanimlar}</div>
           <div class='aciklama'>${Aciklama}</div>
           <div class='kurum'>${Kurum}</div>
+          <div class='puan'>${Puan}</div>
           <div>${Iletisim}</div>
+          <div class='soluk'>${Tanitim}</div>
           <div class='soluk'>${Tarih}</div>
           <div class='soluk'>${Foto}</div>
         </div>
@@ -139,6 +204,7 @@ public class IlanDetayForm : XtraForm
         .donanim { margin-top: 8px; }
         .etiket { width: 145px; color: {{Renkler.Kod("Soluk")}}; }
         .aciklama { margin: 12px 0px; padding: 12px; border-radius: 8px; background-color: {{Renkler.Kod("Yuzey3")}}; }
+        .puan { font-size: 13px; color: {{Renkler.Kod("VurguYazi")}}; }
         .kurum { font-size: 16px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("Metin")}}; }
         .soluk { font-size: 12px; color: {{Renkler.Kod("Soluk")}}; margin-top: 4px; }
         """;

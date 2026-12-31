@@ -12,7 +12,7 @@ public class IlanKartlari : KartListesi<Ilan>
         ["AyrintiYazi"] = i => i.KisaAyrinti == "" ? "Ayrıntı belirtilmedi" : i.KisaAyrinti,
         ["KurumYazi"] = i => $"{i.Kurum?.Unvan} · {i.Sehir}",
         ["FiyatYazi"] = i => i.FiyatMetni,
-        ["TurYazi"] = i => i.Yayinda ? i.TurAdi : "Yayında değil",
+        ["TurYazi"] = i => i.Yayinda ? i.TurAdi : i.DurumAdi,
         ["Kunye"] = i => i.FotografNo > 0 ? "İlan fotoğrafı" : "Temsili fotoğraf"
     };
 

@@ -15,6 +15,8 @@ public class AnaForm : XtraForm
     private readonly AnaSayfa _ana = new();
     private readonly MarkaSayfasi _marka = new();
     private Sayfa _acik = Sayfa.Ana;
+    // Başka bilgisayardan gelen talep ve mesajlar yarım dakikada bir sayılır
+    private readonly System.Windows.Forms.Timer _bildirimSaati = new() { Interval = 30_000 };
 
     public AnaForm()
     {
@@ -48,6 +50,8 @@ public class AnaForm : XtraForm
         Uygulama.KarsilastirmaDegisti += KarsilastirmaDegisti;
         Uygulama.HesapDegisti += HesapDegisti;
         Uygulama.VeritabaniDegisti += VeritabaniDegisti;
+        _bildirimSaati.Tick += (_, _) => BildirimleriSay();
+        _bildirimSaati.Start();
         AnaSayfayiAc();
     }
 
@@ -55,6 +59,7 @@ public class AnaForm : XtraForm
     {
         if (disposing)
         {
+            _bildirimSaati.Dispose();
             Uygulama.AraclarDegisti -= AraclarDegisti;
             Uygulama.KarsilastirmaDegisti -= KarsilastirmaDegisti;
             Uygulama.HesapDegisti -= HesapDegisti;
@@ -120,6 +125,52 @@ public class AnaForm : XtraForm
         await ekran.Yenile();
     }
 
+    /// <summary>Müşteri Hesabım sayfasını, kurum kendi panelini görür.</summary>
+    public void PaneliAc()
+    {
+        // Hesap değiştiyse öbür hesabın sayfası atılır
+        if (_ekranlar.TryGetValue(Sayfa.Panel, out var eski) && !Equals(eski.Tag, Uygulama.Hesap?.Id))
+        {
+            _ekranlar.Remove(Sayfa.Panel);
+            eski.Dispose();
+        }
+        if (Uygulama.Hesap is not (KullaniciHesabi or KurumHesabi))
+        {
+            if (!GirisForm.Ac(this) || Uygulama.Hesap is YoneticiHesabi) { _menu.Yenile(_acik); return; }
+        }
+        Uygulama.HesabiTazele();
+        ((PanelEkrani)Goster(Sayfa.Panel, () =>
+        {
+            PanelEkrani panel;
+            if (Uygulama.Hesap is KurumHesabi)
+            {
+                var kurum = new KurumPaneli();
+                kurum.HaritaIstendi += RentACariAc;
+                panel = kurum;
+            }
+            else panel = new HesabimEkrani();
+            panel.Tag = Uygulama.Hesap?.Id;
+            panel.BildirimDegisti += BildirimleriSay;
+            return panel;
+        })).Yenile();
+    }
+
+    private async void BildirimleriSay()
+    {
+        if (Uygulama.Hesap is not { } hesap)
+        {
+            _menu.Bildirim = 0;
+            return;
+        }
+        var db = Uygulama.Db;
+        try
+        {
+            var sayi = await Task.Run(() => db.Talepler.BildirimSayisi(hesap));
+            if (!IsDisposed && Uygulama.Hesap?.Id == hesap.Id) _menu.Bildirim = sayi;
+        }
+        catch (Exception hata) when (hata is KayitHatasi or System.Data.Common.DbException) { } // bağlantı koptuysa eski sayı kalır
+    }
+
     /// <summary>Yönetim ekranını yalnızca yönetici açabilir. Hiç yönetici yoksa ilk hesap burada açılır.</summary>
     public void YonetimiAc()
     {
@@ -154,6 +205,7 @@ public class AnaForm : XtraForm
             case Sayfa.Turkiye: TurkiyeyiAc(); break;
             case Sayfa.RentACar: RentACariAc(); break;
             case Sayfa.Yonetim: YonetimiAc(); break;
+            case Sayfa.Panel: PaneliAc(); break;
         }
     }
 
@@ -216,13 +268,18 @@ public class AnaForm : XtraForm
         }
         if (!GirisForm.Ac(this)) return;
         // Kurum ve yönetici doğrudan kendi işinin olduğu sayfaya gider
-        if (Uygulama.Hesap is KurumHesabi) IlanlariAc();
+        if (Uygulama.Hesap is KurumHesabi) PaneliAc();
         else if (Uygulama.Hesap is YoneticiHesabi) YonetimiAc();
     }
 
     private void SifreDegistir()
     {
         if (Uygulama.Hesap is not { } hesap) return;
+        if (hesap is KullaniciHesabi { GoogleKimlik: not null })
+        {
+            XtraMessageBox.Show(this, "Bu hesaba Google ile giriyorsun, ayrı bir şifresi yok.", "Şifre", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
         using var form = new SifreDegistirForm(hesap);
         if (form.ShowDialog(this) == DialogResult.OK)
             XtraMessageBox.Show(this, "Şifren değişti. Bundan sonra yeni şifrenle gir.", "Şifre", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -230,8 +287,9 @@ public class AnaForm : XtraForm
 
     private void HesapDegisti()
     {
-        // Çıkış yapılınca yönetim ekranı açık kalmasın
-        if (Uygulama.Hesap is null && _acik == Sayfa.Yonetim) AnaSayfayiAc();
+        BildirimleriSay();
+        // Çıkış yapılınca kişisel sayfalar açık kalmasın
+        if (Uygulama.Hesap is null && _acik is (Sayfa.Yonetim or Sayfa.Panel)) AnaSayfayiAc();
         else _menu.Yenile(_acik);
     }
 

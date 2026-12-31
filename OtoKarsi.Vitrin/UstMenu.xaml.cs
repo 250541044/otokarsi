@@ -4,7 +4,7 @@ using OtoKarsi.Veri;
 
 namespace OtoKarsi.Vitrin;
 
-public enum Sayfa { Ana, Arama, Ilanlar, Markalar, Karsilastirma, Turkiye, RentACar, Yonetim }
+public enum Sayfa { Ana, Arama, Ilanlar, Markalar, Karsilastirma, Turkiye, RentACar, Yonetim, Panel }
 
 public partial class UstMenu : UserControl
 {
@@ -34,6 +34,8 @@ public partial class UstMenu : UserControl
         Turkiye.IsChecked = acik == Sayfa.Turkiye;
         RentACar.IsChecked = acik == Sayfa.RentACar;
         Yonetim.IsChecked = acik == Sayfa.Yonetim;
+        Panel.IsChecked = acik == Sayfa.Panel;
+        PaneliYaz();
         var sayi = Uygulama.Karsilastirma.Count;
         Karsilastirma.Content = sayi == 0 ? "Karşılaştır" : $"Karşılaştır ({sayi})";
         Gece.IsChecked = Renkler.Gece;
@@ -44,6 +46,16 @@ public partial class UstMenu : UserControl
         Cevrimdisi.Visibility = !Uygulama.Db.Ortak && OrtakBekleniyor() ? Visibility.Visible : Visibility.Collapsed;
         // Kullanıcı ve kurum hesapları yönetim sayfasını görmez
         Yonetim.Visibility = Uygulama.Hesap is null or { AraclariYonetebilir: true } ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>Bekleyen talep, yeni cevap ve okunmamış mesaj sayısı.</summary>
+    public int Bildirim { get; set { field = value; PaneliYaz(); } }
+
+    private void PaneliYaz()
+    {
+        var ad = Uygulama.Hesap is KurumHesabi ? "Panelim" : "Hesabım";
+        Panel.Content = Bildirim == 0 ? ad : $"{ad} ({Bildirim})";
+        Panel.Visibility = Uygulama.Hesap is KurumHesabi or KullaniciHesabi ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void Logo_Click(object gonderen, RoutedEventArgs e) => SayfaSecildi?.Invoke(Sayfa.Ana);
@@ -58,7 +70,7 @@ public partial class UstMenu : UserControl
     {
         var dar = ActualWidth < 1280;
         Logo.Margin = new Thickness(0, 0, dar ? 22 : 40, 0);
-        foreach (var dugme in new[] { Arama, Ilanlar, Markalar, Karsilastirma, Turkiye, RentACar, Yonetim }) dugme.Margin = new Thickness(0, 0, dar ? 14 : 30, 0);
+        foreach (var dugme in new[] { Arama, Ilanlar, Markalar, Karsilastirma, Turkiye, RentACar, Yonetim, Panel }) dugme.Margin = new Thickness(0, 0, dar ? 14 : 30, 0);
         Tema.Margin = new Thickness(0, 0, dar ? 14 : 28, 0);
         HesapDugmesi.Margin = Cevrimdisi.Margin = new Thickness(0, 0, dar ? 12 : 18, 0);
         HesapAdi.MaxWidth = dar ? 100 : 180;
