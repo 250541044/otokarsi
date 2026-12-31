@@ -32,9 +32,19 @@
       </Setter>
     </Style>
   </UserControl.Resources>
-  <Grid>
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+      <RadioButton x:Name="KiralamaTuru" Style="{StaticResource Cip}" GroupName="YerTuru" IsChecked="True" Click="Tur_Click" Content="Rent a car" Margin="0,0,8,0"/>
+      <RadioButton x:Name="SarjTuru" Style="{StaticResource Cip}" GroupName="YerTuru" Click="Tur_Click" AutomationProperties.Name="Şarj yerleri" Margin="0">
+        <StackPanel Orientation="Horizontal">
+          <Path Data="M13,2 L4,14 H11 L10,22 L20,9 H12.5 Z" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="11" Height="15" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"/>
+          <TextBlock Text="Şarj yerleri" VerticalAlignment="Center"/>
+        </StackPanel>
+      </RadioButton>
+    </StackPanel>
+    <Grid>
     <ListBox x:Name="Liste" Background="Transparent" BorderThickness="0" Padding="0" ItemContainerStyle="{StaticResource Satir}" SelectionChanged="Liste_SelectionChanged"
-             ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.ScrollUnit="Pixel" AutomationProperties.Name="Araç kiralama yerleri">
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.ScrollUnit="Pixel" AutomationProperties.Name="Haritadaki yerler">
       <ListBox.ItemTemplate>
         <DataTemplate>
           <StackPanel>
@@ -42,6 +52,8 @@
             <TextBlock Text="{Binding YerMetni}" FontSize="13" Foreground="{DynamicResource Metin3}" TextWrapping="Wrap" Margin="0,2,0,0"/>
             <TextBlock Text="otokarşı'ya kayıtlı" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource VurguYazi}" Margin="0,4,0,0"
                        Visibility="{Binding Kayitli, Converter={StaticResource Gorunur}}"/>
+            <TextBlock Text="{Binding SarjOzeti}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Musait}" Margin="0,4,0,0"
+                       Visibility="{Binding SarjOzeti, Converter={StaticResource VarsaGorunur}}"/>
             <!-- Ayrıntılar yalnızca seçili yerde açılır -->
             <StackPanel Visibility="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}, Converter={StaticResource Gorunur}}">
               <TextBlock Style="{StaticResource Bilgi}" Text="{Binding Telefon, TargetNullValue='', StringFormat='Telefon: {0}'}"/>
@@ -61,5 +73,6 @@
       </ListBox.ItemTemplate>
     </ListBox>
     <TextBlock x:Name="Bos" FontSize="14" Foreground="{DynamicResource Metin3}" TextWrapping="Wrap" TextAlignment="Center" Margin="24,40" Visibility="Collapsed"/>
-  </Grid>
+    </Grid>
+  </DockPanel>
 </UserControl>

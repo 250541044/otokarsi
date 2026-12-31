@@ -14,6 +14,7 @@ public partial class KiralamaListesi : UserControl
     public event Action<KiralamaYeri>? SiteIstendi;
     public event Action<KiralamaYeri>? IlanlarIstendi;
     public event Action<KiralamaYeri>? MesajIstendi;
+    public event Action<YerTuru>? TurSecildi;
 
     public KiralamaListesi()
     {
@@ -35,6 +36,10 @@ public partial class KiralamaListesi : UserControl
         Liste.SelectedItem = yer;
         if (yer is not null) Liste.ScrollIntoView(yer);
     }
+
+    private void Tur_Click(object gonderen, RoutedEventArgs e) => TurSecildi?.Invoke(gonderen == SarjTuru ? YerTuru.Sarj : YerTuru.Kiralama);
+
+    public void TuruIsaretle(YerTuru tur) => (tur == YerTuru.Sarj ? SarjTuru : KiralamaTuru).IsChecked = true;
 
     private void Liste_SelectionChanged(object gonderen, SelectionChangedEventArgs e) => Secildi?.Invoke(Liste.SelectedItem as KiralamaYeri);
 

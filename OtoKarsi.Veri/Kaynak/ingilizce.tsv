@@ -977,6 +977,15 @@ Karşılaştırılacak araçları seç	Choose the cars to compare
 <color={}><b>2</b></color>   Farkları yan yana gör	<color={}><b>2</b></color>   See the differences side by side
 <color={}><b>3</b></color>   Sana uyanı öğren	<color={}><b>3</b></color>   Find out which one suits you
 Tamam	Done
+# Şarj yerleri
+Şarj yerleri	Charging points
+Elektrikli araç şarj yerleri	Electric car charging points
+Ad, soket ya da sokak ara	Search by name, socket or street
+Haritadaki yerler	Places on the map
+Liste tarihi {}, gitmeden önce işletmenin uygulamasına bakmak iyi olur	List dated {}, check the operator's app before you go
+Priz	Wall socket
+Şarj istasyonu	Charging station
+Yerler OpenStreetMap'ten alınıyor…	Getting places from OpenStreetMap…
 # Yer adları
 {} Kalesi	{} Castle
 {} Köprüsü	{} Bridge

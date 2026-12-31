@@ -8,7 +8,7 @@ using OtoKarsi.Vitrin;
 
 namespace OtoKarsi.Ekranlar;
 
-/// <summary>Araç kiralama yerlerinin haritası: OpenStreetMap'teki yerler ve yerini işaretleyen kurumlar.</summary>
+/// <summary>Araç kiralama ve elektrikli araç şarj yerlerinin haritası: OpenStreetMap'teki yerler ve yerini işaretleyen kurumlar.</summary>
 public class RentACarEkrani : XtraUserControl
 {
     private const string TumIller = "Bütün Türkiye";
@@ -30,10 +30,27 @@ public class RentACarEkrani : XtraUserControl
     private readonly IgneResmi _igne = new();
     private readonly HyperlinkLabelControl _kaynak;
 
-    private IReadOnlyList<KiralamaYeri> _osm = [], _kurumlar = [], _gorunen = [];
+    /// <summary>Bir yer türünün OpenStreetMap'ten gelen listesi ve durumu.</summary>
+    private sealed class YerKaynagi(Func<IKiralamaYerleri> servis)
+    {
+        public IKiralamaYerleri Servis => servis();
+        public IReadOnlyList<KiralamaYeri> Yerler { get; private set; } = [];
+        public DateTime? Alindi { get; private set; }
+        public bool Indiriliyor { get; set; }
+        public bool Guncel => Alindi is { } an && DateTime.UtcNow - an < OsmYerleri.Gecerlilik;
+        public void Al(YerListesi liste) => (Yerler, Alindi) = (liste.Yerler, liste.Alindi);
+    }
+
+    private readonly Dictionary<YerTuru, YerKaynagi> _kaynaklar = new()
+    {
+        [YerTuru.Kiralama] = new(() => Uygulama.KiralamaYerleri), [YerTuru.Sarj] = new(() => Uygulama.SarjYerleri)
+    };
+    private YerTuru _tur;
+    private YerKaynagi Osm => _kaynaklar[_tur];
+
+    private IReadOnlyList<KiralamaYeri> _kurumlar = [], _gorunen = [];
     private KiralamaYeri? _secili;
-    private DateTime? _alindi;
-    private bool _indiriliyor, _doluyor, _acildi;
+    private bool _doluyor, _acildi;
     /// <summary>Kurum kendi yerini işaretlerken seçtiği nokta. İşaretleme kapalıyken null.</summary>
     private Konum? _yeniYer;
     private bool _isaretleniyor;
@@ -74,6 +91,7 @@ public class RentACarEkrani : XtraUserControl
         _isaretle.Click += (_, _) => IsaretleTiklandi();
         _vazgec.Click += (_, _) => IsaretlemeyiBitir();
         _liste.Secildi += y => Sec(y, true);
+        _liste.TurSecildi += async t => await TuruAc(t);
         _liste.YolIstendi += y => TarayicidaAc(y.Konum.YolTarifi);
         _liste.SiteIstendi += y => TarayicidaAc(y.Site!);
         _liste.MesajIstendi += y => Pencereler.SohbetForm.Ac(FindForm()!, y.KurumId!.Value, y.Ad);
@@ -104,26 +122,47 @@ public class RentACarEkrani : XtraUserControl
     {
         if (!_acildi) Odakla(null); // pencerenin boyu ilk kez şimdi belli
         _acildi = true;
-        if (_alindi is null && Uygulama.KiralamaYerleri.Kayitli() is { } kayitli) (_osm, _alindi) = (kayitli.Yerler, kayitli.Alindi);
         IsaretlemeyiBitir();
+        var kaynak = Osm;
+        if (kaynak.Alindi is null)
+        {
+            var kayitli = await Task.Run(kaynak.Servis.Kayitli);
+            if (IsDisposed) return;
+            if (kayitli is not null) kaynak.Al(kayitli);
+        }
         Listele(false);
         // Ortak veritabanı uzaktadır: harita ve liste onu beklemeden görünür
-        var kurumlar = await Task.Run(KurumlariOku);
-        if (IsDisposed) return;
-        _kurumlar = kurumlar;
-        var guncel = _alindi is { } an && DateTime.UtcNow - an < OsmYerleri.Gecerlilik;
-        if (guncel || _indiriliyor)
+        if (_tur == YerTuru.Kiralama)
+        {
+            var kurumlar = await Task.Run(KurumlariOku);
+            if (IsDisposed) return;
+            _kurumlar = kurumlar;
+        }
+        if (kaynak.Guncel || kaynak.Indiriliyor)
         {
             Listele(false);
             return;
         }
-        _indiriliyor = true;
+        kaynak.Indiriliyor = true;
         Listele(false);
-        var yeni = await Uygulama.KiralamaYerleri.Indir();
-        _indiriliyor = false;
+        var yeni = await kaynak.Servis.Indir();
+        kaynak.Indiriliyor = false;
         if (IsDisposed) return;
-        if (yeni is not null) (_osm, _alindi) = (yeni.Yerler, yeni.Alindi);
+        if (yeni is not null) kaynak.Al(yeni);
         Listele(false);
+    }
+
+    /// <summary>Haritada rent a car ya da şarj yerlerini gösterir. Seçili il ve arama korunur.</summary>
+    public async Task TuruAc(YerTuru tur)
+    {
+        _liste.TuruIsaretle(tur);
+        if (_tur == tur) return;
+        _tur = tur;
+        _secili = null;
+        _kayitli.Visible = tur == YerTuru.Kiralama;
+        _baslik.Text = tur == YerTuru.Sarj ? "Elektrikli araç şarj yerleri" : "Rent a car";
+        _ara.Properties.NullValuePrompt = Dil.Cevir(tur == YerTuru.Sarj ? "Ad, soket ya da sokak ara" : "Ad, ilçe ya da sokak ara");
+        await Yenile();
     }
 
     private static List<KiralamaYeri> KurumlariOku()
@@ -138,10 +177,9 @@ public class RentACarEkrani : XtraUserControl
         if (_doluyor) return;
         var il = Kutular.Secim(_il);
         var sozcukler = AracDeposu.Sadelestir(_ara.Text).Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        // Kurumun kendi işaretlediği yer, aynı yerin OpenStreetMap kaydının önüne geçer
-        var osm = _kayitli.Checked ? [] : _osm.Where(o => !_kurumlar.Any(k => k.Konum.Uzaklik(o.Konum) < 150 && AracDeposu.Sadelestir(k.Ad) == AracDeposu.Sadelestir(o.Ad)));
-        _gorunen = _kurumlar.Concat(osm).Where(y => (il is null || y.Il == il)
-            && sozcukler.All(AracDeposu.Sadelestir($"{y.Ad} {y.Il} {y.Adres}").Contains)).ToList();
+        var yerler = _tur == YerTuru.Sarj ? Osm.Yerler : KurumlarVeOsm();
+        _gorunen = yerler.Where(y => (il is null || y.Il == il)
+            && (sozcukler.Length == 0 || sozcukler.All(AracDeposu.Sadelestir($"{y.Ad} {y.Il} {y.Adres} {y.Soketler}").Contains))).ToList();
 
         _doluyor = true;
         _liste.Goster(_gorunen, BosYazisi());
@@ -152,18 +190,24 @@ public class RentACarEkrani : XtraUserControl
         AltBasligiYaz();
     }
 
+    /// <summary>Kurumun kendi işaretlediği yer, aynı yerin OpenStreetMap kaydının önüne geçer.</summary>
+    private IEnumerable<KiralamaYeri> KurumlarVeOsm() => _kayitli.Checked ? _kurumlar
+        : _kurumlar.Concat(Osm.Yerler.Where(o => !_kurumlar.Any(k => k.Konum.Uzaklik(o.Konum) < 150 && AracDeposu.Sadelestir(k.Ad) == AracDeposu.Sadelestir(o.Ad))));
+
+    private bool YalnizKayitlilar => _tur == YerTuru.Kiralama && _kayitli.Checked;
+
     private string BosYazisi() =>
-        _indiriliyor ? "Yerler alınıyor…"
-        : _osm.Count == 0 && !_kayitli.Checked ? "Yer listesi alınamadı. İnternetini denetleyip sayfayı yeniden aç."
-        : _kayitli.Checked && _kurumlar.Count == 0 ? "Henüz haritada yerini işaretleyen kurum yok."
+        Osm.Indiriliyor ? "Yerler alınıyor…"
+        : Osm.Yerler.Count == 0 && !YalnizKayitlilar ? "Yer listesi alınamadı. İnternetini denetleyip sayfayı yeniden aç."
+        : YalnizKayitlilar && _kurumlar.Count == 0 ? "Henüz haritada yerini işaretleyen kurum yok."
         : "Burada kayıtlı yer bulunamadı. Başka bir il ya da ad dene.";
 
     private void AltBasligiYaz()
     {
         _altBaslik.Text = _isaretleniyor
             ? _yeniYer is null ? "Haritayı yakınlaştır ve işyerinin tam yerine tıkla." : "Yer doğruysa kaydet, değilse başka bir noktaya tıkla."
-            : _indiriliyor && _osm.Count == 0 ? "Araç kiralama yerleri OpenStreetMap'ten alınıyor…"
-            : $"{_gorunen.Count:N0} yer{(_alindi is { } an ? $" · Liste tarihi {an.ToLocalTime():d MMMM yyyy}, gitmeden önce arayıp sormak iyi olur" : "")}";
+            : Osm.Indiriliyor && Osm.Yerler.Count == 0 ? "Yerler OpenStreetMap'ten alınıyor…"
+            : $"{_gorunen.Count:N0} yer{(Osm.Alindi is { } an ? $" · Liste tarihi {an.ToLocalTime():d MMMM yyyy}, {(_tur == YerTuru.Sarj ? "gitmeden önce işletmenin uygulamasına bakmak iyi olur" : "gitmeden önce arayıp sormak iyi olur")}" : "")}";
     }
 
     // ---------- Harita ----------
@@ -208,13 +252,15 @@ public class RentACarEkrani : XtraUserControl
     {
         _noktalar.Items.BeginUpdate();
         _noktalar.Items.Clear();
+        var yesil = Tema.Renk("Musait");
+        var sarj = _tur == YerTuru.Sarj;
         // Kayıtlı kurumlar büyük ve en üstte çizilir
         foreach (var yer in _gorunen.Reverse())
         {
             var nokta = new MapDot
             {
                 Location = Nokta(yer.Konum), Size = yer.Kayitli ? 20 : 13, Tag = yer, ToolTipPattern = "{ad}",
-                Fill = yer.Kayitli ? Tema.Altin : Tema.AltinUstu, Stroke = yer.Kayitli ? Tema.AltinUstu : Tema.Altin, StrokeWidth = 2,
+                Fill = sarj ? yesil : yer.Kayitli ? Tema.Altin : Tema.AltinUstu, Stroke = sarj || yer.Kayitli ? Tema.AltinUstu : Tema.Altin, StrokeWidth = 2,
                 HighlightedFill = Tema.AltinAcik, HighlightedStroke = Tema.AltinUstu
             };
             nokta.Attributes.Add(new MapItemAttribute { Name = "ad", Type = typeof(string), Value = yer.Ad });
@@ -354,7 +400,7 @@ public class RentACarEkrani : XtraUserControl
     private void DugmeleriYenile()
     {
         var kurum = Uygulama.Hesap as KurumHesabi;
-        _isaretle.Visible = kurum is not null;
+        _isaretle.Visible = kurum is not null && _tur == YerTuru.Kiralama;
         _vazgec.Visible = _isaretleniyor;
         _isaretle.Enabled = !_isaretleniyor || _yeniYer is not null;
         Tema.AnaDugme(_isaretle, _isaretleniyor ? "Yerimi kaydet" : kurum?.Konum is null ? "Yerimi işaretle" : "Yerimi değiştir");

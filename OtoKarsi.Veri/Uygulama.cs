@@ -19,6 +19,7 @@ public static class Uygulama
     public static IAracOnerici Onerici { get; set; } = new GeminiOnerici(() => null);
     public static GoogleGirisi Google { get; set; } = new(() => null, _ => { });
     public static IKiralamaYerleri KiralamaYerleri { get; set; } = new OsmYerleri(() => Yerel.Ayarlar);
+    public static IKiralamaYerleri SarjYerleri { get; set; } = new OsmYerleri(() => Yerel.Ayarlar, YerTuru.Sarj);
     public static IHavaDurumu HavaDurumu { get; set; } = new OpenMeteo();
 
     public static event Action? AraclarDegisti;
