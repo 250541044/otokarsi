@@ -14,6 +14,10 @@ public interface IIlanKayitlari
     Dictionary<int, int> ModelSayilari();
     void Sil(int ilanId, Hesap yapan);
     byte[]? Fotograf(int ilanId);
+    /// <summary>İlan son hâliyle. Silinmişse null.</summary>
+    Ilan? Getir(int ilanId);
+    /// <summary>İlan bir kez daha açıldı.</summary>
+    void GoruntulendiSay(int ilanId);
     /// <summary>Bu model için daha önce yazılmış donanım paketleri.</summary>
     List<string> Donanimlar(int aracId);
 }
@@ -54,6 +58,7 @@ public class IlanKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IIlanKayitl
             kayit.Sehir = ilan.Sehir;
             kayit.Aciklama = ilan.Aciklama;
             kayit.Yayinda = ilan.Yayinda;
+            if (ilan.Yayinda) kayit.Satildi = null; // yeniden yayına alınan araç satılmamıştır
             kayit.Koltuk = ilan.Koltuk;
             kayit.Bagaj = ilan.Bagaj;
             kayit.Tuketim = ilan.Tuketim;
@@ -88,6 +93,11 @@ public class IlanKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IIlanKayitl
     });
 
     public byte[]? Fotograf(int ilanId) => Oku(db => db.IlanFotograflari.AsNoTracking().FirstOrDefault(f => f.IlanId == ilanId)?.Veri);
+
+    public Ilan? Getir(int ilanId) => Oku(db => db.Ilanlar.AsNoTracking().Include(i => i.Kurum).SingleOrDefault(i => i.Id == ilanId));
+
+    public void GoruntulendiSay(int ilanId) =>
+        Yaz(db => db.Ilanlar.Where(i => i.Id == ilanId).ExecuteUpdate(s => s.SetProperty(i => i.Goruntulenme, i => (i.Goruntulenme ?? 0) + 1)));
 
     public List<string> Donanimlar(int aracId) => Oku(db =>
         db.Ilanlar.Where(i => i.AracId == aracId && i.Donanim != "").Select(i => i.Donanim).Distinct().OrderBy(d => d).ToList());

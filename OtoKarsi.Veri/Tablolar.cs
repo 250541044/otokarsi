@@ -52,6 +52,10 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
     public DbSet<Hesap> Hesaplar => Set<Hesap>();
     public DbSet<Ilan> Ilanlar => Set<Ilan>();
     public DbSet<IlanFotografi> IlanFotograflari => Set<IlanFotografi>();
+    public DbSet<Talep> Talepler => Set<Talep>();
+    public DbSet<Degerlendirme> Degerlendirmeler => Set<Degerlendirme>();
+    public DbSet<Favori> Favoriler => Set<Favori>();
+    public DbSet<Mesaj> Mesajlar => Set<Mesaj>();
     public DbSet<AyarKaydi> Ayarlar => Set<AyarKaydi>();
 
     protected override void OnModelCreating(ModelBuilder model)
@@ -106,6 +110,36 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
         {
             f.ToTable("ilan_fotograflari");
             f.HasKey(x => x.IlanId);
+        });
+        model.Entity<Talep>(t =>
+        {
+            t.ToTable("talepler");
+            t.Property(x => x.Tutar).HasConversion<long>();
+            t.Property(x => x.Tur).HasConversion<string>();
+            t.Property(x => x.Durum).HasConversion<string>();
+            t.HasOne<Ilan>().WithMany().HasForeignKey(x => x.IlanId).OnDelete(DeleteBehavior.SetNull);
+            t.HasOne(x => x.Kullanici).WithMany().HasForeignKey(x => x.KullaniciId).OnDelete(DeleteBehavior.Cascade);
+            t.HasOne(x => x.Kurum).WithMany().HasForeignKey(x => x.KurumId).OnDelete(DeleteBehavior.Cascade);
+            t.HasOne(x => x.Degerlendirme).WithOne().HasForeignKey<Degerlendirme>(d => d.TalepId).OnDelete(DeleteBehavior.Cascade);
+        });
+        model.Entity<Degerlendirme>(d =>
+        {
+            d.ToTable("degerlendirmeler");
+            d.HasKey(x => x.TalepId);
+            d.HasOne<KurumHesabi>().WithMany().HasForeignKey(x => x.KurumId).OnDelete(DeleteBehavior.Cascade);
+        });
+        model.Entity<Favori>(f =>
+        {
+            f.ToTable("favoriler");
+            f.HasKey(x => new { x.KullaniciId, x.IlanId });
+            f.HasOne<KullaniciHesabi>().WithMany().HasForeignKey(x => x.KullaniciId).OnDelete(DeleteBehavior.Cascade);
+            f.HasOne(x => x.Ilan).WithMany().HasForeignKey(x => x.IlanId).OnDelete(DeleteBehavior.Cascade);
+        });
+        model.Entity<Mesaj>(m =>
+        {
+            m.ToTable("mesajlar");
+            m.HasOne(x => x.Kullanici).WithMany().HasForeignKey(x => x.KullaniciId).OnDelete(DeleteBehavior.Cascade);
+            m.HasOne(x => x.Kurum).WithMany().HasForeignKey(x => x.KurumId).OnDelete(DeleteBehavior.Cascade);
         });
         model.Entity<AyarKaydi>(a =>
         {

@@ -37,6 +37,10 @@ public class Ilan
     public string Sehir { get; set; } = "";
     public string Aciklama { get; set; } = "";
     public bool Yayinda { get; set; } = true;
+    /// <summary>Satın alma talebi kabul edilince true olur.</summary>
+    public bool? Satildi { get; internal set; }
+    /// <summary>İlanın kurum dışındaki kişilerce kaç kez açıldığı.</summary>
+    public int? Goruntulenme { get; internal set; }
     public DateTime Tarih { get; set; } = DateTime.UtcNow;
 
     /// <summary>0 ise fotoğraf yok. Fotoğraf her değiştiğinde bir artar.</summary>
@@ -93,6 +97,7 @@ public class Ilan
     /// <summary>Kartlardaki kısa satır: "5 koltuk · 470 L bagaj · 4,1 L/100 km". Bilinen yoksa boş.</summary>
     public string KisaAyrinti => string.Join(" · ", new[] { Koltuk is { } k ? $"{k} koltuk" : null, Bagaj is { } b ? $"{b} L bagaj" : null, TuketimMetni }.OfType<string>());
 
+    public string DurumAdi => Satildi == true ? "Satıldı" : Yayinda ? "Yayında" : "Yayında değil";
     public string TurAdi => Tur == IlanTuru.Satilik ? "Satılık" : "Kiralık";
     public string FiyatMetni => Tur == IlanTuru.Satilik ? $"₺ {Fiyat:N0}" : $"₺ {Fiyat:N0} / gün";
 

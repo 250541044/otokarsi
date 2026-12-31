@@ -67,6 +67,10 @@ public abstract class Hesap
 public class KullaniciHesabi : Hesap
 {
     public string AdSoyad { get; set; } = "";
+    /// <summary>Son talepte yazdığı numara, sonraki talepte hazır gelir.</summary>
+    public string? CepTelefonu { get; set; }
+    /// <summary>Google ile giren hesabın Google'daki değişmeyen numarası.</summary>
+    public string? GoogleKimlik { get; internal set; }
     public override HesapTuru Tur => HesapTuru.Kullanici;
     public override string GorunenAd => AdSoyad;
 }
@@ -81,6 +85,10 @@ public class KurumHesabi : Hesap
     public string Telefon { get; set; } = "";
     public string Sehir { get; set; } = "";
     public bool Onayli { get; set; }
+    // Kurum panelinden doldurulan tanıtım bilgileri. Yazılmamışsa boştur.
+    public string? Adres { get; set; }
+    public string? CalismaSaatleri { get; set; }
+    public string? Hakkinda { get; set; }
     // Kurumun haritada işaretlediği yer. İşaretlenmemişse boştur.
     public double? Enlem { get; internal set; }
     public double? Boylam { get; internal set; }

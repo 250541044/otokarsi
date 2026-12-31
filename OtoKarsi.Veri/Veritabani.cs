@@ -1,6 +1,9 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace OtoKarsi.Veri;
@@ -14,6 +17,9 @@ public abstract class Veritabani
     public IAracKayitlari Araclar { get; }
     public IHesapKayitlari Hesaplar { get; }
     public IIlanKayitlari Ilanlar { get; }
+    public ITalepKayitlari Talepler { get; }
+    public IFavoriKayitlari Favoriler { get; }
+    public IMesajKayitlari Mesajlar { get; }
     public IAyarKayitlari Ayarlar { get; }
 
     /// <summary>İnternetteki ortak veritabanı mı?</summary>
@@ -25,10 +31,29 @@ public abstract class Veritabani
         Araclar = new AracKayitlari(Ac);
         Hesaplar = new HesapKayitlari(Ac);
         Ilanlar = new IlanKayitlari(Ac);
+        Talepler = new TalepKayitlari(Ac);
+        Favoriler = new FavoriKayitlari(Ac);
+        Mesajlar = new MesajKayitlari(Ac);
         Ayarlar = new AyarKayitlari(Ac);
     }
 
     protected OtoKarsiBaglami Ac() => new(_secenekler);
+
+    /// <summary>Sonraki sürümlerde eklenen tabloları kurulmuş veritabanına ekler. Var olan tablolara dokunmaz.</summary>
+    /// <param name="tabloSorgusu">Var olan tabloların adlarını döndüren SQL.</param>
+    protected static void EksikTablolariEkle(OtoKarsiBaglami db, string tabloSorgusu)
+    {
+        var olan = db.Database.SqlQueryRaw<string>(tabloSorgusu).ToHashSet();
+        var model = db.GetService<IDesignTimeModel>().Model;
+        var islemler = db.GetService<IMigrationsModelDiffer>().GetDifferences(null, model.GetRelationalModel()).Where(i => i switch
+        {
+            CreateTableOperation t => !olan.Contains(t.Name),
+            CreateIndexOperation x => !olan.Contains(x.Table),
+            _ => false
+        }).ToList();
+        if (islemler.Count == 0) return;
+        foreach (var komut in db.GetService<IMigrationsSqlGenerator>().Generate(islemler, model)) db.Database.ExecuteSqlRaw(komut.CommandText);
+    }
 
     /// <summary>
     /// Sonraki sürümlerde eklenen sütunları var olan tablolara ekler. EnsureCreated ve CreateTables kurulmuş tabloyu değiştirmez.
@@ -69,6 +94,7 @@ public class YerelVeritabani : Veritabani
         using var db = Ac();
         db.Database.EnsureCreated();
         KurumTuruSutunuEkle(db);
+        EksikTablolariEkle(db, "SELECT name AS Value FROM sqlite_master WHERE type = 'table'");
         EksikSutunlariEkle(db, "SELECT name AS Value FROM pragma_table_info({0})");
         HazirListeyiYukle(db);
     }
@@ -115,7 +141,11 @@ public class OrtakVeritabani : Veritabani
         // EnsureCreated burada kullanılamaz: Supabase'in kendi tablolarını görüp "zaten kurulmuş" sanıyor
         var kurulu = db.Database.SqlQueryRaw<bool>($"SELECT to_regclass('{Sema}.ayarlar') IS NOT NULL AS \"Value\"").Single();
         if (!kurulu) db.GetService<IRelationalDatabaseCreator>().CreateTables();
-        else EksikSutunlariEkle(db, $"SELECT column_name::text AS \"Value\" FROM information_schema.columns WHERE table_schema = '{Sema}' AND table_name = {{0}}");
+        else
+        {
+            EksikTablolariEkle(db, $"SELECT table_name::text AS \"Value\" FROM information_schema.tables WHERE table_schema = '{Sema}'");
+            EksikSutunlariEkle(db, $"SELECT column_name::text AS \"Value\" FROM information_schema.columns WHERE table_schema = '{Sema}' AND table_name = {{0}}");
+        }
         HazirListeyiYukle(db);
         islem.Commit();
     }

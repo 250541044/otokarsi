@@ -23,6 +23,10 @@ public interface IHesapKayitlari
     void KurumOnayla(int kurumId, bool onay);
     /// <summary>Kurumun haritadaki yerini kaydeder. Yer Türkiye dışındaysa HesapHatasi verir.</summary>
     void KonumKaydet(int kurumId, Konum konum);
+    /// <summary>Kurumun adını, telefonunu ve tanıtım bilgilerini kaydeder.</summary>
+    void KurumBilgisiKaydet(KurumHesabi kurum);
+    /// <summary>Google hesabına bağlı kullanıcıyı bulur, yoksa açar.</summary>
+    KullaniciHesabi GoogleIleGir(string googleKimlik, string adSoyad);
     /// <summary>Hesabın sahibi kendi şifresini değiştirir. Eski şifre yanlışsa HesapHatasi verir.</summary>
     void SifreDegistir(int hesapId, string eski, string yeni);
     /// <summary>Şifresini unutan kurum ya da kullanıcıya yönetici yeni şifre verir. Yönetici şifresi bu yoldan değişmez.</summary>
@@ -157,6 +161,42 @@ public class HesapKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IHesapKayi
             kurum.Enlem = konum.Enlem;
             kurum.Boylam = konum.Boylam;
         });
+    }
+
+    public void KurumBilgisiKaydet(KurumHesabi kurum)
+    {
+        if (kurum.Unvan.Trim() == "") throw new HesapHatasi("Kurum adını yaz.");
+        if (kurum.Telefon.Count(char.IsDigit) != 11) throw new HesapHatasi("Telefonu 11 hane olarak yaz.");
+        if (kurum.Sehir == "") throw new HesapHatasi("Şehir seç.");
+        Yaz(db =>
+        {
+            if (Bul(db, kurum.Id) is not KurumHesabi kayit) throw new HesapHatasi("Bu hesap artık yok.");
+            kayit.Unvan = kurum.Unvan.Trim();
+            kayit.Telefon = kurum.Telefon.Trim();
+            kayit.Sehir = kurum.Sehir;
+            kayit.Adres = kurum.Adres?.Trim();
+            kayit.CalismaSaatleri = kurum.CalismaSaatleri?.Trim();
+            kayit.Hakkinda = kurum.Hakkinda?.Trim();
+        });
+    }
+
+    public KullaniciHesabi GoogleIleGir(string googleKimlik, string adSoyad)
+    {
+        if (string.IsNullOrWhiteSpace(googleKimlik)) throw new HesapHatasi("Google hesap bilgisi gelmedi, yeniden dene.");
+        KullaniciHesabi hesap = null!;
+        Yaz(db =>
+        {
+            if (db.Hesaplar.OfType<KullaniciHesabi>().FirstOrDefault(k => k.GoogleKimlik == googleKimlik) is { } eski)
+            {
+                hesap = eski;
+                return;
+            }
+            hesap = new KullaniciHesabi { AdSoyad = string.IsNullOrWhiteSpace(adSoyad) ? "Google kullanıcısı" : adSoyad.Trim(), GoogleKimlik = googleKimlik };
+            // Bu hesaba şifreyle girilmez: kimsenin bilmediği rastgele bir şifre konur
+            hesap.GirisBilgisiVer("google-" + googleKimlik, Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)));
+            db.Hesaplar.Add(hesap);
+        });
+        return hesap;
     }
 
     public List<KullaniciHesabi> Kullanicilar() =>
