@@ -220,6 +220,8 @@ erDiagram
 
 Şifreler açık yazılmaz, tuzlanmış özetleri (PBKDF2) saklanır.
 
+Telefonun 11 hane olması iki yerde denetlenir: kaydetmeden önce C# tarafında, kayıt sırasında veritabanındaki `CHECK` kuralıyla. SQLite kurulmuş tabloya `CHECK` ekleyemediği için eski yerel kayıtlarda aynı işi tetikleyici (trigger) yapar.
+
 ## Veriler ve görseller
 
 - Katalogdaki araç değerleri ve teknik bilgiler **örnektir**.

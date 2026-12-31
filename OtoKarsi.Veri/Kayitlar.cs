@@ -133,6 +133,7 @@ public class HesapKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IHesapKayi
 
     public void Ekle(Hesap hesap) => Yaz(db =>
     {
+        if (hesap is KurumHesabi kurum && !TelefonKurali.Gecerli(kurum.Telefon)) throw new HesapHatasi(TelefonKurali.Uyari);
         if (db.Hesaplar.Any(h => h.Anahtar == hesap.Anahtar)) throw new HesapHatasi("Bu kullanıcı adı alınmış, başka bir ad dene.");
         db.Hesaplar.Add(hesap);
     });
@@ -166,7 +167,7 @@ public class HesapKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IHesapKayi
     public void KurumBilgisiKaydet(KurumHesabi kurum)
     {
         if (kurum.Unvan.Trim() == "") throw new HesapHatasi("Kurum adını yaz.");
-        if (kurum.Telefon.Count(char.IsDigit) != 11) throw new HesapHatasi("Telefonu 11 hane olarak yaz.");
+        if (!TelefonKurali.Gecerli(kurum.Telefon)) throw new HesapHatasi(TelefonKurali.Uyari);
         if (kurum.Sehir == "") throw new HesapHatasi("Şehir seç.");
         Yaz(db =>
         {

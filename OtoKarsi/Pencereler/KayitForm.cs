@@ -39,7 +39,7 @@ public class KayitForm : HesapFormu
         if (_kurum)
         {
             Dolu(_unvan, "Kurum adını yaz.");
-            if (_telefon.Text.Count(char.IsDigit) != 11) Hata(_telefon, "Telefonu 11 hane olarak yaz.");
+            if (!TelefonKurali.Gecerli(_telefon.Text)) Hata(_telefon, TelefonKurali.Uyari);
             Dolu(_sehir, "Şehir seç.");
         }
         else Dolu(_adSoyad, "Adını ve soyadını yaz.");

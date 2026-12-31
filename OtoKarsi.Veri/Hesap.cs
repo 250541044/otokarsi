@@ -13,6 +13,23 @@ public static class HesapTurleri
     };
 }
 
+/// <summary>Telefon 11 hanedir. Aynı kural kaydetmeden önce programda, kayıt sırasında da veritabanında denetlenir.</summary>
+public static class TelefonKurali
+{
+    public const int Hane = 11;
+    public const string Uyari = "Telefonu 11 hane olarak yaz.";
+
+    public static bool Gecerli(string telefon) => telefon.Count(char.IsAsciiDigit) == Hane;
+
+    /// <summary>Kuralın CHECK hali: yazının uzunluğundan rakamsız uzunluğu çıkınca hane sayısı kalır. Boş (NULL) değer kurala takılmaz.</summary>
+    internal static string Sql(string sutun)
+    {
+        var rakamsiz = $"\"{sutun}\"";
+        for (var rakam = 0; rakam <= 9; rakam++) rakamsiz = $"replace({rakamsiz}, '{rakam}', '')";
+        return $"length(\"{sutun}\") - length({rakamsiz}) = {Hane}";
+    }
+}
+
 /// <summary>Programa giriş yapan herkesin ortak özellikleri. Neye izni olduğunu her hesap türü kendisi söyler.</summary>
 public abstract class Hesap
 {

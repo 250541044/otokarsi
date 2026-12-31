@@ -81,7 +81,11 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
         // Üç hesap türü tek tabloda durur, "tur" sütunu hangisi olduğunu söyler
         model.Entity<Hesap>(h =>
         {
-            h.ToTable("hesaplar");
+            h.ToTable("hesaplar", t =>
+            {
+                t.HasCheckConstraint("CK_hesaplar_Telefon", TelefonKurali.Sql(nameof(KurumHesabi.Telefon)));
+                t.HasCheckConstraint("CK_hesaplar_CepTelefonu", TelefonKurali.Sql(nameof(KullaniciHesabi.CepTelefonu)));
+            });
             h.HasIndex(x => x.Anahtar).IsUnique();
             h.Property(x => x.Tuz);
             h.Property(x => x.Ozet);
@@ -114,7 +118,7 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
         });
         model.Entity<Talep>(t =>
         {
-            t.ToTable("talepler");
+            t.ToTable("talepler", tablo => tablo.HasCheckConstraint("CK_talepler_Telefon", TelefonKurali.Sql(nameof(Talep.Telefon))));
             t.Property(x => x.Tutar).HasConversion<long>();
             t.Property(x => x.Tur);
             t.HasQueryFilter(x => x.Tur == Ilan.Kiralik);

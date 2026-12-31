@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -74,6 +75,10 @@ public abstract class Veritabani
         }
     }
 
+    /// <summary>Modelde tanımlı CHECK kuralları. Kurulmuş tabloya her veritabanı kendi yoluyla ekler.</summary>
+    protected static IEnumerable<ICheckConstraint> Kurallar(OtoKarsiBaglami db) =>
+        db.GetService<IDesignTimeModel>().Model.GetRelationalModel().Tables.SelectMany(t => t.CheckConstraints);
+
     /// <summary>İlk kurulumda hazır araç listesini ekler. Yarıda kalmasın diye hepsi tek SaveChanges (tek işlem) ile yazılır.</summary>
     protected static void HazirListeyiYukle(OtoKarsiBaglami db)
     {
@@ -85,7 +90,7 @@ public abstract class Veritabani
 }
 
 /// <summary>Programın yanındaki SQLite dosyası. Bu bilgisayarın ayarları hep buradadır; internet yokken kayıtlar için de kullanılır.</summary>
-public class YerelVeritabani : Veritabani
+public partial class YerelVeritabani : Veritabani
 {
     public override bool Ortak => false;
 
@@ -95,8 +100,29 @@ public class YerelVeritabani : Veritabani
         db.Database.EnsureCreated();
         EksikTablolariEkle(db, "SELECT name AS Value FROM sqlite_master WHERE type = 'table'");
         EksikSutunlariEkle(db, "SELECT name AS Value FROM pragma_table_info({0})");
+        EksikKurallariEkle(db);
         HazirListeyiYukle(db);
     }
+
+    // SQLite var olan tabloya CHECK ekleyemez, aynı işi yazmadan önce çalışan tetikleyici yapar
+    private static void EksikKurallariEkle(OtoKarsiBaglami db)
+    {
+        var tablolar = db.Database.SqlQueryRaw<string>("SELECT sql AS Value FROM sqlite_master WHERE type = 'table'").ToList();
+        foreach (var kural in Kurallar(db).Where(k => !tablolar.Any(t => t.Contains(k.Name!))))
+        {
+            var tablo = kural.EntityType.GetTableName();
+            var sutunlar = string.Join(", ", Sutunlar().Matches(kural.Sql).Select(m => m.Value).Distinct());
+            foreach (var (ek, olay) in new[] { ("ekle", "INSERT"), ("degistir", "UPDATE OF " + sutunlar) })
+            {
+                var komut = $"CREATE TRIGGER IF NOT EXISTS \"{kural.Name}_{ek}\" BEFORE {olay} ON \"{tablo}\" WHEN NOT ({Sutunlar().Replace(kural.Sql, "NEW.$0")}) "
+                    + $"BEGIN SELECT RAISE(ABORT, 'CHECK constraint failed: {kural.Name}'); END";
+                db.Database.ExecuteSqlRaw(komut);
+            }
+        }
+    }
+
+    [GeneratedRegex("\"\\w+\"")]
+    private static partial Regex Sutunlar();
 
     private static DbContextOptions<OtoKarsiBaglami> Secenekler(string dosyaYolu)
     {
@@ -135,8 +161,19 @@ public class OrtakVeritabani : Veritabani
         {
             EksikTablolariEkle(db, $"SELECT table_name::text AS \"Value\" FROM information_schema.tables WHERE table_schema = '{Sema}'");
             EksikSutunlariEkle(db, $"SELECT column_name::text AS \"Value\" FROM information_schema.columns WHERE table_schema = '{Sema}' AND table_name = {{0}}");
+            EksikKurallariEkle(db);
         }
         HazirListeyiYukle(db);
         islem.Commit();
     }
+
+    // NOT VALID: eski satırlar taranmaz, kural bundan sonra yazılan satırlarda çalışır
+    private static void EksikKurallariEkle(OtoKarsiBaglami db)
+    {
+        var olan = db.Database.SqlQueryRaw<string>($"SELECT conname::text AS \"Value\" FROM pg_constraint WHERE contype = 'c' AND connamespace = '{Sema}'::regnamespace").ToHashSet();
+        foreach (var komut in Kurallar(db).Where(k => !olan.Contains(k.Name!)).Select(KuralKomutu)) db.Database.ExecuteSqlRaw(komut);
+    }
+
+    internal static string KuralKomutu(ICheckConstraint kural) =>
+        $"ALTER TABLE \"{Sema}\".\"{kural.EntityType.GetTableName()}\" ADD CONSTRAINT \"{kural.Name}\" CHECK ({kural.Sql}) NOT VALID";
 }

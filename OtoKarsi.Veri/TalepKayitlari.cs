@@ -33,7 +33,7 @@ public class TalepKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), ITalepKayi
     public Talep Kirala(int ilanId, DateOnly baslangic, DateOnly bitis, string telefon, string not, Hesap yapan)
     {
         if (yapan is not KullaniciHesabi) throw new KayitHatasi("Talebi yalnızca kullanıcı hesabı gönderebilir.");
-        if (telefon.Count(char.IsDigit) != 11) throw new KayitHatasi("Telefonu 11 hane olarak yaz.");
+        if (!TelefonKurali.Gecerli(telefon)) throw new KayitHatasi(TelefonKurali.Uyari);
         Talep talep = null!;
         Yaz(db =>
         {
