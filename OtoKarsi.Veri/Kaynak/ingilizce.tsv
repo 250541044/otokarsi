@@ -928,6 +928,34 @@ Günlük fiyat, renk ve kilometre gibi bilgiler ancak ilanda belli olur.	Details
 Anlattığına göre kiralık araçlardan seçtim.	I picked from the rental cars based on what you told me.
 Şunlara uyan kiralık araçlardan seçtim: {}.	I picked from the rental cars that match: {}.
 Burada araç satılmaz, yalnızca kiralanır.	Cars are not sold here, only rented.
+Konuşmalar	Conversations
+Kişi ya da mesaj ara	Search people or messages
+Aramana uyan konuşma yok.	No conversation matches your search.
+Talebi aç →	Open request →
+Aracı mesajdan çıkar	Remove the car from the message
+Mesajını yaz	Write your message
+Mesajın	Your message
+İlanı aç	Open listing
+Sohbeti başlat	Start the conversation
+Araç bu tarihlerde müsait mi?	Is the car available on these dates?
+Depozitoyu nasıl ödüyorum?	How do I pay the deposit?
+Aracı havalimanında teslim alabilir miyim?	Can I pick up the car at the airport?
+Günlük kilometre sınırı var mı?	Is there a daily mileage limit?
+Bebek koltuğu var mı?	Do you have a baby seat?
+Merhaba, nasıl yardımcı olabilirim?	Hello, how can I help?
+Araç bu tarihlerde müsait, ilandan talep gönderebilirsin.	The car is available on these dates, you can send a request from the listing.
+Depozito araç dönünce iade edilir.	The deposit is refunded when the car is returned.
+Gelirken ehliyetini ve kimliğini getir.	Please bring your driving licence and ID.
+Araç hazır, seni bekliyoruz.	The car is ready, we are expecting you.
+Henüz mesajın yok. Bir ilanı açıp "Mesaj yaz" düğmesine basarak rent a car'a soru sorabilirsin.	You have no messages yet. Open a listing and press "Send message" to ask the rental company a question.
+Bu ilan artık yok	This listing is no longer available
+✓✓ Görüldü	✓✓ Seen
+Merak ettiğini sor ya da aşağıdaki hazır sorulardan birine bas.	Ask what you want to know, or tap one of the ready-made questions below.
+Cevap gelince burada ve menüde görürsün.	You will see the reply here and in the menu.
+Dün	Yesterday
+Sen: 	You: 
+Sohbet: {}	Chat: {}
+Rent a car'lara müşteri hesabıyla yazılır.	You need a customer account to message rental companies.
 # Yer adları
 {} Kalesi	{} Castle
 {} Köprüsü	{} Bridge

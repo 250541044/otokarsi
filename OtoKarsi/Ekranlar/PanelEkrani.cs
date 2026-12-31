@@ -29,12 +29,18 @@ public abstract class PanelEkrani : XtraUserControl
         _icerik.Controls.AddRange([_sekmeler, _baslik]);
         Controls.Add(_icerik);
         _mesajlar.Degisti += BildirimYenile;
+        _mesajlar.IlanIstendi += IlaniAc;
+        _mesajlar.TalepIstendi += TalepleriAc;
+        _mesajlar.Bakiliyor = () => FindForm() is { WindowState: not FormWindowState.Minimized };
     }
 
     protected abstract string Baslik { get; }
 
     /// <summary>Türeyen sınıfın sekmelerini yeniden okur.</summary>
     protected abstract void SekmeleriYenile();
+
+    /// <summary>Sohbetteki "Talebi aç" düğmesi.</summary>
+    protected abstract void TalepleriAc();
 
     /// <summary>Türeyen sınıf sekmelerini ekledikten sonra çağırır.</summary>
     protected void Bitir()
@@ -68,7 +74,8 @@ public abstract class PanelEkrani : XtraUserControl
         BildirimYenile();
     }
 
-    public void MesajlariAc(int karsiId)
+    /// <param name="karsiId">Verilmezse son konuşma açılır.</param>
+    public void MesajlariAc(int? karsiId = null)
     {
         _sekmeler.SelectedTabPage = _mesajSekmesi;
         _mesajlar.Yenile(karsiId);
@@ -109,10 +116,12 @@ public class HesabimEkrani : PanelEkrani
         _talepSekmesi = Sekme("Taleplerim", _talepler);
         _favoriSekmesi = Sekme("Favorilerim", favoriler);
         MesajSekmesiEkle();
-        _talepler.MesajIstendi += MesajlariAc;
+        _talepler.MesajIstendi += id => MesajlariAc(id);
         _favoriler.IlanIstendi += IlaniAc;
         Bitir();
     }
+
+    protected override void TalepleriAc() => SekmeyeGec(_talepSekmesi);
 
     protected override string Baslik => $"Merhaba, {Uygulama.Hesap!.GorunenAd}";
 

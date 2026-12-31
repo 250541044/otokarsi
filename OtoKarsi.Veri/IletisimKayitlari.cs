@@ -46,15 +46,17 @@ public class FavoriKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IFavoriKa
 public interface IMesajKayitlari
 {
     /// <summary>Gönderen kullanıcıysa kuruma, kurumsa kullanıcıya yazar.</summary>
-    void Gonder(Hesap gonderen, int aliciId, string metin, string konu = "");
+    /// <param name="konu">Mesaj bir ilan hakkındaysa o ilan.</param>
+    void Gonder(Hesap gonderen, int aliciId, string metin, Ilan? konu = null);
     List<Konusma> Konusmalar(Hesap hesap);
     /// <summary>İki taraf arasındaki yazışma, eskiden yeniye. Karşı tarafın yazdıkları okundu olur.</summary>
     List<Mesaj> Ac(Hesap hesap, int karsiId);
+    int OkunmamisSayisi(Hesap hesap);
 }
 
 public class MesajKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IMesajKayitlari
 {
-    public void Gonder(Hesap gonderen, int aliciId, string metin, string konu = "")
+    public void Gonder(Hesap gonderen, int aliciId, string metin, Ilan? konu = null)
     {
         metin = metin.Trim();
         if (metin == "") throw new KayitHatasi("Boş mesaj gönderilemez.");
@@ -74,7 +76,8 @@ public class MesajKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IMesajKayi
             else if (alici is not KurumHesabi { Onayli: true }) throw new KayitHatasi("Bu kurum artık mesaj almıyor.");
             db.Mesajlar.Add(new Mesaj
             {
-                KullaniciId = kurumYazdi ? aliciId : gonderen.Id, KurumId = kurumYazdi ? gonderen.Id : aliciId, KurumYazdi = kurumYazdi, Metin = metin, Konu = konu
+                KullaniciId = kurumYazdi ? aliciId : gonderen.Id, KurumId = kurumYazdi ? gonderen.Id : aliciId, KurumYazdi = kurumYazdi, Metin = metin,
+                IlanId = konu?.Id, Konu = konu is null ? "" : $"{db.Araclar.Where(a => a.Id == konu.AracId).Select(a => a.Marka.Ad + " " + a.Model).SingleOrDefault()} · {konu.Yil} · {konu.FiyatMetni}"
             });
         });
     }
@@ -88,9 +91,16 @@ public class MesajKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IMesajKayi
             {
                 var son = g.MaxBy(m => m.Id)!;
                 return new Konusma(g.Key, kurum ? son.Kullanici!.AdSoyad : son.Kurum!.Unvan, son.Metin.ReplaceLineEndings(" "), son.Tarih,
-                    g.Count(m => m.KurumYazdi != kurum && !m.Okundu));
+                    g.Count(m => m.KurumYazdi != kurum && !m.Okundu), son.KurumYazdi == kurum);
             }).OrderByDescending(k => k.Tarih).ToList());
     }
+
+    public int OkunmamisSayisi(Hesap hesap) => Oku(db => hesap switch
+    {
+        KurumHesabi => db.Mesajlar.Count(m => m.KurumId == hesap.Id && !m.KurumYazdi && !m.Okundu),
+        KullaniciHesabi => db.Mesajlar.Count(m => m.KullaniciId == hesap.Id && m.KurumYazdi && !m.Okundu),
+        _ => 0
+    });
 
     public List<Mesaj> Ac(Hesap hesap, int karsiId)
     {

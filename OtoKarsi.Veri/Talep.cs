@@ -93,15 +93,18 @@ public class Mesaj
     public int KurumId { get; set; }
     public KurumHesabi? Kurum { get; set; }
     public bool KurumYazdi { get; set; }
-    /// <summary>Mesaj bir ilandan yazıldıysa ilanın adı.</summary>
+    /// <summary>Mesaj bir ilandan yazıldıysa ilanın o andaki adı ve fiyatı.</summary>
     public string Konu { get; set; } = "";
+    /// <summary>Konu olan ilan. Sonradan silinmiş olabilir.</summary>
+    public int? IlanId { get; set; }
     public string Metin { get; set; } = "";
     public bool Okundu { get; set; }
     public DateTime Tarih { get; set; } = DateTime.UtcNow;
 }
 
 /// <summary>Mesajlar sayfasının solundaki satır.</summary>
-public record Konusma(int KarsiId, string KarsiAdi, string SonMesaj, DateTime Tarih, int Okunmamis);
+/// <param name="SonuBenim">Son mesajı bakan kişinin kendisi yazmış.</param>
+public record Konusma(int KarsiId, string KarsiAdi, string SonMesaj, DateTime Tarih, int Okunmamis, bool SonuBenim);
 
 /// <summary>Kurum panelinin üstündeki sayılar.</summary>
 public record KurumOzeti(int Ilan, int Yayinda, int Goruntulenme, int Favori, int BekleyenTalep, int OkunmamisMesaj, decimal Ciro,

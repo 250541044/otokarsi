@@ -13,6 +13,7 @@ public partial class KiralamaListesi : UserControl
     public event Action<KiralamaYeri>? YolIstendi;
     public event Action<KiralamaYeri>? SiteIstendi;
     public event Action<KiralamaYeri>? IlanlarIstendi;
+    public event Action<KiralamaYeri>? MesajIstendi;
 
     public KiralamaListesi()
     {
@@ -41,7 +42,7 @@ public partial class KiralamaListesi : UserControl
     {
         var dugme = (Button)gonderen;
         if (dugme.DataContext is not KiralamaYeri yer) return;
-        (dugme.Tag switch { "yol" => YolIstendi, "site" => SiteIstendi, _ => IlanlarIstendi })?.Invoke(yer);
+        (dugme.Tag switch { "yol" => YolIstendi, "site" => SiteIstendi, "mesaj" => MesajIstendi, _ => IlanlarIstendi })?.Invoke(yer);
     }
 }
 

@@ -105,14 +105,7 @@ public class IlanDetayForm : OtoForm
         });
     }
 
-    private void MesajYaz()
-    {
-        if (!MusteriMi()) return;
-        using var form = new MetinForm($"Mesaj yaz: {_ilan.Kurum?.Unvan}", $"Konu: {_arac.TamAd} · {_ilan.FiyatMetni}", "Gönder", true,
-            metin => Uygulama.Db.Mesajlar.Gonder(Uygulama.Hesap!, _ilan.KurumId, metin, $"{_arac.TamAd} · {_ilan.FiyatMetni}"));
-        if (form.ShowDialog(this) == DialogResult.OK)
-            Kutucuk.Goster(this, "Mesajın gitti. Cevap Hesabım sayfasındaki Mesajlar bölümüne gelir.", "Mesaj yaz", MessageBoxButtons.OK, MessageBoxIcon.Information);
-    }
+    private void MesajYaz() => SohbetForm.Ac(this, _ilan.KurumId, _ilan.Kurum?.Unvan ?? "", _ilan);
 
     private void YorumlariGoster() => Bildir(() =>
     {

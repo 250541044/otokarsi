@@ -48,6 +48,8 @@
               <TextBlock Style="{StaticResource Bilgi}" Text="{Binding Saatler, TargetNullValue='', StringFormat='Çalışma saatleri: {0}'}"/>
               <WrapPanel Margin="0,10,0,0">
                 <Button Style="{StaticResource AltinDugme}" Content="Yol tarifi" Tag="yol" Click="Dugme_Click" Margin="0,0,8,6"/>
+                <Button Style="{StaticResource CizgiDugme}" Content="Mesaj yaz" Tag="mesaj" Click="Dugme_Click" Margin="0,0,8,6"
+                        Visibility="{Binding Kayitli, Converter={StaticResource Gorunur}}"/>
                 <Button Style="{StaticResource CizgiDugme}" Content="Web sitesi" Tag="site" Click="Dugme_Click" Margin="0,0,8,6"
                         Visibility="{Binding Site, Converter={StaticResource VarsaGorunur}}"/>
                 <Button Style="{StaticResource CizgiDugme}" Tag="ilan" Click="Dugme_Click" Margin="0,0,0,6" Content="{Binding IlanSayisi}" ContentStringFormat="{}İlanlarını gör ({0})"

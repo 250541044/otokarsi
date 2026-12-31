@@ -76,6 +76,7 @@ public class RentACarEkrani : XtraUserControl
         _liste.Secildi += y => Sec(y, true);
         _liste.YolIstendi += y => TarayicidaAc(y.Konum.YolTarifi);
         _liste.SiteIstendi += y => TarayicidaAc(y.Site!);
+        _liste.MesajIstendi += y => Pencereler.SohbetForm.Ac(FindForm()!, y.KurumId!.Value, y.Ad);
         _liste.IlanlarIstendi += y => IlanlarIstendi?.Invoke(y);
         Uygulama.HesapDegisti += HesapDegisti;
         UserLookAndFeel.Default.StyleChanged += TemaDegisti;

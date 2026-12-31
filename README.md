@@ -12,6 +12,7 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Hesaplar:** kullanıcı girişi ile kurum ve yönetici girişi ayrı pencerelerdedir. Kurum hesapları yönetici onayından geçer. Kullanıcılar Google hesabıyla da girebilir. Herkes şifresini kendisi değiştirebilir, unutana yönetici yeni şifre verir
 - **İlanlar:** onaylı rent a car'lar günlük kiralık ilan verir, programda araç satılmaz. Her ilanda aracın müsait mi kirada mı olduğu ve ne zaman boşalacağı yazar. Marka ve model listeden seçilir; koltuk, bagaj, tüketim, çekiş, hasar durumu, donanım ve kiralama koşulları yazılabilir. Herkes ilanları marka, model, şehir, günlük fiyat ve müsaitliğe göre süzebilir
 - **Kiralama:** kullanıcı ilandan tarih seçip kiralama isteği gönderir, kurum kabul eder veya reddeder. Dolu günler yeniden kiralanamaz. Teslim bekleyen, kirada olan, bugün dönecek ve geciken araçlar panelde görünür. Programda ödeme alınmaz, ödeme kurumda yapılır
+- **Sohbet:** müşteri ile rent a car program içinden yazışır. Konuşulan aracın kartı, süren kiralama, okundu işareti ve hazır sorular vardır; açık sohbete yeni mesaj birkaç saniyede kendiliğinden gelir
 - **Hesabım:** kullanıcının talepleri, favori ilanları ve kurumlarla mesajları; tamamlanan işlemden sonra puan ve yorum
 - **Panelim:** kurumun özet sayıları ve son 6 ayın grafiği, gelen talepler, ilanları, mesajları, yorumları ve kurum bilgileri; talepleri Excel dosyasına aktarma
 - **Şehrine göre öneri:** 81 ilin canlı hava durumu, yedi günlük tahmini ve son iki yılın iklim verisine göre araç önerisi

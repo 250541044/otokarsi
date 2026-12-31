@@ -39,6 +39,7 @@ public class AnaForm : OtoForm
         _menu.GirisTiklandi += GirisCikis;
         _menu.SifreTiklandi += SifreDegistir;
         _menu.BaglantiIstendi += YenidenBaglan;
+        _menu.MesajlarIstendi += MesajlariAc;
         _menu.OrtakBekleniyor = () => GizliAyar.Oku(GizliAyar.OrtakBaglanti) is not null;
         _ana.AramaIstendi += AramayiAc;
         _ana.MarkaIstendi += MarkayiAc;
@@ -156,18 +157,25 @@ public class AnaForm : OtoForm
         })).Yenile();
     }
 
+    /// <summary>Menüdeki sohbet simgesi: panelin Mesajlar bölümünü açar.</summary>
+    public void MesajlariAc()
+    {
+        PaneliAc();
+        if (_acik == Sayfa.Panel) ((PanelEkrani)_ekranlar[Sayfa.Panel]).MesajlariAc();
+    }
+
     private async void BildirimleriSay()
     {
         if (Uygulama.Hesap is not { } hesap)
         {
-            _menu.Bildirim = 0;
+            _menu.Bildirim = _menu.OkunmamisMesaj = 0;
             return;
         }
         var db = Uygulama.Db;
         try
         {
-            var sayi = await Task.Run(() => db.Talepler.BildirimSayisi(hesap));
-            if (!IsDisposed && Uygulama.Hesap?.Id == hesap.Id) _menu.Bildirim = sayi;
+            var (sayi, mesaj) = await Task.Run(() => (db.Talepler.BildirimSayisi(hesap), db.Mesajlar.OkunmamisSayisi(hesap)));
+            if (!IsDisposed && Uygulama.Hesap?.Id == hesap.Id) (_menu.Bildirim, _menu.OkunmamisMesaj) = (sayi, mesaj);
         }
         catch (Exception hata) when (hata is KayitHatasi or System.Data.Common.DbException) { } // bağlantı koptuysa eski sayı kalır
     }

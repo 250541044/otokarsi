@@ -13,6 +13,8 @@ public interface ITalepKayitlari
     void Puanla(int talepId, int puan, string yorum, Hesap yapan);
     List<Talep> KullanicininTalepleri(int kullaniciId);
     List<Talep> KurumunTalepleri(int kurumId);
+    /// <summary>İki taraf arasında cevap bekleyen ya da süren son kiralama. Yoksa null.</summary>
+    Talep? Suren(int kullaniciId, int kurumId);
     /// <summary>Aracın kabul edilmiş kiralamalarla dolu olduğu, henüz bitmemiş tarihler.</summary>
     List<(DateOnly Baslangic, DateOnly Bitis)> DoluTarihler(int ilanId);
     void CevaplariGorulduYap(int kullaniciId);
@@ -119,6 +121,9 @@ public class TalepKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), ITalepKayi
     private List<Talep> Listele(System.Linq.Expressions.Expression<Func<Talep, bool>> kosul) => Oku(db =>
         db.Talepler.AsNoTracking().Include(t => t.Kullanici).Include(t => t.Kurum).Include(t => t.Degerlendirme).Where(kosul).AsEnumerable()
             .OrderByDescending(t => t.Durum == TalepDurumu.Bekliyor).ThenByDescending(t => t.Tarih).ToList());
+
+    public Talep? Suren(int kullaniciId, int kurumId) => Listele(t => t.KullaniciId == kullaniciId && t.KurumId == kurumId
+        && (t.Durum == TalepDurumu.Bekliyor || t.Durum == TalepDurumu.Kabul)).FirstOrDefault();
 
     public List<(DateOnly, DateOnly)> DoluTarihler(int ilanId)
     {

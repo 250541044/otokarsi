@@ -68,8 +68,10 @@ public static class OrnekVeri
         db.Talepler.Cevapla(gelecek.Id, true, "Havalimanında teslim ederiz.", kiralama);
         db.Favoriler.Degistir(ilanlar[1].Id, musteri);
         db.Favoriler.Degistir(ilanlar[3].Id, musteri);
-        db.Mesajlar.Gonder(musteri, kiralama.Id, "Merhaba, depozitoyu kartla ödeyebilir miyim?", "Dacia Jogger · ₺ 2.400 / gün");
-        db.Mesajlar.Gonder(kiralama, musteri.Id, "Merhaba, evet kartla ödeyebilirsiniz.");
+        db.Mesajlar.Gonder(musteri, kiralama.Id, "Merhaba, depozitoyu kartla ödeyebilir miyim?", ilanlar[1]);
+        db.Mesajlar.Gonder(kiralama, musteri.Id, "Merhaba, evet kartla ödeyebilirsin.");
+        db.Mesajlar.Gonder(musteri, kiralama.Id, "Süper, bebek koltuğu da var mı?");
+        db.Mesajlar.Gonder(kiralama, musteri.Id, "Var, ücretsiz takıyoruz. Teslimde hazır olur.");
     }
 
     private static readonly (string Model, Func<Ilan> Ilan)[] Ilanlar =

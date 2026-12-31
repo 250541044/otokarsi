@@ -32,12 +32,14 @@ public class KurumPaneli : PanelEkrani
         MesajSekmesiEkle();
         _yorumSekmesi = Sekme("Yorumlar", _yorumlar);
         _bilgiSekmesi = Sekme("Kurum bilgileri", _bilgiler);
-        _talepler.MesajIstendi += MesajlariAc;
+        _talepler.MesajIstendi += id => MesajlariAc(id);
         _talepler.Degisti += BildirimYenile;
         _bilgiler.HaritaIstendi += () => HaritaIstendi?.Invoke();
         _bilgiler.Kaydedildi += Yenile;
         Bitir();
     }
+
+    protected override void TalepleriAc() => SekmeyeGec(_talepSekmesi);
 
     protected override string Baslik => Uygulama.Hesap is KurumHesabi { Onayli: false } k ? $"{k.Unvan} · onay bekliyor" : Uygulama.Hesap!.GorunenAd;
 
