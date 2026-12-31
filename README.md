@@ -1,8 +1,47 @@
-# otokarşı
+<p align="center">
+  <img src="docs/logo.png" alt="otokarşı logosu" width="140">
+</p>
 
-Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanlı Programlama dersi dönem projesidir.
+<h1 align="center">otokarşı</h1>
 
-![Ana sayfa](docs/ekranlar/ana-sayfa.png)
+<p align="center">
+  Araçları yan yana koyan, sana uygun kiralık aracı bulan Windows masaüstü programı.<br>
+  Nesne Tabanlı Programlama dersi dönem projesi
+</p>
+
+<p align="center">
+  <a href="#otokarşı-ai">otokarşı AI</a> ·
+  <a href="#neler-yapıyor">Özellikler</a> ·
+  <a href="#ekran-görüntüleri">Ekran görüntüleri</a> ·
+  <a href="#çalıştırma">Çalıştırma</a> ·
+  <a href="#yapı">Yapı</a> ·
+  <a href="#veritabanı">Veritabanı</a>
+</p>
+
+![Ana sayfa](docs/ekranlar/ana-sayfa.jpg)
+
+## otokarşı AI
+
+**İhtiyacını kendi cümlelerinle yaz, otokarşı AI yayındaki ilanlardan sana uyanları nedenleriyle önersin.**
+
+![otokarşı AI araç önerisi](docs/ekranlar/otokarsi-ai.jpg)
+
+- **Günlük dilden anlar:** "debriyajla uğraşmak istemiyorum" yazınca otomatik vites arar.
+- **Gerçek ilanlardan seçer:** araç uydurmaz, adayları program veritabanından verir. Uygun ilan yoksa bunu söyleyip katalogdan model önerir.
+- **Cevabı denetlenir:** renk, vites, yakıt, yıl, kilometre, koltuk, bagaj ve bütçeyi program kayıtlarla karşılaştırır. Yapay zekânın yazdığı neden kayda uymuyorsa gösterilmez, yerine kayıttaki bilgi yazılır.
+- **Bilmediğini söyler:** kayıtlarda tutulmayan bir özellik istenirse ona bakamadığını yazar.
+- **Gizlilik:** Google Gemini'ye yalnızca yazılan ihtiyaç, bütçe, şehir ve araç bilgileri gider; kurum adı ve telefonu gitmez.
+
+```mermaid
+flowchart LR
+    A["Kullanıcının yazısı"] --> B["Gemini: isteği şartlara çevirir"]
+    B --> C["Program: ilanları şartlara göre süzer"]
+    C --> D["Gemini: en çok 3 aracı seçer, nedenini yazar"]
+    D --> E["Program: nedenleri kayıtlarla denetler"]
+    E --> F["Öneri"]
+```
+
+<sub>Görüntüdeki ilanlar ve yapay zekâ cevabı örnektir; süzme ve denetleme programın kendisidir. Çalışması için ücretsiz bir Gemini anahtarı gerekir, <a href="#çalıştırma">nasıl alınacağı aşağıda</a>.</sub>
 
 ## Neler yapıyor?
 
@@ -18,31 +57,74 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - **Şehrine göre öneri:** 81 ilin canlı hava durumu, yedi günlük tahmini ve son iki yılın iklim verisine göre araç önerisi
 - **Türkiye haritası:** seçilen ilin fotoğraflı önemli yerleri ve iklimine, yollarına göre uygun araç tipi (SUV, sedan, hatchback, station wagon) ile aranacak özellikler
 - **Rent a car haritası:** araç kiralama yerleri sokak haritasında adresi, telefonu ve yol tarifiyle; kayıtlı kurumlar kendi yerini haritada işaretler
-- **otokarşı AI:** bütçe, şehir ve ihtiyaca göre Google Gemini ile araç önerisi. Gemini serbest yazılan isteği şartlara çevirir ("debriyajla uğraşmak istemiyorum" → otomatik vites); renk, vites, yakıt, kasa, marka, yıl, kilometre, güç ve bütçeyi program kayıtlarla denetler ve yalnızca uyan araçlardan seçim yaptırır. Gemini'nin yazdığı neden kayda uymuyorsa gösterilmez
+- **Elektrikli araç şarj yerleri:** aynı haritada Türkiye'deki şarj istasyonları; biliniyorsa soket türü (Type 2, CCS, CHAdeMO), gücü, çalışma saatleri ve yol tarifi
+- **otokarşı AI:** bütçe, şehir ve ihtiyaca göre Google Gemini ile araç önerisi ([ayrıntısı yukarıda](#otokarşı-ai))
 - **Yönetim:** yönetici için araç ekleme, düzenleme, silme, kurum başvuruları, veritabanı ve yapay zeka ayarları
 - **Ortak veritabanı:** hesaplar ve ilanlar internetteki PostgreSQL veritabanında tutulabilir; internet yoksa program bilgisayardaki kayıtlarla açılır
 - Türkçe ve İngilizce dil seçeneği (menüdeki TR | EN)
 - Gece ve gündüz modu
 
-| Katalog | Karşılaştır |
+## Ekran görüntüleri
+
+Görüntülerdeki hesaplar ve ilanlar örnektir.
+
+### Kiralama
+
+| İlanlar ve müsaitlik | İlan ayrıntısı |
 | --- | --- |
-| ![Katalog](docs/ekranlar/arama.png) | ![Karşılaştır](docs/ekranlar/karsilastirma.png) |
+| ![İlanlar ve müsaitlik](docs/ekranlar/ilanlar.jpg) | ![İlan ayrıntısı](docs/ekranlar/ilan-ayrinti.jpg) |
 
-| Türkiye haritası |
-| --- |
-| ![Türkiye haritası](docs/ekranlar/turkiye.png) |
-
-| Rent a car haritası |
-| --- |
-| ![Rent a car haritası](docs/ekranlar/rent-a-car.png) |
-
-| Kurum paneli | İngilizce ilanlar |
+| Kiralama talebi | Rent a car ile sohbet |
 | --- | --- |
-| ![Kurum paneli](docs/ekranlar/panel.png) | ![İngilizce ilanlar](docs/ekranlar/ingilizce.png) |
+| ![Kiralama talebi](docs/ekranlar/kiralama.jpg) | ![Rent a car ile sohbet](docs/ekranlar/sohbet.jpg) |
+
+### Araç bulma ve karşılaştırma
+
+| Katalog ve filtreler | Fotoğraflı araç seçimi |
+| --- | --- |
+| ![Katalog ve filtreler](docs/ekranlar/katalog.jpg) | ![Fotoğraflı araç seçimi](docs/ekranlar/arac-secme.jpg) |
+
+| Karşılaştırma ve "Bence bu" | Tablo ve grafikler |
+| --- | --- |
+| ![Karşılaştırma ve "Bence bu"](docs/ekranlar/karsilastirma.jpg) | ![Tablo ve grafikler](docs/ekranlar/karsilastirma-grafik.jpg) |
+
+| Marka sayfası | Hava durumuna göre öneri |
+| --- | --- |
+| ![Marka sayfası](docs/ekranlar/marka.jpg) | ![Hava durumuna göre öneri](docs/ekranlar/hava-durumu.jpg) |
+
+### Haritalar
+
+| Rent a car haritası | Elektrikli araç şarj yerleri |
+| --- | --- |
+| ![Rent a car haritası](docs/ekranlar/rent-a-car.jpg) | ![Elektrikli araç şarj yerleri](docs/ekranlar/sarj-yerleri.jpg) |
+
+| Soket, güç ve yol tarifi | Türkiye haritası |
+| --- | --- |
+| ![Soket, güç ve yol tarifi](docs/ekranlar/sarj-ayrinti.jpg) | ![Türkiye haritası](docs/ekranlar/turkiye.jpg) |
+
+### Hesaplar ve paneller
 
 | Kullanıcı girişi | Kurumsal giriş |
 | --- | --- |
-| ![Kullanıcı girişi](docs/ekranlar/giris.png) | ![Kurumsal giriş](docs/ekranlar/kurumsal-giris.png) |
+| ![Kullanıcı girişi](docs/ekranlar/kullanici-girisi.jpg) | ![Kurumsal giriş](docs/ekranlar/kurumsal-giris.jpg) |
+
+| Müşterinin talepleri | Favoriler |
+| --- | --- |
+| ![Müşterinin talepleri](docs/ekranlar/hesabim.jpg) | ![Favoriler](docs/ekranlar/favoriler.jpg) |
+
+| Kurumun özeti | Kuruma gelen talepler |
+| --- | --- |
+| ![Kurumun özeti](docs/ekranlar/kurum-ozeti.jpg) | ![Kuruma gelen talepler](docs/ekranlar/kurum-talepleri.jpg) |
+
+| Yönetim | otokarşı AI soru ekranı |
+| --- | --- |
+| ![Yönetim](docs/ekranlar/yonetim.jpg) | ![otokarşı AI soru ekranı](docs/ekranlar/otokarsi-ai-soru.jpg) |
+
+### Görünüm
+
+| Gündüz modu | İngilizce |
+| --- | --- |
+| ![Gündüz modu](docs/ekranlar/ana-sayfa-gunduz.jpg) | ![İngilizce](docs/ekranlar/ingilizce.jpg) |
 
 ## Sırada ne var?
 
@@ -50,10 +132,11 @@ Araçları yan yana karşılaştıran Windows masaüstü programı. Nesne Tabanl
 - [x] Yapay zeka ile bütçeye ve ilanlara göre araç önerisi (Google Gemini)
 - [x] Şehrin gerçek hava durumuna göre öneri
 - [x] Türkiye haritası: önemli yerler ve ile uygun araç tipi
-- [x] Haritada araç kiralama yerleri
+- [x] Haritada araç kiralama yerleri ve elektrikli araç şarj yerleri
 - [x] Kiralama talepleri, müsaitlik ve gecikme takibi, favoriler, mesajlar, puan ve yorum
 - [x] Google ile giriş
 - [x] Türkçe ve İngilizce dil seçeneği
+- [x] Fotoğraflı araç seçimi ve rent a car ile sohbet
 
 ## Çalıştırma
 
@@ -142,7 +225,7 @@ erDiagram
 - Araç fotoğrafları Wikimedia Commons'tandır. Her fotoğrafın sahibi ve lisansı kartında yazar.
 - Hava durumu ve iklim verisi [Open-Meteo.com](https://open-meteo.com) servisinden gelir (CC BY 4.0). Yalnızca seçilen ilin koordinatı gönderilir.
 - Şehir fotoğrafları Unsplash, videolar Pexels'tendir.
-- Rent a car haritası ve kiralama yerleri © [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıda bulunanlar (ODbL). Yer listesi bilgisayarda saklanır, haftada bir yenilenir. Bu servislere kullanıcı bilgisi gönderilmez.
+- Rent a car haritası, kiralama ve şarj yerleri © [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıda bulunanlar (ODbL). Yer listesi bilgisayarda saklanır, haftada bir yenilenir. Bu servislere kullanıcı bilgisi gönderilmez.
 - Türkiye haritasındaki il sınırları [Turkey-Maps-GeoJSON](https://github.com/alpers/Turkey-Maps-GeoJSON) projesindendir (Apache 2.0), basitleştirilmiştir. Yerlerin fotoğrafları Wikimedia Commons'tandır, [tam liste ve lisanslar](docs/harita-fotograflari.md) ayrı dosyadadır.
 - Marka adları ve logolar sahiplerine aittir. Bu proje markalarla bağlantılı değildir.
 
