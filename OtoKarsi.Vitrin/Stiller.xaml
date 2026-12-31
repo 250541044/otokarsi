@@ -15,6 +15,16 @@
       </DrawingGroup>
     </DrawingImage.Drawing>
   </DrawingImage>
+  <!-- Mesaj ve bildirim simgesi: logonun konuşma balonu hali -->
+  <DrawingImage x:Key="BalonYol">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#D4AF37" Geometry="M16,2 H48 A14,14 0 0 1 62,16 V38 A14,14 0 0 1 48,52 H27 L13,63 V51.6 A14,14 0 0 1 2,38 V16 A14,14 0 0 1 16,2 Z"/>
+        <GeometryDrawing Brush="#0A0A0A" Geometry="M17,46 L47,46 L35,9 L29,9 Z"/>
+        <GeometryDrawing Brush="#D4AF37" Geometry="M31.2,14 h1.6 v4.5 h-1.6 Z M30.9,23 h2.2 v6 h-2.2 Z M30.5,34 h3 v8 h-3 Z"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
   <!-- Yuvarlak rozetlerde kullanılan altın yol -->
   <DrawingImage x:Key="AltinYol">
     <DrawingImage.Drawing>

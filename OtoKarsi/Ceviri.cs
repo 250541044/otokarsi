@@ -1,3 +1,4 @@
+using DevExpress.Utils.Svg;
 using System.Runtime.CompilerServices;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
@@ -128,9 +129,43 @@ public abstract class OtoForm : XtraForm
     }
 }
 
-/// <summary>Seçili dilde ileti kutusu.</summary>
+/// <summary>Seçili dilde ileti kutusu. Windows'un simgesi yerine otokarşı logosu görünür, köşesindeki rozet iletinin türünü söyler.</summary>
 public static class Kutucuk
 {
-    public static DialogResult Goster(IWin32Window? sahip, string yazi, string baslik, MessageBoxButtons dugmeler, MessageBoxIcon simge, MessageBoxDefaultButton ilk = MessageBoxDefaultButton.Button1) =>
-        XtraMessageBox.Show(sahip, Dil.Cevir(yazi), Dil.Cevir(baslik), dugmeler, simge, ilk);
+    private const string Bilgi = "<circle cx='50' cy='43.8' r='2'/><rect x='48.3' y='48' width='3.4' height='9' rx='1.2'/>";
+    private const string Uyari = "<rect x='48.3' y='42' width='3.4' height='9.5' rx='1.2'/><circle cx='50' cy='56' r='2.1'/>";
+    private const string Soru = "<path d='M45.6,46.8 A4.5,4.5 0 1 1 51.7,50.3 Q50,51 50,53' fill='none' stroke='#0A0A0A' stroke-width='3' stroke-linecap='round'/><circle cx='50' cy='57.6' r='1.9'/>";
+
+    public static DialogResult Goster(IWin32Window? sahip, string yazi, string baslik, MessageBoxButtons dugmeler, MessageBoxIcon simge, MessageBoxDefaultButton ilk = MessageBoxDefaultButton.Button1)
+    {
+        var ileti = new XtraMessageBoxArgs
+        {
+            Owner = sahip, Text = Dil.Cevir(yazi), Caption = Dil.Cevir(baslik), DefaultButtonIndex = ilk == MessageBoxDefaultButton.Button2 ? 1 : 0,
+            Buttons = dugmeler == MessageBoxButtons.YesNo ? [DialogResult.Yes, DialogResult.No] : [DialogResult.OK]
+        };
+        ileti.ImageOptions.SvgImage = Logo(simge);
+        ileti.ImageOptions.SvgImageSize = new Size(56, 56);
+        return XtraMessageBox.Show(ileti);
+    }
+
+    /// <summary>Uyarı ve hatada rozet kırmızı, öbürlerinde beyazdır.</summary>
+    internal static SvgImage Logo(MessageBoxIcon simge)
+    {
+        var (renk, isaret) = simge switch
+        {
+            MessageBoxIcon.Warning or MessageBoxIcon.Error => ("#E5806A", Uyari),
+            MessageBoxIcon.Question => ("#F5F1E8", Soru),
+            MessageBoxIcon.None => ("", ""),
+            _ => ("#F5F1E8", Bilgi)
+        };
+        var rozet = isaret == "" ? "" : $"<circle cx='50' cy='50' r='14.5' fill='{renk}' stroke='#0A0A0A' stroke-width='2.5'/><g fill='#0A0A0A'>{isaret}</g>";
+        var svg = $"""
+            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 66'>
+            <rect width='60' height='60' rx='14' fill='#D4AF37'/><path d='M13,52 L47,52 L33.2,11 L26.8,11 Z' fill='#0A0A0A'/>
+            <path d='M29.2,17 h1.6 v5 h-1.6 Z M28.9,27 h2.2 v7 h-2.2 Z M28.5,39 h3 v9 h-3 Z' fill='#D4AF37'/>
+            {rozet}</svg>
+            """;
+        using var akis = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(svg));
+        return SvgImage.FromStream(akis);
+    }
 }
