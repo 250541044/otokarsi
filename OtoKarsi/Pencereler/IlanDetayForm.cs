@@ -5,7 +5,7 @@ using OtoKarsi.Vitrin;
 
 namespace OtoKarsi.Pencereler;
 
-/// <summary>Bir ilanın bütün bilgileri. Müşteri buradan kiralar, satın alır, favoriye ekler ya da yazar; ilanın sahibi düzenler, yayından kaldırır ya da siler.</summary>
+/// <summary>Bir ilanın bütün bilgileri. Müşteri buradan kiralar, favoriye ekler ya da yazar; ilanın sahibi düzenler, yayından kaldırır ya da siler.</summary>
 public class IlanDetayForm : OtoForm
 {
     private readonly Ilan _ilan;
@@ -20,7 +20,7 @@ public class IlanDetayForm : OtoForm
         SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
-        Text = $"{arac.TamAd} · {ilan.TurAdi}";
+        Text = $"{arac.TamAd} · {ilan.DurumAdi}";
         ClientSize = new Size(1120, 700);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = MinimizeBox = ShowInTaskbar = false;
@@ -37,8 +37,8 @@ public class IlanDetayForm : OtoForm
         var bilgi = new HtmlContentControl { Dock = DockStyle.Fill, AllowContentSelection = DefaultBoolean.True };
         bilgi.DataContext = new
         {
-            Marka = arac.Marka.ToUpperInvariant(), arac.Model, Fiyat = Dil.Cevir(ilan.FiyatMetni),
-            Donanim = ilan.Donanim == "" ? "" : Dil.Cevir($"{ilan.Donanim} paketi"), Donanimlar = Dil.Cevir($"Donanımlar: {(ilan.Donanimlar is { } d ? string.Join(", ", d) : "belirtilmedi")}"), Kurum = ilan.Kurum is { } k ? $"{k.Unvan} ({Dil.Cevir(k.KurumTuruAdi)})" : "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
+            Marka = arac.Marka.ToUpperInvariant(), arac.Model, Fiyat = Dil.Cevir(ilan.FiyatMetni), Durum = Dil.Cevir(ilan.DurumAdi),
+            Donanim = ilan.Donanim == "" ? "" : Dil.Cevir($"{ilan.Donanim} paketi"), Donanimlar = Dil.Cevir($"Donanımlar: {(ilan.Donanimlar is { } d ? string.Join(", ", d) : "belirtilmedi")}"), Kurum = ilan.Kurum is { } k ? k.Unvan : "", Iletisim = $"{ilan.Kurum?.Telefon} · {ilan.Sehir}",
             Puan = Dil.Cevir(puan?.Metin ?? "Henüz yorum yok"), Tanitim = string.Join(" · ", new[] { ilan.Kurum?.Adres, ilan.Kurum?.CalismaSaatleri, ilan.Kurum?.Hakkinda }.Where(b => !string.IsNullOrWhiteSpace(b))),
             Aciklama = ilan.Aciklama is "" or OrnekVeri.Not ? Dil.Cevir(ilan.Aciklama == "" ? "Açıklama yazılmamış." : ilan.Aciklama) : ilan.Aciklama, Tarih = Dil.Cevir($"İlan tarihi: {ilan.Tarih.ToLocalTime():d MMMM yyyy}"),
             Foto = Dil.Cevir(ilan.FotografNo > 0 ? "Fotoğrafı kurum ekledi." : $"Temsili fotoğraf: {arac.FotografKunyesi}")
@@ -75,7 +75,7 @@ public class IlanDetayForm : OtoForm
         if (puanVar) Ekle("Yorumlar", YorumlariGoster);
         if (_ilan.Kurum?.Konum is { } konum)
             Ekle("Yol tarifi", () => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(konum.YolTarifi) { UseShellExecute = true }));
-        if (_ilan.Yayinda && (Uygulama.Hesap is null or KullaniciHesabi)) Tema.AnaDugme(Ekle(TalepYazisi, TalepGonder), TalepYazisi);
+        if (_ilan.Yayinda && (Uygulama.Hesap is null or KullaniciHesabi)) Tema.AnaDugme(Ekle("Kirala", TalepGonder), "Kirala");
         return serit;
 
         SimpleButton Ekle(string yazi, Action is_)
@@ -88,8 +88,6 @@ public class IlanDetayForm : OtoForm
         }
     }
 
-    private string TalepYazisi => _ilan.Tur == IlanTuru.Kiralik ? "Kirala" : "Satın al";
-
     private static string FavoriYazisi(bool favori) => favori ? "♥ Favorilerde" : "♡ Favorilere ekle";
 
     /// <summary>Müşteri giriş yapmamışsa önce giriş penceresi açılır.</summary>
@@ -100,9 +98,9 @@ public class IlanDetayForm : OtoForm
         if (!MusteriMi()) return;
         Bildir(() =>
         {
-            using var form = TalepForm.Olustur(_ilan, _arac);
+            using var form = new KiralaForm(_ilan, _arac);
             if (form.ShowDialog(this) != DialogResult.OK) return;
-            Kutucuk.Goster(this, "Talebin kuruma gitti. Cevabı Hesabım sayfasından takip edebilirsin.", TalepYazisi, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Kutucuk.Goster(this, "Talebin kuruma gitti. Cevabı Hesabım sayfasından takip edebilirsin.", "Kirala", MessageBoxButtons.OK, MessageBoxIcon.Information);
             DialogResult = DialogResult.OK;
         });
     }
@@ -181,6 +179,7 @@ public class IlanDetayForm : OtoForm
           <div class='model'>${Model}</div>
           <div class='soluk'>${Donanim}</div>
           <div class='fiyat'>${Fiyat}</div>
+          <div class='durum'>${Durum}</div>
           {{{Satirlar(ilan, arac)}}}
           <div class='donanim'>${Donanimlar}</div>
           <div class='aciklama'>${Aciklama}</div>
@@ -193,11 +192,14 @@ public class IlanDetayForm : OtoForm
         </div>
         """;
 
-    private static string Stil => $$"""
+    private string DurumRengi => !_ilan.Yayinda ? Renkler.Kod("Soluk") : Renkler.Kod(_ilan.Kirada ? "Kirada" : "Musait");
+
+    private string Stil => $$"""
         .kutu { display: flex; flex-direction: column; padding: 20px 26px; font-family: 'Segoe UI'; font-size: 14px; color: {{Renkler.Kod("Metin2")}}; }
         .marka { font-size: 12px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("VurguYazi")}}; }
         .model { font-size: 28px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("Metin")}}; }
-        .fiyat { font-size: 21px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("VurguYazi")}}; margin: 4px 0px 12px 0px; }
+        .fiyat { font-size: 21px; font-family: 'Segoe UI Semibold'; color: {{Renkler.Kod("VurguYazi")}}; margin: 4px 0px 6px 0px; }
+        .durum { font-size: 14px; font-family: 'Segoe UI Semibold'; color: {{DurumRengi}}; margin-bottom: 12px; }
         .satir { display: flex; flex-direction: row; padding: 4px 0px; }
         .deger { width: 125px; color: {{Renkler.Kod("Metin")}}; }
         .yok { color: {{Renkler.Kod("Soluk")}}; }

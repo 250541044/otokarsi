@@ -17,7 +17,7 @@ public partial class HesapPaneli : UserControl
     {
         (Baslik.Text, Aciklama.Text) = tur switch
         {
-            HesapTuru.Kurum => ("Araçlarını ilana koy", "Satılık ve kiralık araçlarını yayınla, ilanlarını buradan yönet."),
+            HesapTuru.Kurum => ("Araçlarını ilana koy", "Kiralık araçlarını yayınla, taleplerini buradan yönet."),
             HesapTuru.Yonetici => ("Her şey kontrolünde", "Araç listesini düzenle, kurum başvurularını onayla."),
             _ => ("Araçları yan yana koy", "Modelleri karşılaştır, ilanlara bak, kararını rahat ver.")
         };

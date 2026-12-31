@@ -90,8 +90,6 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
         });
         model.Entity<KurumHesabi>(k =>
         {
-            k.Property(x => x.KurumTuru).HasConversion<string>();
-            k.Ignore(x => x.IlanTurleri);
             k.Ignore(x => x.Konum);
         });
         model.Entity<Ilan>(i =>
@@ -100,7 +98,10 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
             i.Property(x => x.Fiyat).HasConversion<long>();
             i.Property(x => x.Depozito).HasConversion<long?>();
             i.Ignore(x => x.Donanimlar);
-            i.Property(x => x.Tur).HasConversion<string>();
+            i.Ignore(x => x.Kirada);
+            i.Ignore(x => x.BosalacagiGun);
+            i.Property(x => x.Tur);
+            i.HasQueryFilter(x => x.Tur == Ilan.Kiralik);
             i.Property(x => x.Vites).HasConversion<string>();
             i.HasOne<AracKaydi>().WithMany().HasForeignKey(x => x.AracId).OnDelete(DeleteBehavior.Restrict);
             i.HasOne(x => x.Kurum).WithMany().HasForeignKey(x => x.KurumId).OnDelete(DeleteBehavior.Cascade);
@@ -115,7 +116,8 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
         {
             t.ToTable("talepler");
             t.Property(x => x.Tutar).HasConversion<long>();
-            t.Property(x => x.Tur).HasConversion<string>();
+            t.Property(x => x.Tur);
+            t.HasQueryFilter(x => x.Tur == Ilan.Kiralik);
             t.Property(x => x.Durum).HasConversion<string>();
             t.HasOne<Ilan>().WithMany().HasForeignKey(x => x.IlanId).OnDelete(DeleteBehavior.SetNull);
             t.HasOne(x => x.Kullanici).WithMany().HasForeignKey(x => x.KullaniciId).OnDelete(DeleteBehavior.Cascade);
@@ -132,6 +134,7 @@ public class OtoKarsiBaglami(DbContextOptions<OtoKarsiBaglami> secenekler) : DbC
         {
             f.ToTable("favoriler");
             f.HasKey(x => new { x.KullaniciId, x.IlanId });
+            f.HasQueryFilter(x => x.Ilan!.Tur == Ilan.Kiralik);
             f.HasOne<KullaniciHesabi>().WithMany().HasForeignKey(x => x.KullaniciId).OnDelete(DeleteBehavior.Cascade);
             f.HasOne(x => x.Ilan).WithMany().HasForeignKey(x => x.IlanId).OnDelete(DeleteBehavior.Cascade);
         });

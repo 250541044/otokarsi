@@ -8,7 +8,6 @@ public record IlanSatiri(Ilan Ilan, int Favori, int Talep)
 {
     public string Arac => Uygulama.Araclar.Bul(Ilan.AracId)?.TamAd ?? "";
     public int Yil => Ilan.Yil;
-    public string Tur => Ilan.TurAdi;
     public string Fiyat => Ilan.FiyatMetni;
     public string Durum => Ilan.DurumAdi;
     public int Goruntulenme => Ilan.Goruntulenme ?? 0;
@@ -25,9 +24,8 @@ public class IlanTablosu : KayitListesi<IlanSatiri>
     {
         Sutun(nameof(IlanSatiri.Arac), "Araç", 240);
         Sutun(nameof(IlanSatiri.Yil), "Yıl", 60);
-        Sutun(nameof(IlanSatiri.Tur), "Tür", 80);
         Sutun(nameof(IlanSatiri.Fiyat), "Fiyat", 130);
-        Sutun(nameof(IlanSatiri.Durum), "Durum", 110);
+        Sutun(nameof(IlanSatiri.Durum), "Durum", 220);
         Sutun(nameof(IlanSatiri.Goruntulenme), "Görüntülenme", 100);
         Sutun(nameof(IlanSatiri.Favori), "Favori", 70);
         Sutun(nameof(IlanSatiri.Talep), "Talep", 70);

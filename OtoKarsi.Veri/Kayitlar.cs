@@ -91,7 +91,7 @@ public class AracKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IAracKayitl
 
     public void Sil(int id) => Yaz(db =>
     {
-        if (db.Ilanlar.Any(i => i.AracId == id)) throw new KayitHatasi("Bu modelin ilanları var, bu yüzden silinemez.");
+        if (db.Ilanlar.IgnoreQueryFilters().Any(i => i.AracId == id)) throw new KayitHatasi("Bu modelin ilanları var, bu yüzden silinemez.");
         db.Araclar.Remove(db.Araclar.Single(a => a.Id == id));
     });
 

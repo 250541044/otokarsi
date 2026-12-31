@@ -93,7 +93,6 @@ public class YerelVeritabani : Veritabani
     {
         using var db = Ac();
         db.Database.EnsureCreated();
-        KurumTuruSutunuEkle(db);
         EksikTablolariEkle(db, "SELECT name AS Value FROM sqlite_master WHERE type = 'table'");
         EksikSutunlariEkle(db, "SELECT name AS Value FROM pragma_table_info({0})");
         HazirListeyiYukle(db);
@@ -103,15 +102,6 @@ public class YerelVeritabani : Veritabani
     {
         var baglanti = new SqliteConnectionStringBuilder { DataSource = dosyaYolu }.ToString();
         return new DbContextOptionsBuilder<OtoKarsiBaglami>().UseSqlite(baglanti).Options;
-    }
-
-    /// <summary>Kurum türü sonradan eklendi. EnsureCreated var olan tabloyu değiştirmez, eski dosyaya sütun burada eklenir.</summary>
-    private static void KurumTuruSutunuEkle(OtoKarsiBaglami db)
-    {
-        var varMi = db.Database.SqlQueryRaw<int>("SELECT COUNT(*) AS Value FROM pragma_table_info('hesaplar') WHERE name = 'KurumTuru'").Single() > 0;
-        if (varMi) return;
-        db.Database.ExecuteSqlRaw("ALTER TABLE hesaplar ADD COLUMN KurumTuru TEXT NULL");
-        db.Database.ExecuteSqlRaw("UPDATE hesaplar SET KurumTuru = 'Galeri' WHERE tur = 'kurum'");
     }
 }
 

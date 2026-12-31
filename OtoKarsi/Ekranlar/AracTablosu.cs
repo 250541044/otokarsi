@@ -30,7 +30,7 @@ public class AracTablosu : GridControl
         Kolon(nameof(Arac.Model), "Model", 140);
         Kolon(nameof(Arac.Kasa), "Kasa", 95);
         Kolon(nameof(Arac.YakitMetni), "Yakıt", 125);
-        SayiKolonu(nameof(Arac.Fiyat), "Fiyat", 115, "₺ {0:N0}");
+        SayiKolonu(nameof(Arac.Fiyat), "Araç değeri", 115, "₺ {0:N0}");
         SayiKolonu(nameof(Arac.Beygir), "Beygir", 80, "{0:N0} hp");
         SayiKolonu(nameof(Arac.SifirYuz), "0-100", 75, "{0:N1} sn");
         SayiKolonu(nameof(Arac.Menzil), "Menzil", 80, "{0:N0} km");

@@ -15,7 +15,6 @@ public partial class OneriKutusu : UserControl
 
     private const string SehirYok = "Fark etmez", DugmeYazisi = "Araç öner";
     private const double KaydirmaPayi = 20, KaydirmaYuksekligi = 460;
-    private static readonly string[] Turler = ["Satılık araç", "Kiralık araç"]; // sırası IlanTuru ile aynı
 
     private int _istekNo; // yeni istek ya da temizleme, yoldaki eski cevabı geçersiz kılar
 
@@ -25,8 +24,6 @@ public partial class OneriKutusu : UserControl
     public OneriKutusu()
     {
         InitializeComponent();
-        Tur.ItemsSource = Turler;
-        Tur.SelectedIndex = 0;
         Sehir.ItemsSource = new[] { SehirYok }.Concat(Iller.Hepsi).ToList();
         Sehir.SelectedIndex = 0;
         OneriAl.Content = DugmeYazisi;
@@ -41,7 +38,7 @@ public partial class OneriKutusu : UserControl
     }
 
     private OneriIstegi Istek => new(Ihtiyac.Text.Trim(), Rakamlar(Butce.Text) is { Length: > 0 } r ? decimal.Parse(r) : null,
-        (IlanTuru)Tur.SelectedIndex, Sehir.SelectedIndex <= 0 ? null : (string)Sehir.SelectedItem);
+        Sehir.SelectedIndex <= 0 ? null : (string)Sehir.SelectedItem);
 
     private void FormuGoster(bool acik)
     {
@@ -88,8 +85,7 @@ public partial class OneriKutusu : UserControl
     {
         var secimler = string.Join(" · ", new[]
         {
-            Turler[(int)istek.Tur], istek.Sehir ?? "",
-            istek.Butce is { } b ? $"{(istek.Tur == IlanTuru.Kiralik ? "günlük " : "")}en çok ₺ {b:N0}" : ""
+            "Kiralık araç", istek.Sehir ?? "", istek.Butce is { } b ? $"günlük en çok ₺ {b:N0}" : ""
         }.Where(s => s != ""));
         return istek.Ihtiyac == "" ? secimler : $"{istek.Ihtiyac}{Environment.NewLine}{secimler}";
     }
@@ -147,13 +143,8 @@ public partial class OneriKutusu : UserControl
         return fotolar;
     }
 
-    private static string UygunYok(OneriIstegi istek) => (istek.Tur, istek.Butce) switch
-    {
-        (IlanTuru.Kiralik, null) => "Şu an yayında kiralık ilan yok.",
-        (IlanTuru.Kiralik, { } b) => $"Günlüğü ₺ {b:N0} ya da altında kiralık ilan yok. Bütçeni artırmayı dene.",
-        (_, { } b) => $"₺ {b:N0} ya da altında araç yok. Bütçeni artırmayı dene.",
-        _ => "Önerilecek araç yok."
-    };
+    private static string UygunYok(OneriIstegi istek) => istek.Butce is { } b
+        ? $"Günlüğü ₺ {b:N0} ya da altında kiralık ilan yok. Bütçeni artırmayı dene." : "Şu an yayında kiralık ilan yok.";
 
     private void SonucuGoster(OneriSonucu sonuc, Dictionary<int, byte[]> fotolar)
     {
@@ -164,9 +155,9 @@ public partial class OneriKutusu : UserControl
             var (a, ilan) = (o.Aday.Arac, o.Aday.Ilan);
             var uymayan = string.Join(Environment.NewLine, ilan is null || o.Aday.Bilinmeyen.Count == 0 ? o.Aday.Uymayan : [.. o.Aday.Uymayan, $"İlanda yazmıyor: {string.Join(", ", o.Aday.Bilinmeyen)}"]);
             if (ilan is null)
-                return new OneriKarti(o.Aday, a.TamAd, $"₺ {a.Fiyat:N0} · örnek fiyat, ilanı yok", $"{a.Kasa} · {a.YakitMetni} · {o.Aday.Beygir} hp", uymayan, o.Neden, "Katalogda gör →", FotoYukle.Ac(a.ResimYolu, 240), "Temsili fotoğraf");
+                return new OneriKarti(o.Aday, a.TamAd, "Şu an ilanı yok, günlük fiyatı ilanda belli olur", $"{a.Kasa} · {a.YakitMetni} · {o.Aday.Beygir} hp", uymayan, o.Neden, "Katalogda gör →", FotoYukle.Ac(a.ResimYolu, 240), "Temsili fotoğraf");
             var kendi = fotolar.TryGetValue(ilan.Id, out var veri) ? FotoYukle.Ac(veri, 240) : null;
-            return new OneriKarti(o.Aday, $"{a.TamAd} · {ilan.Yil}", $"{ilan.FiyatMetni} · {ilan.Kurum?.Unvan}, {ilan.Sehir}", $"{ilan.Renk} · {ilan.Vites} · {ilan.Yakit} · {ilan.Kilometre:N0} km{(ilan.KisaAyrinti == "" ? "" : $" · {ilan.KisaAyrinti}")}",
+            return new OneriKarti(o.Aday, $"{a.TamAd} · {ilan.Yil}", $"{ilan.FiyatMetni} · {ilan.DurumAdi} · {ilan.Kurum?.Unvan}, {ilan.Sehir}", $"{ilan.Renk} · {ilan.Vites} · {ilan.Yakit} · {ilan.Kilometre:N0} km{(ilan.KisaAyrinti == "" ? "" : $" · {ilan.KisaAyrinti}")}",
                 uymayan, o.Neden, "İlanı aç →", kendi ?? FotoYukle.Ac(a.ResimYolu, 240), kendi is null ? "Temsili fotoğraf" : "İlan fotoğrafı");
         }).ToList();
         Sonuc.Visibility = Visibility.Visible;
@@ -193,9 +184,6 @@ public partial class OneriKutusu : UserControl
         if (aday.Ilan is { } ilan) IlanIstendi?.Invoke(ilan);
         else ModelIstendi?.Invoke(aday.Arac);
     }
-
-    private void Tur_SelectionChanged(object gonderen, SelectionChangedEventArgs e) =>
-        ButceEtiketi.Text = Tur.SelectedIndex == (int)IlanTuru.Kiralik ? "Günlük bütçen (₺)" : "Bütçen (₺)";
 
     private static string Rakamlar(string metin) => string.Concat(metin.Where(char.IsAsciiDigit)).TrimStart('0');
 

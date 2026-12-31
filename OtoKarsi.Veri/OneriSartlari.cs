@@ -22,7 +22,7 @@ public record OkunanIstek
     public decimal? KoltukEnAz { get; init; }
     public decimal? BagajEnAz { get; init; }
     public decimal? TuketimEnCok { get; init; }
-    // Kiralarken: kullanıcının yaşı, ehliyet yılı ve koşulları
+    // Kullanıcının yaşı, ehliyet yılı ve koşulları
     public decimal? Yas { get; init; }
     public decimal? EhliyetYili { get; init; }
     public decimal? DepozitoEnCok { get; init; }
@@ -30,7 +30,7 @@ public record OkunanIstek
     /// <summary>Sayı vermeden önemsediği ölçüler: "Bagaj", "Tuketim"</summary>
     public IReadOnlyList<string> Onemli { get; init; } = [];
     public string? Sehir { get; init; }
-    public string? Tur { get; init; }
+    public bool SatinAlacak { get; init; }
 }
 
 /// <summary>Kullanıcının yazısındaki kesin şartlar. Bunları yapay zekâ değil program, kayıtlara bakarak denetler.</summary>
@@ -70,9 +70,10 @@ public partial class OneriSartlari
     public int? GunlukKmEnAz { get; }
     public bool BagajOnemli { get; }
     public bool TuketimOnemli { get; }
-    /// <summary>Yazıda geçen şehir ve ilan türü. Seçim kutularının yerine geçmez.</summary>
+    /// <summary>Yazıda geçen şehir. Seçim kutusunun yerine geçmez.</summary>
     public string? Sehir { get; }
-    public IlanTuru? Tur { get; }
+    /// <summary>Araç satın almak istediğini yazmış, programda satış olmadığı söylenir.</summary>
+    public bool SatinAlacak { get; }
     /// <summary>Kayıtlarda karşılığı olmadığı için denetlenemeyen istekler.</summary>
     public IReadOnlyList<string> Bakilamayan { get; } = [];
 
@@ -110,7 +111,7 @@ public partial class OneriSartlari
         (BagajOnemli, TuketimOnemli) = (okunan.Onemli?.Contains("Bagaj") == true, okunan.Onemli?.Contains("Tuketim") == true);
         Butce = okunan.ButceEnCok is > 0 and var butce ? butce : null;
         Sehir = Iller.Hepsi.FirstOrDefault(i => AracDeposu.Sadelestir(i) == AracDeposu.Sadelestir(okunan.Sehir ?? ""));
-        Tur = okunan.Tur switch { "Kiralik" => IlanTuru.Kiralik, "Satilik" => IlanTuru.Satilik, _ => null };
+        SatinAlacak = okunan.SatinAlacak;
     }
 
     /// <summary>Yapay zekâya ulaşılamadığında: programın kendi sözcük listesiyle okur.</summary>
@@ -123,6 +124,7 @@ public partial class OneriSartlari
         var metin = AracDeposu.Sadelestir(ihtiyac);
         if (Kisi().Match(metin) is { Success: true } kisi) KoltukEnAz = Rakamlar.TryGetValue(kisi.Groups["sayi"].Value, out var rakam) ? rakam : int.Parse(kisi.Groups["sayi"].Value);
         if (metin.Contains("depozitosuz")) DepozitoEnCok = 0;
+        SatinAlacak = metin.Contains("satin al") || metin.Contains("satilik");
         (BagajOnemli, TuketimOnemli) = (GenisBagaj().IsMatch(metin), AzYakan().IsMatch(metin));
         foreach (Match m in Para().Matches(metin)) Butce ??= SayiYap(m);
         foreach (Match m in Kilometre().Matches(metin))
@@ -162,10 +164,8 @@ public partial class OneriSartlari
         catch (OverflowException) { return decimal.MaxValue; }
     }
 
-    public override string ToString() => Yaz(IlanTuru.Kiralik);
-
-    /// <summary>Ekranda gösterilen özet: "kırmızı, otomatik, beyaz olmasın". Kiralama koşulları satılıkta denetlenmediği için yazılmaz.</summary>
-    public string Yaz(IlanTuru aranan)
+    /// <summary>Ekranda gösterilen özet: "kırmızı, otomatik, beyaz olmasın".</summary>
+    public override string ToString()
     {
         // Renklerden biri yeter ama istenen donanımların hepsi olmalı
         var sartlar = _istenen.GroupBy(o => o.Tur == OzellikTuru.Donanim ? (o.Tur, o.Deger) : (o.Tur, "")).Select(g => string.Join(" ya da ", g.Select(Yaz).Distinct()))
@@ -183,13 +183,10 @@ public partial class OneriSartlari
         if (KoltukEnAz is not null) sartlar.Add($"en az {KoltukEnAz} koltuk");
         if (BagajEnAz is not null) sartlar.Add($"en az {BagajEnAz} litre bagaj");
         if (TuketimEnCok is not null) sartlar.Add($"100 km'de en çok {TuketimEnCok} litre");
-        if (aranan == IlanTuru.Kiralik)
-        {
-            if (DepozitoEnCok is { } depozito) sartlar.Add(depozito == 0 ? "depozitosuz" : $"depozitosu en çok ₺ {depozito:N0}");
-            if (GunlukKmEnAz is not null) sartlar.Add($"günde en az {GunlukKmEnAz} km");
-            if (Yas is not null) sartlar.Add($"{Yas} yaşında sürücü");
-            if (EhliyetYili is not null) sartlar.Add($"{EhliyetYili} yıllık ehliyet");
-        }
+        if (DepozitoEnCok is { } depozito) sartlar.Add(depozito == 0 ? "depozitosuz" : $"depozitosu en çok ₺ {depozito:N0}");
+        if (GunlukKmEnAz is not null) sartlar.Add($"günde en az {GunlukKmEnAz} km");
+        if (Yas is not null) sartlar.Add($"{Yas} yaşında sürücü");
+        if (EhliyetYili is not null) sartlar.Add($"{EhliyetYili} yıllık ehliyet");
         return string.Join(", ", sartlar);
     }
 
@@ -232,13 +229,10 @@ public partial class OneriSartlari
         Sayi(KoltukEnAz is not null, ilan?.Koltuk, k => k >= KoltukEnAz, "Koltuk sayısı", ilan?.Koltuk.ToString());
         Sayi(BagajEnAz is not null, ilan?.Bagaj, b => b >= BagajEnAz, "Bagaj", $"{ilan?.Bagaj} litre");
         Sayi(TuketimEnCok is not null && (ilan?.Yakit ?? arac.YakitMetni) != "Elektrikli", ilan?.Tuketim, t => t <= TuketimEnCok, "Tüketim", ilan?.TuketimMetni); // elektrikli araç litre yakmaz
-        if (ilan is { Tur: IlanTuru.Kiralik })
-        {
-            Sayi(DepozitoEnCok is not null, (double?)ilan.Depozito, d => d <= DepozitoEnCok, "Depozito", $"₺ {ilan.Depozito:N0}");
-            Sayi(GunlukKmEnAz is not null, ilan.GunlukKm, k => k == 0 || k >= GunlukKmEnAz, "Günlük km sınırı", $"{ilan.GunlukKm} km");
-            Sayi(Yas is not null, ilan.EnAzYas, y => y <= Yas, "En az yaş", ilan.EnAzYas.ToString());
-            Sayi(EhliyetYili is not null, ilan.EnAzEhliyetYili, y => y <= EhliyetYili, "En az ehliyet yılı", ilan.EnAzEhliyetYili.ToString());
-        }
+        Sayi(DepozitoEnCok is not null, (double?)ilan?.Depozito, d => d <= DepozitoEnCok, "Depozito", $"₺ {ilan?.Depozito:N0}");
+        Sayi(GunlukKmEnAz is not null, ilan?.GunlukKm, k => k == 0 || k >= GunlukKmEnAz, "Günlük km sınırı", $"{ilan?.GunlukKm} km");
+        Sayi(Yas is not null, ilan?.EnAzYas, y => y <= Yas, "En az yaş", ilan?.EnAzYas.ToString());
+        Sayi(EhliyetYili is not null, ilan?.EnAzEhliyetYili, y => y <= EhliyetYili, "En az ehliyet yılı", ilan?.EnAzEhliyetYili.ToString());
         var beygir = ilan?.Beygir ?? arac.Beygir;
         if (beygir < BeygirEnAz) uymayan.Add($"Güç: {beygir} hp");
         if (arac.Menzil < MenzilEnAz) uymayan.Add(arac.Menzil == 0 ? "Elektrikli değil" : $"Elektrikli menzil: {arac.Menzil} km");

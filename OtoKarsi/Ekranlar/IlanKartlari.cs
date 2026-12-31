@@ -12,9 +12,14 @@ public class IlanKartlari : KartListesi<Ilan>
         ["AyrintiYazi"] = i => i.KisaAyrinti == "" ? "Ayrıntı belirtilmedi" : i.KisaAyrinti,
         ["KurumYazi"] = i => $"{i.Kurum?.Unvan} · {i.Sehir}",
         ["FiyatYazi"] = i => i.FiyatMetni,
-        ["TurYazi"] = i => i.Yayinda ? i.TurAdi : i.DurumAdi,
+        ["MusaitYazi"] = i => Etiket(i, i.Yayinda && !i.Kirada),
+        ["KiradaYazi"] = i => Etiket(i, i.Yayinda && i.Kirada),
+        ["KapaliYazi"] = i => Etiket(i, !i.Yayinda),
         ["Kunye"] = i => i.FotografNo > 0 ? "İlan fotoğrafı" : "Temsili fotoğraf"
     };
+
+    /// <summary>Şablonda renk karta göre değişemez, bu yüzden her durumun ayrı etiketi vardır; yazısı boş olan görünmez.</summary>
+    private static string Etiket(Ilan ilan, bool buDurumda) => buDurumda ? $"\u00A0\u00A0\u00A0{Dil.Cevir(ilan.DurumAdi)}\u00A0\u00A0\u00A0" : "";
 
     public event Action<Ilan>? IlanIstendi;
 
@@ -25,7 +30,7 @@ public class IlanKartlari : KartListesi<Ilan>
 
     protected override string Sablon => """
         <div class='kart tikla'>
-          <div class='foto'><img class='resim' src='${Foto}'/><div class='tur'>${TurYazi}</div><div class='kunye'>${Kunye}</div></div>
+          <div class='foto'><img class='resim' src='${Foto}'/><div class='durum musait'>${MusaitYazi}</div><div class='durum kirada'>${KiradaYazi}</div><div class='durum kapali'>${KapaliYazi}</div><div class='kunye'>${Kunye}</div></div>
           <div class='govde'>
             <div class='marka'>${MarkaYazi}</div>
             <div class='model'>${ModelYazi}</div>
@@ -40,7 +45,10 @@ public class IlanKartlari : KartListesi<Ilan>
 
     protected override string EkStil => """
         .tikla { cursor: pointer; }
-        .tur { position: absolute; left: 10px; top: 10px; padding: 4px 11px; border-radius: 12px; background-color: #D4AF37; color: #0A0A0A; font-size: 12px; font-family: 'Segoe UI Semibold'; }
+        .durum { position: absolute; left: 10px; top: 10px; padding: 4px 0px; border-radius: 12px; color: #0A0A0A; font-size: 12px; font-family: 'Segoe UI Semibold'; }
+        .musait { background-color: #8FD19E; }
+        .kirada { background-color: #E6B566; }
+        .kapali { background-color: #ABA79E; }
         .ayri { margin: 10px 0px 6px 0px; }
         """;
 }

@@ -5,7 +5,7 @@ using OtoKarsi.Pencereler;
 
 namespace OtoKarsi.Ekranlar;
 
-/// <summary>Kiralama ve satın alma talepleri. Seçili talebin notu, telefonu ve cevabı tablonun altında yazar.</summary>
+/// <summary>Kiralama talepleri. Seçili talebin notu, telefonu ve cevabı tablonun altında yazar.</summary>
 public abstract class TalepListesi : KayitListesi<Talep>
 {
     private readonly LabelControl _ayrinti = new() { Dock = DockStyle.Bottom, AutoSizeMode = LabelAutoSizeMode.None, Height = 92, Padding = new Padding(4, 8, 4, 0) };
@@ -14,15 +14,14 @@ public abstract class TalepListesi : KayitListesi<Talep>
     {
         Sutun(nameof(Talep.Baslik), "Araç", 260);
         Sutun(karsiAlan, karsiBaslik, 170);
-        Sutun(nameof(Talep.TurAdi), "Talep", 100);
         Sutun(nameof(Talep.TarihAraligi), "Tarihler", 190);
         Sutun(nameof(Talep.TutarMetni), "Tutar", 110);
-        Sutun(nameof(Talep.DurumAdi), "Durum", 130);
+        Sutun(nameof(Talep.DurumAdi), "Durum", 190);
         Sutun(nameof(Talep.Tarih), "Gönderildi", 140);
         Gorunum.RowCellStyle += (_, e) =>
         {
-            if (e.Column.FieldName == nameof(Talep.DurumAdi) && Gorunum.GetRow(e.RowHandle) is Talep { Durum: TalepDurumu.Bekliyor or TalepDurumu.Kabul })
-                e.Appearance.ForeColor = Tema.AltinYazi;
+            if (e.Column.FieldName == nameof(Talep.DurumAdi) && Gorunum.GetRow(e.RowHandle) is Talep talep)
+                e.Appearance.ForeColor = talep.Gecikti ? Tema.Renk("Uyari") : talep.Durum is TalepDurumu.Bekliyor or TalepDurumu.Kabul ? Tema.AltinYazi : e.Appearance.ForeColor;
         };
         _ayrinti.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
         _ayrinti.Appearance.TextOptions.VAlignment = VertAlignment.Top;
@@ -45,7 +44,7 @@ public class MusteriTalepleri : TalepListesi
 
     public event Action<int>? MesajIstendi;
 
-    public MusteriTalepleri() : base("Henüz talebin yok. İlanlar sayfasından bir aracı kiralayabilir ya da satın almak isteyebilirsin.", nameof(Talep.KurumAdi), "Kurum")
+    public MusteriTalepleri() : base("Henüz talebin yok. İlanlar sayfasından bir aracı kiralayabilirsin.", nameof(Talep.KurumAdi), "Kurum")
     {
         _puanla = Dugme("Puan ver", 130, Puanla);
         Tema.AnaDugme(_puanla, "Puan ver");
@@ -90,12 +89,12 @@ public class KurumTalepleri : TalepListesi
     public event Action<int>? MesajIstendi;
     public event Action? Degisti;
 
-    public KurumTalepleri() : base("Henüz talep gelmedi. Müşteriler ilanlarından kiralama ya da satın alma isteyince burada görünür.", nameof(Talep.MusteriAdi), "Müşteri")
+    public KurumTalepleri() : base("Henüz talep gelmedi. Müşteriler ilanlarından kiralama isteyince burada görünür.", nameof(Talep.MusteriAdi), "Müşteri")
     {
         _kabul = Dugme("Kabul et", 120, () => Cevapla(true));
         Tema.AnaDugme(_kabul, "Kabul et");
         _red = Dugme("Reddet", 100, () => Cevapla(false));
-        _tamamla = Dugme("Tamamlandı", 120, Tamamla);
+        _tamamla = Dugme("Araç döndü", 120, Tamamla);
         _iptal = Dugme("İptal et", 100, IptalEt);
         _yaz = Dugme("Müşteriye yaz", 140, () => { if (Secili is { } t) MesajIstendi?.Invoke(t.KullaniciId); });
         Dugme("Excel'e aktar", 130, Aktar);
@@ -118,7 +117,7 @@ public class KurumTalepleri : TalepListesi
     {
         if (Secili is not { } talep) return;
         using var form = new MetinForm(kabul ? "Talebi kabul et" : "Talebi reddet", kabul
-                ? talep.Tur == IlanTuru.Satilik ? "Kabul edince ilan yayından kalkar ve araç bu müşteriye ayrılır. İstersen not yaz." : "Araç bu tarihlerde müşteriye ayrılır. İstersen teslim yeri ve saatini yaz."
+                ? "Araç bu tarihlerde müşteriye ayrılır. İstersen teslim yeri ve saatini yaz."
                 : "Müşteriye nedenini yazabilirsin.",
             kabul ? "Kabul et" : "Reddet", false, cevap => Uygulama.Db.Talepler.Cevapla(talep.Id, kabul, cevap, Uygulama.Hesap!));
         if (form.ShowDialog(FindForm()) == DialogResult.OK) Yenilendi();
@@ -126,7 +125,7 @@ public class KurumTalepleri : TalepListesi
 
     private void Tamamla()
     {
-        if (Secili is not { } talep || !Sor(talep.Tur == IlanTuru.Kiralik ? "Araç geri geldi mi? Kiralama tamamlandı olarak kaydedilir." : "Araç teslim edildi mi? Satış tamamlandı olarak kaydedilir.", "Talebi tamamla")) return;
+        if (Secili is not { } talep || !Sor("Araç geri geldi mi? Kiralama tamamlandı olarak kaydedilir.", "Talebi tamamla")) return;
         Uygulama.Db.Talepler.Tamamla(talep.Id, Uygulama.Hesap!);
         Yenilendi();
     }

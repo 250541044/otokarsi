@@ -83,17 +83,13 @@
             <TextBox x:Name="Ihtiyac" Style="{StaticResource Yazma}" Height="92" Padding="0,12" MaxLength="500" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                      Tag="Örneğin: Ailem için, çoğunlukla şehir içi. Otomatik olsun, az yaksın." AutomationProperties.Name="Aracı nasıl kullanacaksın?" KeyDown="Kutu_KeyDown"/>
             <Grid Margin="0,16,0,0">
-              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
               <StackPanel>
-                <TextBlock Style="{StaticResource Etiket}" Text="Ne arıyorsun?"/>
-                <ComboBox x:Name="Tur" Style="{StaticResource Secim}" AutomationProperties.Name="Ne arıyorsun?" SelectionChanged="Tur_SelectionChanged"/>
+                <TextBlock Style="{StaticResource Etiket}" Text="Günlük bütçen (₺)"/>
+                <TextBox x:Name="Butce" Style="{StaticResource Yazma}" Height="48" VerticalContentAlignment="Center" MaxLength="13" Tag="İsteğe bağlı"
+                         AutomationProperties.Name="Günlük bütçen (₺)" TextChanged="Butce_TextChanged" KeyDown="Kutu_KeyDown"/>
               </StackPanel>
               <StackPanel Grid.Column="2">
-                <TextBlock x:Name="ButceEtiketi" Style="{StaticResource Etiket}"/>
-                <TextBox x:Name="Butce" Style="{StaticResource Yazma}" Height="48" VerticalContentAlignment="Center" MaxLength="13" Tag="İsteğe bağlı"
-                         AutomationProperties.Name="Bütçe" TextChanged="Butce_TextChanged" KeyDown="Kutu_KeyDown"/>
-              </StackPanel>
-              <StackPanel Grid.Column="4">
                 <TextBlock Style="{StaticResource Etiket}" Text="Yaşadığın şehir"/>
                 <ComboBox x:Name="Sehir" Style="{StaticResource Secim}" AutomationProperties.Name="Yaşadığın şehir"/>
               </StackPanel>

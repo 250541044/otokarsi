@@ -18,8 +18,8 @@ public class FavoriKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), IFavoriKa
     public HashSet<int> Numaralar(int kullaniciId) => Oku(db => db.Favoriler.Where(f => f.KullaniciId == kullaniciId).Select(f => f.IlanId).ToHashSet());
 
     public List<Ilan> Ilanlar(int kullaniciId) => Oku(db =>
-        db.Favoriler.AsNoTracking().Where(f => f.KullaniciId == kullaniciId && f.Ilan!.Kurum!.Onayli).Include(f => f.Ilan!.Kurum).AsEnumerable()
-            .Select(f => f.Ilan!).OrderByDescending(i => i.Tarih).ToList());
+        IlanKayitlari.KiradaOlanlar(db, db.Favoriler.AsNoTracking().Where(f => f.KullaniciId == kullaniciId && f.Ilan!.Kurum!.Onayli).Include(f => f.Ilan!.Kurum).AsEnumerable()
+            .Select(f => f.Ilan!).OrderByDescending(i => i.Tarih).ToList()));
 
     public bool Degistir(int ilanId, Hesap yapan)
     {

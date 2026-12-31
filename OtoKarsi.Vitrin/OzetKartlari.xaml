@@ -6,10 +6,13 @@
       <DataTemplate>
         <Border CornerRadius="16" BorderThickness="1" BorderBrush="{DynamicResource Cizgi3}" Background="{DynamicResource Yuzey2}" Padding="20,14" Margin="0,0,12,12">
           <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="{Binding Key}" FontSize="13" Foreground="{DynamicResource Metin3}" TextTrimming="CharacterEllipsis"/>
-            <TextBlock Text="{Binding Value}" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding Ad}" FontSize="13" Foreground="{DynamicResource Metin3}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="Sayi" Text="{Binding Deger}" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource Metin}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
           </StackPanel>
         </Border>
+        <DataTemplate.Triggers>
+          <DataTrigger Binding="{Binding Uyari}" Value="True"><Setter TargetName="Sayi" Property="Foreground" Value="{DynamicResource Uyari}"/></DataTrigger>
+        </DataTemplate.Triggers>
       </DataTemplate>
     </ItemsControl.ItemTemplate>
   </ItemsControl>

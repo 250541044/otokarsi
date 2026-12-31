@@ -24,7 +24,7 @@ public class KurumPaneli : PanelEkrani
     public KurumPaneli()
     {
         var ozet = new PanelControl { BorderStyle = BorderStyles.NoBorder };
-        ozet.Controls.AddRange([_grafik, new ElementHost { Dock = DockStyle.Top, Height = 216, Child = _kartlar }]);
+        ozet.Controls.AddRange([_grafik, new ElementHost { Dock = DockStyle.Top, Height = 318, Child = _kartlar }]);
         _grafik.Titles.Add(new ChartTitle { Text = Dil.Cevir("Son 6 ayda gelen talepler"), DXFont = new DevExpress.Drawing.DXFont("Segoe UI", 11F) });
         _ozetSekmesi = Sekme("Özet", ozet);
         _talepSekmesi = Sekme("Talepler", _talepler);
@@ -57,24 +57,18 @@ public class KurumPaneli : PanelEkrani
         _grafik.BackColor = Tema.Renk("Zemin");
         _grafik.Titles[0].TextColor = Tema.Renk("Metin2");
         _grafik.Series.Clear();
-        foreach (var (ad, renk, deger) in new (string, Color, Func<(string Ay, int Kiralama, int Satis), int>)[]
-                 { ("Kiralama", Tema.Altin, a => a.Kiralama), ("Satın alma", Tema.Renk("Soluk"), a => a.Satis) })
-        {
-            var seri = new Series(Dil.Cevir(ad), ViewType.Bar) { ArgumentScaleType = ScaleType.Qualitative, View = new SideBySideBarSeriesView { Color = renk, FillStyle = { FillMode = FillMode.Solid } } };
-            foreach (var ay in ozet.Aylar) seri.Points.Add(new SeriesPoint(Dil.Cevir(ay.Ay), deger(ay)));
-            _grafik.Series.Add(seri);
-        }
+        var seri = new Series(Dil.Cevir("Kiralama"), ViewType.Bar) { ArgumentScaleType = ScaleType.Qualitative, View = new SideBySideBarSeriesView { Color = Tema.Altin, BarWidth = 0.45, FillStyle = { FillMode = FillMode.Solid } } };
+        foreach (var ay in ozet.Aylar) seri.Points.Add(new SeriesPoint(Dil.Cevir(ay.Ay), ay.Kiralama));
+        _grafik.Series.Add(seri);
         if (_grafik.Diagram is not XYDiagram cizim) return;
         cizim.DefaultPane.BackColor = Tema.Renk("Zemin");
         cizim.DefaultPane.BorderVisible = false;
-        cizim.AxisY.WholeRange.SetMinMaxValues(0, Math.Max(5, ozet.Aylar.Max(a => Math.Max(a.Kiralama, a.Satis)) + 1));
+        cizim.AxisY.WholeRange.SetMinMaxValues(0, Math.Max(5, ozet.Aylar.Max(a => a.Kiralama) + 1));
         cizim.AxisY.NumericScaleOptions.AutoGrid = false;
-        cizim.AxisY.NumericScaleOptions.GridSpacing = Math.Max(1, ozet.Aylar.Max(a => Math.Max(a.Kiralama, a.Satis)) / 5);
+        cizim.AxisY.NumericScaleOptions.GridSpacing = Math.Max(1, ozet.Aylar.Max(a => a.Kiralama) / 5);
         cizim.AxisY.GridLines.Color = Tema.Renk("Cizgi3");
         foreach (var eksen in new AxisBase[] { cizim.AxisX, cizim.AxisY }) eksen.Label.TextColor = Tema.Renk("Metin3");
-        _grafik.Legend.BackColor = Tema.Renk("Zemin");
-        _grafik.Legend.TextColor = Tema.Renk("Metin2");
-        _grafik.Legend.Border.Visibility = DefaultBoolean.False;
+        _grafik.Legend.Visibility = DefaultBoolean.False;
     }
 }
 
@@ -117,7 +111,6 @@ public class KurumBilgileri : AyarBolumu
         _adres.Text = kurum.Adres;
         _saatler.Text = kurum.CalismaSaatleri;
         _hakkinda.Text = kurum.Hakkinda;
-        _harita.Visible = kurum.KurumTuru == KurumTuru.RentACar;
         Bildir("", false);
     }
 

@@ -319,7 +319,7 @@
           <DockPanel>
             <Button DockPanel.Dock="Right" Style="{StaticResource CizgiDugme}" Content="{Binding DugmeYazisi}" Command="{Binding Karsilastir}"/>
             <TextBlock VerticalAlignment="Center" Style="{StaticResource Baslik}" FontSize="18" Foreground="{DynamicResource VurguYazi}">
-              <Run Text="{Binding Fiyat, Mode=OneWay}"/><Run Text=" örnek" FontSize="11" FontWeight="Normal" Foreground="{DynamicResource Soluk}"/>
+              <Run Text="{Binding Fiyat, Mode=OneWay}"/><Run Text=" örnek değer" FontSize="11" FontWeight="Normal" Foreground="{DynamicResource Soluk}"/>
             </TextBlock>
           </DockPanel>
         </StackPanel>

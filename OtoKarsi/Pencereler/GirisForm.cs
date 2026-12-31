@@ -96,7 +96,7 @@ public class GirisForm : HesapFormu
         Aciklama(_ilkYonetici ? "Henüz yönetici hesabı yok. İlk hesabı şimdi oluşturabilirsin."
             : Tur switch
             {
-                HesapTuru.Kurum => "Galeri ve kiralama şirketleri buradan girer.",
+                HesapTuru.Kurum => "Rent a car şirketleri buradan girer.",
                 HesapTuru.Yonetici => "Bu bölüm yalnızca otokarşı yöneticileri içindir.",
                 _ => "Hesabınla devam et."
             });

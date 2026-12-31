@@ -12,7 +12,6 @@ public class KurumListesi : HesapListesi<KurumHesabi>
     {
         Sutun(nameof(KurumHesabi.Unvan), "Kurum adı");
         Sutun(nameof(KurumHesabi.KullaniciAdi), "Kullanıcı adı");
-        Sutun(nameof(KurumHesabi.KurumTuruAdi), "Tür");
         Sutun(nameof(KurumHesabi.Telefon), "Telefon");
         Sutun(nameof(KurumHesabi.Sehir), "Şehir");
         Sutun(nameof(KurumHesabi.KayitTarihi), "Başvuru tarihi");

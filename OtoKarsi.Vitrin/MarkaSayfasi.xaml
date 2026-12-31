@@ -62,7 +62,7 @@
         <ItemsControl x:Name="Modeller" ItemTemplate="{StaticResource AracKarti}">
           <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Loaded="Izgara_Loaded" SizeChanged="Izgara_SizeChanged"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
         </ItemsControl>
-        <TextBlock Margin="10,22,0,0" FontSize="12" Foreground="{DynamicResource Soluk}" Text="Fotoğraflar Wikimedia Commons'tan. Fiyat ve teknik değerler örnektir."/>
+        <TextBlock Margin="10,22,0,0" FontSize="12" Foreground="{DynamicResource Soluk}" Text="Fotoğraflar Wikimedia Commons'tan. Araç değeri ve teknik bilgiler örnektir."/>
       </StackPanel>
     </StackPanel>
   </ScrollViewer>

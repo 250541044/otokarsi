@@ -127,7 +127,7 @@ public class RentACarEkrani : XtraUserControl
 
     private static List<KiralamaYeri> KurumlariOku()
     {
-        var sayilar = Uygulama.Db.Ilanlar.Yayindakiler().Where(i => i.Tur == IlanTuru.Kiralik).CountBy(i => i.KurumId).ToDictionary();
+        var sayilar = Uygulama.Db.Ilanlar.Yayindakiler().CountBy(i => i.KurumId).ToDictionary();
         return Uygulama.Db.Hesaplar.Kurumlar().Where(k => k is { Onayli: true, Konum: not null })
             .Select(k => KiralamaYeri.KurumdanYap(k, sayilar.GetValueOrDefault(k.Id))).ToList();
     }

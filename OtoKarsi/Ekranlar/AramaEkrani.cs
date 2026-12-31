@@ -11,7 +11,7 @@ public class AramaEkrani : XtraUserControl
 {
     private static readonly (string Ad, Siralama Deger)[] Siralamalar =
     [
-        ("Önerilen", Siralama.Onerilen), ("Fiyat: düşükten yükseğe", Siralama.FiyatArtan), ("Fiyat: yüksekten düşüğe", Siralama.FiyatAzalan),
+        ("Önerilen", Siralama.Onerilen), ("Araç değeri: düşükten yükseğe", Siralama.FiyatArtan), ("Araç değeri: yüksekten düşüğe", Siralama.FiyatAzalan),
         ("Beygir: en güçlü", Siralama.Beygir), ("0-100: en hızlı", Siralama.Hizlanma), ("Menzil: en uzun", Siralama.Menzil)
     ];
 
@@ -67,14 +67,14 @@ public class AramaEkrani : XtraUserControl
     public async void IlanSayilariniYenile()
     {
         var db = Uygulama.Db;
-        Dictionary<int, int> sayilar;
-        try { sayilar = await Task.Run(db.Ilanlar.ModelSayilari).ConfigureAwait(false); }
+        Dictionary<int, ModelIlanlari> ilanlar;
+        try { ilanlar = await Task.Run(db.Ilanlar.ModelIlanlari).ConfigureAwait(false); }
         catch (BaglantiHatasi) { return; }
         if (IsDisposed || !IsHandleCreated) return;
         BeginInvoke(() =>
         {
             if (db != Uygulama.Db) return; // bu sırada veritabanı değişti
-            Uygulama.IlanSayilari = sayilar;
+            Uygulama.ModelIlanlari = ilanlar;
             _kartlar.IlanSayilariniYaz();
         });
     }
@@ -183,7 +183,7 @@ public class AramaEkrani : XtraUserControl
         ust.Controls.AddRange([_sayi, _siralama]);
         ust.SizeChanged += (_, _) => _siralama.Left = ust.Width - _siralama.Width - LogicalToDeviceUnits(24);
 
-        _bos.Text = "<size=16><b>Bu filtrelere uyan araç yok</b></size><br><br>Bir iki filtreyi kaldırmayı ya da fiyat aralığını genişletmeyi dene.";
+        _bos.Text = "<size=16><b>Bu filtrelere uyan araç yok</b></size><br><br>Bir iki filtreyi kaldırmayı ya da değer aralığını genişletmeyi dene.";
         _bos.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
         _bos.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
 
@@ -217,7 +217,7 @@ public class AramaEkrani : XtraUserControl
         Yerlestir("Markanın ülkesi", 186, _ulke);
         Yerlestir("Kasa tipi", 150, _kasa);
         Yerlestir("Yakıt", 76, _yakit);
-        Yerlestir("Fiyat aralığı", 36, _fiyatMin, _fiyatMax);
+        Yerlestir("Araç değeri (örnek)", 36, _fiyatMin, _fiyatMax);
         Yerlestir("Teknik değerler", 36, _beygir);
         Yerlestir(null, 36, _sifirYuz);
         Yerlestir(null, 36, _menzil);
@@ -270,7 +270,7 @@ public class AramaEkrani : XtraUserControl
     {
         _dolduruluyor = true;
         var d = Uygulama.Araclar;
-        _altBaslik.Text = $"{d.Hepsi.Count} modelin teknik bilgileri. Bunlar ilan değildir, satılık ve kiralık araçlar İlanlar sayfasındadır.";
+        _altBaslik.Text = $"{d.Hepsi.Count} modelin teknik bilgileri. Bunlar ilan değildir, kiralık araçlar İlanlar sayfasındadır.";
         Kutular.Doldur(_marka, [Kutular.TumMarkalar, .. d.Markalar()]);
 
         if (_ulke.HtmlImages is null)

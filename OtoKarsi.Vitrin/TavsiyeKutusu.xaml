@@ -29,7 +29,7 @@
       </Grid>
       <StackPanel x:Name="Digerleri" Margin="0,14,0,0"/>
       <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Soluk}" Margin="0,14,0,0"
-                 Text="Puanlar programdaki örnek fiyat ve teknik değerlerden hesaplanır. Aile ve şehir puanı kasa tipine göre genel bir değerlendirmedir."/>
+                 Text="Kira puanı ilanlardaki günlük fiyatlardan, ilanı olmayan araç varsa örnek araç değerinden hesaplanır. Aile ve şehir puanı kasa tipine göre genel bir değerlendirmedir."/>
     </StackPanel>
   </Border>
 </UserControl>

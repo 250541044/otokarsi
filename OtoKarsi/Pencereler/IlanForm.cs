@@ -18,7 +18,6 @@ public class IlanForm : OtoForm
 
     private readonly Ilan _ilan;
     private readonly KurumHesabi _kurum;
-    private readonly RadioGroup _tur = new();
     private readonly ComboBoxEdit _marka = new(), _donanim = new(), _yakit = new(), _vites = new(), _renk = new(), _sehir = new(), _cekis = new(), _hasar = new(), _gunlukKm = new();
     private readonly CheckedComboBoxEdit _donanimlar = new();
     private readonly SearchLookUpEdit _model = new();
@@ -27,7 +26,6 @@ public class IlanForm : OtoForm
     private readonly FotoSecici _foto = new();
     private readonly DXErrorProvider _hatalar = new();
     private readonly Dictionary<string, Control> _alanlar;
-    private LayoutControlGroup _kiraKosullari = null!;
     private LayoutControlItem _tuketimSatiri = null!;
 
     public IlanForm(Ilan ilan, KurumHesabi kurum)
@@ -45,7 +43,7 @@ public class IlanForm : OtoForm
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         Text = ilan.Id == 0 ? "İlan ver" : "İlanı düzenle";
-        ClientSize = new Size(1120, 765);
+        ClientSize = new Size(1120, 735);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = MinimizeBox = ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
@@ -61,11 +59,6 @@ public class IlanForm : OtoForm
 
     private void KutulariHazirla()
     {
-        foreach (var tur in _kurum.IlanTurleri)
-            _tur.Properties.Items.Add(new RadioGroupItem(tur, tur == IlanTuru.Satilik ? "Satılık" : "Kiralık (günlük fiyat)"));
-        _tur.Properties.BorderStyle = BorderStyles.NoBorder;
-        _tur.BackColor = Tema.Renk("Zemin");
-
         Kutular.Liste(_marka, [Kutular.TumMarkalar, .. Uygulama.Araclar.Markalar()], 14);
         _marka.SelectedIndexChanged += (_, _) => MarkaDegisti();
 
@@ -98,7 +91,7 @@ public class IlanForm : OtoForm
         Kutular.Liste(_sehir, Iller.Hepsi, 14);
         Kutular.Sayi(_yil, 1, DateTime.Now.Year + 1, "{0:0}");
         Kutular.Sayi(_kilometre, 1000, 2_000_000, "{0:N0} km");
-        Kutular.Sayi(_fiyat, 1000, 1_000_000_000, "₺ {0:N0}");
+        Kutular.Sayi(_fiyat, 50, 1_000_000, "₺ {0:N0} / gün");
         Kutular.BosSayi(_koltuk, 1, 20, "{0:0}", Belirtilmedi);
         Kutular.BosSayi(_bagaj, 10, 20_000, "{0:N0} litre", Belirtilmedi);
         Kutular.BosSayi(_tuketim, 0.1m, 60, "{0:0.0}", Belirtilmedi);
@@ -131,14 +124,13 @@ public class IlanForm : OtoForm
 
         var duzen = new LayoutControl { Dock = DockStyle.Fill, AllowCustomization = false };
         duzen.Root.GroupBordersVisible = false;
-        duzen.Root.AddItem("İlan türü", _tur);
         Bolum("Araç", ("Marka", _marka), ("Model", _model), ("Donanım paketi", _donanim), ("Yakıt", _yakit), ("Vites", _vites), ("Yıl", _yil),
-            ("Kilometre", _kilometre), ("Renk", _renk), ("Fiyat", _fiyat), ("Şehir", _sehir));
+            ("Kilometre", _kilometre), ("Renk", _renk), ("Günlük fiyat", _fiyat), ("Şehir", _sehir));
         var ayrinti = Bolum("Ayrıntılar (yazarsan yapay zekâ ilanını daha doğru önerir)", ("Koltuk sayısı", _koltuk), ("Bagaj", _bagaj),
             ("Tüketim", _tuketim), ("Güç", _beygir), ("Çekiş", _cekis), ("Hasar durumu", _hasar));
         ayrinti.AddItem("Donanımlar", _donanimlar);
         _tuketimSatiri = duzen.GetItemByControl(_tuketim);
-        _kiraKosullari = Bolum("Kiralama koşulları", ("Günlük km sınırı", _gunlukKm), ("Depozito", _depozito), ("En az yaş", _yas), ("En az ehliyet yılı", _ehliyet));
+        Bolum("Kiralama koşulları", ("Günlük km sınırı", _gunlukKm), ("Depozito", _depozito), ("En az yaş", _yas), ("En az ehliyet yılı", _ehliyet));
         var aciklama = duzen.Root.AddItem("Açıklama", _aciklama);
         aciklama.AppearanceItemCaption.TextOptions.VAlignment = VertAlignment.Top;
         var vazgecSatiri = duzen.Root.AddItem("", vazgec);
@@ -161,9 +153,7 @@ public class IlanForm : OtoForm
 
     private void Doldur()
     {
-        _tur.EditValueChanged += (_, _) => KosullariGoster();
         _yakit.SelectedIndexChanged += (_, _) => _tuketimSatiri.Text = Kutular.Metin(_yakit) == "Elektrikli" ? "Tüketim (kWh/100 km)" : "Tüketim (litre/100 km)";
-        _tur.EditValue = _kurum.IlanTurleri.Contains(_ilan.Tur) ? _ilan.Tur : _kurum.IlanTurleri[0];
         _model.EditValue = _ilan.AracId == 0 ? null : _ilan.AracId;
         _donanim.Text = _ilan.Donanim;
         if (_ilan.Yakit != "") Sec(_yakit, _ilan.Yakit);
@@ -185,12 +175,8 @@ public class IlanForm : OtoForm
         _depozito.EditValue = _ilan.Depozito;
         _yas.EditValue = _ilan.EnAzYas;
         _ehliyet.EditValue = _ilan.EnAzEhliyetYili;
-        KosullariGoster();
         if (_ilan.FotografNo > 0) _foto.Goster(Resimler.IlanFotografi(_ilan, 960, 540));
     }
-
-    private void KosullariGoster() => _kiraKosullari.Visibility =
-        _tur.EditValue is IlanTuru.Kiralik ? DevExpress.XtraLayout.Utils.LayoutVisibility.Always : DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
 
     private static void Sec(ComboBoxEdit kutu, string deger) => kutu.SelectedIndex = kutu.Properties.Items.IndexOf(deger);
 
@@ -217,23 +203,17 @@ public class IlanForm : OtoForm
 
     private void Kaydet()
     {
-        var kiralik = _tur.EditValue is IlanTuru.Kiralik;
         var yeni = new Ilan
         {
-            Id = _ilan.Id, Yayinda = _ilan.Yayinda, Tur = (IlanTuru)_tur.EditValue, AracId = SeciliArac?.Id ?? 0,
+            Id = _ilan.Id, Yayinda = _ilan.Yayinda, AracId = SeciliArac?.Id ?? 0,
             Donanim = _donanim.Text.Trim(), Yakit = Kutular.Metin(_yakit), Vites = (Vites)Math.Max(0, _vites.SelectedIndex), Yil = (int)_yil.Value,
             Kilometre = (int)_kilometre.Value, Renk = Kutular.Metin(_renk), Fiyat = _fiyat.Value, Sehir = Kutular.Metin(_sehir), Aciklama = _aciklama.Text.Trim(),
             Koltuk = (int?)Kutular.Deger(_koltuk), Bagaj = (int?)Kutular.Deger(_bagaj), Tuketim = (double?)Kutular.Deger(_tuketim), Beygir = (int?)Kutular.Deger(_beygir),
             Cekis = Kutular.Secim(_cekis), Hasar = Kutular.Secim(_hasar),
-            Donanimlar = (_donanimlar.EditValue?.ToString() ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+            Donanimlar = (_donanimlar.EditValue?.ToString() ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries),
+            GunlukKm = _gunlukKm.SelectedIndex switch { <= 0 => null, 1 => 0, var sira => KmSinirlari[sira - 2] },
+            Depozito = Kutular.Deger(_depozito), EnAzYas = (int?)Kutular.Deger(_yas), EnAzEhliyetYili = (int?)Kutular.Deger(_ehliyet)
         };
-        if (kiralik) // satılığa çevrilen ilanda gizli kalan koşullar denetlenmez
-        {
-            yeni.GunlukKm = _gunlukKm.SelectedIndex switch { <= 0 => null, 1 => 0, var sira => KmSinirlari[sira - 2] };
-            yeni.Depozito = Kutular.Deger(_depozito);
-            yeni.EnAzYas = (int?)Kutular.Deger(_yas);
-            yeni.EnAzEhliyetYili = (int?)Kutular.Deger(_ehliyet);
-        }
         _hatalar.ClearErrors();
         foreach (var (alan, mesaj) in yeni.Hatalar()) _hatalar.SetError(_alanlar[alan], Dil.Cevir(mesaj));
         if (_hatalar.HasErrors) return;

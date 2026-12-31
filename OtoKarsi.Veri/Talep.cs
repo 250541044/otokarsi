@@ -4,7 +4,7 @@ namespace OtoKarsi.Veri;
 
 public enum TalepDurumu { Bekliyor, Kabul, Red, Iptal, Tamamlandi }
 
-/// <summary>Müşterinin bir ilan için gönderdiği kiralama ya da satın alma talebi. Ödeme programda alınmaz, kurumda yapılır.</summary>
+/// <summary>Müşterinin bir ilan için gönderdiği kiralama talebi. Ödeme programda alınmaz, kurumda yapılır.</summary>
 public class Talep
 {
     public const int EnUzunKiralama = 90;
@@ -18,13 +18,13 @@ public class Talep
     public KurumHesabi? Kurum { get; set; }
     public Degerlendirme? Degerlendirme { get; set; }
 
-    public IlanTuru Tur { get; set; }
+    internal string Tur { get; private set; } = Ilan.Kiralik;
     /// <summary>İlanın talep anındaki kısa adı.</summary>
     public string Baslik { get; set; } = "";
-    /// <summary>Aracın alınacağı ve geri verileceği gün. Satın almada boştur.</summary>
-    public DateOnly? Baslangic { get; set; }
-    public DateOnly? Bitis { get; set; }
-    /// <summary>Kiralıkta toplam tutar, satılıkta önerilen fiyat.</summary>
+    /// <summary>Aracın alınacağı ve geri verileceği gün.</summary>
+    public DateOnly Baslangic { get; set; }
+    public DateOnly Bitis { get; set; }
+    /// <summary>Bütün günlerin toplamı.</summary>
     public decimal Tutar { get; set; }
     /// <summary>Kurumun müşteriyi arayacağı numara.</summary>
     public string Telefon { get; set; } = "";
@@ -38,13 +38,23 @@ public class Talep
     public static int GunSayisi(DateOnly baslangic, DateOnly bitis) => bitis.DayNumber - baslangic.DayNumber;
     public static bool Cakisir(DateOnly b1, DateOnly s1, DateOnly b2, DateOnly s2) => b1 < s2 && b2 < s1;
 
-    public string TurAdi => Tur == IlanTuru.Kiralik ? "Kiralama" : "Satın alma";
+    private static DateOnly Bugun => DateOnly.FromDateTime(DateTime.Today);
+
+    /// <summary>Alış günü geldi, araç müşteride. Kurum "Tamamlandı" diyene kadar sürer.</summary>
+    public bool Kirada => Durum == TalepDurumu.Kabul && Baslangic <= Bugun;
+    public bool BugunDonecek => Kirada && Bitis == Bugun;
+    public bool Gecikti => Kirada && Bitis < Bugun;
+
     public string DurumAdi => Durum switch
     {
-        TalepDurumu.Kabul => "Kabul edildi", TalepDurumu.Red => "Reddedildi", TalepDurumu.Iptal => "İptal edildi",
+        TalepDurumu.Kabul when !Kirada => "Teslim bekliyor",
+        TalepDurumu.Kabul when Gecikti => $"{GunSayisi(Bitis, Bugun)} gün gecikti",
+        TalepDurumu.Kabul when BugunDonecek => "Kirada, bugün dönecek",
+        TalepDurumu.Kabul => $"Kirada, {GunSayisi(Bugun, Bitis)} gün kaldı",
+        TalepDurumu.Red => "Reddedildi", TalepDurumu.Iptal => "İptal edildi",
         TalepDurumu.Tamamlandi => "Tamamlandı", _ => "Cevap bekliyor"
     };
-    public string TarihAraligi => Baslangic is { } b && Bitis is { } s ? $"{b:dd.MM.yyyy} - {s:dd.MM.yyyy}" : "";
+    public string TarihAraligi => $"{Baslangic:dd.MM.yyyy} - {Bitis:dd.MM.yyyy}";
     public string TutarMetni => $"₺ {Tutar.ToString("N0", CultureInfo.GetCultureInfo("tr-TR"))}";
     public string MusteriAdi => Kullanici?.AdSoyad ?? "";
     public string KurumAdi => Kurum?.Unvan ?? "";
@@ -95,7 +105,7 @@ public record Konusma(int KarsiId, string KarsiAdi, string SonMesaj, DateTime Ta
 
 /// <summary>Kurum panelinin üstündeki sayılar.</summary>
 public record KurumOzeti(int Ilan, int Yayinda, int Goruntulenme, int Favori, int BekleyenTalep, int OkunmamisMesaj, decimal Ciro,
-    double? Puan, int PuanSayisi, IReadOnlyList<(string Ay, int Kiralama, int Satis)> Aylar);
+    double? Puan, int PuanSayisi, int TeslimBekleyen, int Kirada, int BugunDonecek, int Geciken, IReadOnlyList<(string Ay, int Kiralama)> Aylar);
 
 public record KurumPuani(double Ortalama, int Sayi)
 {

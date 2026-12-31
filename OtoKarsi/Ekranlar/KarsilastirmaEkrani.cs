@@ -19,29 +19,30 @@ public class KarsilastirmaEkrani : XtraUserControl
     /// <summary>Yon: 1 büyük olan iyi, -1 küçük olan iyi, 0 karşılaştırılmaz.</summary>
     private record Ozellik(string Bolum, string Ad, Func<Arac, string> Metin, Func<Arac, double> Deger, int Yon);
 
-    private const string Motor = "MOTOR VE PERFORMANS", Fiyat = "FİYAT", Puan = "PUANLAR (100 ÜZERİNDEN)", IlanBolumu = "PROGRAMDAKİ İLANLAR", Genel = "GENEL BİLGİLER";
+    private const string Motor = "MOTOR VE PERFORMANS", Kira = "KİRALAMA", Deger = "ARAÇ DEĞERİ (ÖRNEK)", Puan = "PUANLAR (100 ÜZERİNDEN)", Genel = "GENEL BİLGİLER";
     private const int SolSutun = 230, SatirYuksekligi = 36, KartYuksekligi = 330;
 
     /// <summary>Tablonun satırları. Bazıları seçilen öbür araçlara, bütün listeye ya da ilanlara göre hesaplanır.</summary>
-    private static List<Ozellik> Ozellikler(List<Arac> secilenler)
+    private List<Ozellik> Ozellikler(List<Arac> secilenler)
     {
         var hepsi = Uygulama.Araclar.Hepsi;
         var enUcuz = secilenler.Min(a => a.Fiyat);
-        var ilanlar = YayindakiIlanlar();
+        var bilgi = OlcutBilgisi.Hazirla(secilenler, Uygulama.Araclar, _kiralar);
         return
         [
-            new(Fiyat, "Fiyat (örnek)", a => $"₺ {a.Fiyat:N0}", a => (double)a.Fiyat, -1),
-            new(Fiyat, "En ucuza göre fark", a => a.Fiyat == enUcuz ? "En ucuzu" : $"+ ₺ {a.Fiyat - enUcuz:N0}", _ => 0, 0),
-            new(Fiyat, "Aynı kasadakiler içinde", KasaSirasi, _ => 0, 0),
-            new(Fiyat, "Beygir başına fiyat", a => $"₺ {a.Fiyat / Math.Max(1, a.Beygir):N0}", a => (double)a.Fiyat / Math.Max(1, a.Beygir), -1),
+            new(Kira, "En düşük günlük kira", a => _kiralar is null ? "Bağlantı yok" : _kiralar.TryGetValue(a.Id, out var k) ? $"₺ {k.EnDusuk:N0}" : "İlan yok", a => (double)bilgi.GunlukKiralar.GetValueOrDefault(a.Id), -1),
+            new(Kira, "Bir haftalık tutar", a => _kiralar?.TryGetValue(a.Id, out var k) == true ? $"₺ {k.EnDusuk * 7:N0}" : "–", a => (double)bilgi.GunlukKiralar.GetValueOrDefault(a.Id), -1),
+            new(Kira, "Kiralık araç sayısı", a => _kiralar?.TryGetValue(a.Id, out var k) == true ? $"{k.Sayi} ilan" : "–", _ => 0, 0),
+            new(Kira, "Şu an", Musaitlik, _ => 0, 0),
             new(Motor, "Beygir", a => $"{a.Beygir:N0} hp", a => a.Beygir, 1),
             new(Motor, "0-100 km/s", a => $"{a.SifirYuz:N1} sn", a => a.SifirYuz, -1),
             new(Motor, "Güç sırası", a => $"{hepsi.Count} modelde {hepsi.Count(x => x.Beygir > a.Beygir) + 1}.", _ => 0, 0),
             new(Motor, "Elektrikli menzil", a => a.Menzil > 0 ? $"{a.Menzil:N0} km" : "–", a => a.Menzil, 1),
             new(Motor, "Yakıt", a => a.YakitMetni, _ => 0, 0),
-            .. Tavsiye.Olcutler.Select(o => new Ozellik(Puan, o.Ad, a => o.Puan(a, Uygulama.Araclar).ToString(), a => o.Puan(a, Uygulama.Araclar), 1)),
-            new(IlanBolumu, "Satılık", a => IlanMetni(a, IlanTuru.Satilik), _ => 0, 0),
-            new(IlanBolumu, "Kiralık", a => IlanMetni(a, IlanTuru.Kiralik), _ => 0, 0),
+            .. Tavsiye.Olcutler.Select(o => new Ozellik(Puan, o.Ad, a => o.Puan(a, bilgi).ToString(), a => o.Puan(a, bilgi), 1)),
+            new(Deger, "Araç değeri", a => $"₺ {a.Fiyat:N0}", a => (double)a.Fiyat, -1),
+            new(Deger, "En ucuza göre fark", a => a.Fiyat == enUcuz ? "En ucuzu" : $"+ ₺ {a.Fiyat - enUcuz:N0}", _ => 0, 0),
+            new(Deger, "Aynı kasadakiler içinde", KasaSirasi, _ => 0, 0),
             new(Genel, "Kasa", a => a.Kasa, _ => 0, 0),
             new(Genel, "Markanın ülkesi", a => a.Ulke, _ => 0, 0),
             new(Genel, "Üretim yeri", a => a.UretimYeri == "" ? "–" : a.UretimYeri, _ => 0, 0)
@@ -54,11 +55,12 @@ public class KarsilastirmaEkrani : XtraUserControl
             return $"{ayniKasa.Count} {a.Kasa} modelinde {(sira == 1 ? "en ucuzu" : $"{sira}. en ucuz")}";
         }
 
-        string IlanMetni(Arac a, IlanTuru tur)
+        string Musaitlik(Arac a)
         {
-            if (ilanlar is null) return "Bağlantı yok";
-            var uyan = ilanlar.Where(i => i.AracId == a.Id && i.Tur == tur).OrderBy(i => i.Fiyat).ToList();
-            return uyan.Count == 0 ? "İlan yok" : $"{uyan.Count} ilan, en ucuzu {uyan[0].FiyatMetni}";
+            var uyan = _ilanlar?.Where(i => i.AracId == a.Id).ToList() ?? [];
+            if (uyan.Count == 0) return "–";
+            var musait = uyan.Count(i => !i.Kirada);
+            return musait == uyan.Count ? "Müsait" : musait > 0 ? $"{musait} müsait, {uyan.Count - musait} kirada" : uyan.OrderBy(i => i.BosalacagiGun ?? DateOnly.MaxValue).First().DurumAdi;
         }
     }
 
@@ -84,6 +86,9 @@ public class KarsilastirmaEkrani : XtraUserControl
     private readonly HashSet<(int Satir, string Kolon)> _enIyiler = [];
     private readonly HashSet<int> _bolumSatirlari = [];
     private bool _dolduruluyor;
+    // İnternet yoksa ikisi de null
+    private List<Ilan>? _ilanlar;
+    private Dictionary<int, ModelIlanlari>? _kiralar;
 
     public KarsilastirmaEkrani()
     {
@@ -261,6 +266,8 @@ public class KarsilastirmaEkrani : XtraUserControl
         if (Uygulama.Karsilastirma.Any(id => Uygulama.Araclar.Hepsi.All(a => a.Id != id))) return;
 
         var araclar = SeciliAraclar();
+        _ilanlar = araclar.Count == 0 ? null : YayindakiIlanlar();
+        _kiralar = _ilanlar?.GroupBy(i => i.AracId).ToDictionary(g => g.Key, g => new ModelIlanlari(g.Count(), g.Min(i => i.Fiyat)));
         _dolduruluyor = true;
         for (var i = 0; i < _sutunlar.Length; i++) _sutunlar[i].Goster(i < araclar.Count ? araclar[i] : null);
         _dolduruluyor = false;
@@ -270,8 +277,8 @@ public class KarsilastirmaEkrani : XtraUserControl
         _baslik.Text = araclar.Count == 0 ? "Karşılaştır" : string.Join($" <color={altin}>vs</color> ", araclar.Select(a => WebUtility.HtmlEncode(a.Model)));
         _aciklama.Text = araclar.Count < 2
             ? "Karşılaştırmak için en az iki araç seç."
-            : $"<color={altin}><b>▲</b></color>  Daha iyi değer<br>Fiyat ve teknik değerler örnektir.";
-        if (araclar.Count >= 2) _tavsiye.Goster(araclar);
+            : $"<color={altin}><b>▲</b></color>  Daha iyi değer<br>Kiralar ilanlardan gelir. Araç değeri ve teknik bilgiler örnektir.";
+        if (araclar.Count >= 2) _tavsiye.Goster(araclar, _kiralar);
         else TavsiyeYuksekliginiAyarla();
         TabloyuYenile(araclar);
         GrafikleriYenile(araclar);
@@ -318,7 +325,8 @@ public class KarsilastirmaEkrani : XtraUserControl
     {
         _grafikSeridi.Height = araclar.Count > 0 ? LogicalToDeviceUnits(240) : 0;
         if (araclar.Count == 0) return;
-        Ciz(_grafikler[0], "Fiyat (milyon ₺)", a => (double)a.Fiyat / 1_000_000, "{V:N2}");
+        if (araclar.All(a => _kiralar?.ContainsKey(a.Id) == true)) Ciz(_grafikler[0], "Günlük kira (₺)", a => (double)_kiralar![a.Id].EnDusuk, "{V:N0}");
+        else Ciz(_grafikler[0], "Araç değeri (milyon ₺, örnek)", a => (double)a.Fiyat / 1_000_000, "{V:N2}");
         Ciz(_grafikler[1], "Beygir (hp)", a => a.Beygir, "{V:N0}");
         Ciz(_grafikler[2], "0-100 (saniye, kısa olan hızlı)", a => a.SifirYuz, "{V:N1}");
 

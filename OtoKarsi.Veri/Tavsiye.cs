@@ -1,14 +1,23 @@
 namespace OtoKarsi.Veri;
 
+/// <summary>Puan verilirken bakılan bilgiler.</summary>
+/// <param name="GunlukKiralar">Karşılaştırılan araçların ilanlardaki en düşük günlük kirası. Birinin bile ilanı yoksa boştur, o zaman araç değerine bakılır.</param>
+public record OlcutBilgisi(AracDeposu Araclar, IReadOnlyDictionary<int, decimal> GunlukKiralar)
+{
+    /// <summary>Seçilenlerin hepsinin ilanı varsa kiralarıyla, yoksa kirasız.</summary>
+    public static OlcutBilgisi Hazirla(IReadOnlyList<Arac> secilenler, AracDeposu araclar, IReadOnlyDictionary<int, ModelIlanlari>? ilanlar) =>
+        new(araclar, ilanlar is not null && secilenler.All(a => ilanlar.ContainsKey(a.Id)) ? secilenler.ToDictionary(a => a.Id, a => ilanlar[a.Id].EnDusuk) : new Dictionary<int, decimal>());
+}
+
 /// <summary>Bir aracın tek bir yönden puanı (0-100). Her yön kendi puanını ve gerekçesini kendisi hesaplar.</summary>
 public abstract class Olcut(string ad)
 {
     public string Ad { get; } = ad;
 
-    public abstract int Puan(Arac arac, AracDeposu araclar);
+    public abstract int Puan(Arac arac, OlcutBilgisi bilgi);
 
     /// <summary>Aracın bu yönden neden önde olduğunu anlatan kısa cümle.</summary>
-    public abstract string Neden(Arac arac, IReadOnlyList<Arac> digerleri);
+    public abstract string Neden(Arac arac, IReadOnlyList<Arac> digerleri, OlcutBilgisi bilgi);
 
     /// <summary>Listedeki modellerin yüzde kaçında değer bundan küçük (eşitlerin yarısı sayılır).</summary>
     protected static double Yuzde(AracDeposu araclar, Func<Arac, double> deger, Arac arac)
@@ -20,31 +29,31 @@ public abstract class Olcut(string ad)
     }
 }
 
-public class FiyatOlcutu() : Olcut("Uygun fiyat")
+/// <summary>İlanlardaki günlük kira. İlanı olmayan araç varsa değeri düşük olanın kirası da düşük sayılır.</summary>
+public class FiyatOlcutu() : Olcut("Uygun kira")
 {
-    public override int Puan(Arac arac, AracDeposu araclar) => (int)Math.Round(100 - Yuzde(araclar, a => (double)a.Fiyat, arac));
+    public override int Puan(Arac arac, OlcutBilgisi bilgi) => bilgi.GunlukKiralar.TryGetValue(arac.Id, out var kira)
+        ? (int)Math.Round(100 * bilgi.GunlukKiralar.Values.Min() / kira) : (int)Math.Round(100 - Yuzde(bilgi.Araclar, a => (double)a.Fiyat, arac));
 
-    public override string Neden(Arac arac, IReadOnlyList<Arac> digerleri)
-    {
-        var fark = digerleri.Min(d => d.Fiyat) - arac.Fiyat;
-        return $"₺ {fark:N0} daha ucuz";
-    }
+    public override string Neden(Arac arac, IReadOnlyList<Arac> digerleri, OlcutBilgisi bilgi) => bilgi.GunlukKiralar.TryGetValue(arac.Id, out var kira)
+        ? $"Günlük kirası ₺ {digerleri.Min(d => bilgi.GunlukKiralar[d.Id]) - kira:N0} daha ucuz"
+        : $"Araç değeri ₺ {digerleri.Min(d => d.Fiyat) - arac.Fiyat:N0} daha düşük, kirası genelde daha uygun olur";
 }
 
 public class PerformansOlcutu() : Olcut("Performans")
 {
-    public override int Puan(Arac arac, AracDeposu araclar) =>
-        (int)Math.Round((Yuzde(araclar, a => a.Beygir, arac) + 100 - Yuzde(araclar, a => a.SifirYuz, arac)) / 2);
+    public override int Puan(Arac arac, OlcutBilgisi bilgi) =>
+        (int)Math.Round((Yuzde(bilgi.Araclar, a => a.Beygir, arac) + 100 - Yuzde(bilgi.Araclar, a => a.SifirYuz, arac)) / 2);
 
-    public override string Neden(Arac arac, IReadOnlyList<Arac> digerleri) =>
+    public override string Neden(Arac arac, IReadOnlyList<Arac> digerleri, OlcutBilgisi bilgi) =>
         $"Performansı daha iyi: {arac.Beygir:N0} hp, 0-100 {arac.SifirYuz:N1} sn";
 }
 
 public class YakitOlcutu() : Olcut("Yakıt gideri")
 {
-    public override int Puan(Arac arac, AracDeposu araclar) => arac.Yakitlar.Count == 0 ? 0 : arac.Yakitlar.Max(YakitPuani);
+    public override int Puan(Arac arac, OlcutBilgisi bilgi) => arac.Yakitlar.Count == 0 ? 0 : arac.Yakitlar.Max(YakitPuani);
 
-    public override string Neden(Arac arac, IReadOnlyList<Arac> digerleri) =>
+    public override string Neden(Arac arac, IReadOnlyList<Arac> digerleri, OlcutBilgisi bilgi) =>
         $"{arac.Yakitlar.MaxBy(YakitPuani)}{(arac.Yakitlar.Count > 1 ? " seçeneği var" : "")}, yakıt gideri genelde daha düşük olur";
 
     private static int YakitPuani(string yakit) => yakit switch
@@ -56,8 +65,8 @@ public class YakitOlcutu() : Olcut("Yakıt gideri")
 /// <summary>Kasa tipine göre genel değerlendirme; tek tek modellerin ölçüsü değildir.</summary>
 public abstract class KasaOlcutu(string ad, string neden, IReadOnlyDictionary<string, int> puanlar) : Olcut(ad)
 {
-    public override int Puan(Arac arac, AracDeposu araclar) => puanlar.GetValueOrDefault(arac.Kasa, 50);
-    public override string Neden(Arac arac, IReadOnlyList<Arac> digerleri) => $"{arac.Kasa} kasa {neden}";
+    public override int Puan(Arac arac, OlcutBilgisi bilgi) => puanlar.GetValueOrDefault(arac.Kasa, 50);
+    public override string Neden(Arac arac, IReadOnlyList<Arac> digerleri, OlcutBilgisi bilgi) => $"{arac.Kasa} kasa {neden}";
 }
 
 public class AileOlcutu() : KasaOlcutu("Aile", "ailece kullanıma daha uygun", new Dictionary<string, int>
@@ -91,11 +100,11 @@ public class Tavsiye
     public IReadOnlyList<(Arac Arac, string? Yon, string? Neden)> Digerleri { get; }
 
     /// <param name="onemli">Sıralamayı belirleyen yön; eşitlikte bütün yönlerin ortalamasına bakılır. Verilmezse yalnızca ortalama kullanılır.</param>
-    public Tavsiye(IReadOnlyList<Arac> secilenler, AracDeposu araclar, Olcut? onemli = null)
+    public Tavsiye(IReadOnlyList<Arac> secilenler, OlcutBilgisi bilgi, Olcut? onemli = null)
     {
         if (secilenler.Count < 2) throw new ArgumentException("Öneri için en az iki araç gerekir.", nameof(secilenler));
 
-        var puanlar = secilenler.ToDictionary(a => a, a => Olcutler.ToDictionary(o => o, o => o.Puan(a, araclar)));
+        var puanlar = secilenler.ToDictionary(a => a, a => Olcutler.ToDictionary(o => o, o => o.Puan(a, bilgi)));
         int Ortalama(Arac a) => (int)Math.Round(puanlar[a].Values.Average());
         Siralama = secilenler
             .Select(a => new AracPuani(a, onemli is null ? Ortalama(a) : puanlar[a][onemli]))
@@ -106,11 +115,11 @@ public class Tavsiye
         int Fark(Arac a, IEnumerable<Arac> rakipler, Olcut o) => puanlar[a][o] - rakipler.Max(r => puanlar[r][o]);
         Nedenler = Olcutler.Where(o => Fark(Onerilen, digerleri, o) > 0)
             .OrderByDescending(o => o == onemli).ThenByDescending(o => Fark(Onerilen, digerleri, o)).Take(3)
-            .Select(o => o.Neden(Onerilen, digerleri)).ToList();
+            .Select(o => o.Neden(Onerilen, digerleri, bilgi)).ToList();
         Digerleri = digerleri.Select(a =>
         {
             var guclu = Olcutler.MaxBy(o => Fark(a, [Onerilen], o))!;
-            return Fark(a, [Onerilen], guclu) > 0 ? (a, guclu.Ad, guclu.Neden(a, [Onerilen])) : (a, (string?)null, (string?)null);
+            return Fark(a, [Onerilen], guclu) > 0 ? (a, guclu.Ad, guclu.Neden(a, [Onerilen], bilgi)) : (a, (string?)null, (string?)null);
         }).ToList();
     }
 }

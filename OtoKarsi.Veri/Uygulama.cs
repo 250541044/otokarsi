@@ -14,8 +14,8 @@ public static class Uygulama
     public static YerelVeritabani Yerel { get; private set; } = null!;
     public static AracDeposu Araclar { get; private set; } = null!;
     public static Hesap? Hesap { get; private set; }
-    /// <summary>Modellerin yayındaki ilan sayıları, katalogda gösterilir.</summary>
-    public static IReadOnlyDictionary<int, int> IlanSayilari { get; set; } = new Dictionary<int, int>();
+    /// <summary>Modellerin yayındaki ilan sayıları ve en düşük günlük kiraları, katalogda gösterilir.</summary>
+    public static IReadOnlyDictionary<int, ModelIlanlari> ModelIlanlari { get; set; } = new Dictionary<int, ModelIlanlari>();
     public static IAracOnerici Onerici { get; set; } = new GeminiOnerici(() => null);
     public static GoogleGirisi Google { get; set; } = new(() => null, _ => { });
     public static IKiralamaYerleri KiralamaYerleri { get; set; } = new OsmYerleri(() => Yerel.Ayarlar);
@@ -42,7 +42,7 @@ public static class Uygulama
         KarsilastirmaAyarla([]);
         Db = yeni;
         Araclar = araclar;
-        IlanSayilari = new Dictionary<int, int>();
+        ModelIlanlari = new Dictionary<int, ModelIlanlari>();
         AraclarDegisti?.Invoke();
         VeritabaniDegisti?.Invoke();
     }

@@ -15,8 +15,9 @@ public class AracKartlari : KartListesi<Arac>
         ["Hizlanma"] = a => $"{a.SifirYuz:N1} sn",
         ["MenzilYazi"] = a => a.Menzil > 0 ? $"{a.Menzil:N0} km" : "–",
         ["Uretim"] = a => a.UretimYeri == "" ? "Üretim: –" : $"Üretim: {a.UretimYeri}",
-        ["FiyatYazi"] = a => $"₺ {a.Fiyat:N0}",
-        ["IlanYazi"] = a => Uygulama.IlanSayilari.TryGetValue(a.Id, out var sayi) ? $"{sayi} ilan →" : "",
+        ["FiyatYazi"] = a => Uygulama.ModelIlanlari.TryGetValue(a.Id, out var ilanlar) ? $"₺ {ilanlar.EnDusuk:N0} / gün" : $"₺ {a.Fiyat:N0}",
+        ["FiyatTuru"] = a => Uygulama.ModelIlanlari.ContainsKey(a.Id) ? "en düşük kira" : "araç değeri, örnek",
+        ["IlanYazi"] = a => Uygulama.ModelIlanlari.TryGetValue(a.Id, out var ilanlar) ? $"{ilanlar.Sayi} ilan →" : "",
         ["Kunye"] = a => a.FotografKunyesi == "" ? "Fotoğraf yok" : $"Foto: {a.FotografKunyesi}",
         ["Dugme"] = a => Uygulama.Karsilastirma.Contains(a.Id) ? "✓ Eklendi" : "Karşılaştır"
     };
@@ -34,7 +35,7 @@ public class AracKartlari : KartListesi<Arac>
               <div class='deger'><div class='etiket'>Menzil</div><div class='sayi'>${MenzilYazi}</div></div>
             </div>
             <div class='soluk'>${Uretim}</div>
-            <div class='fiyatlar'><div class='fiyat'>${FiyatYazi}</div><div class='ornek'>örnek</div><div class='bosluk'></div><div id='ilan' class='ilan'>${IlanYazi}</div></div>
+            <div class='fiyatlar'><div class='fiyat'>${FiyatYazi}</div><div class='ornek'>${FiyatTuru}</div><div class='bosluk'></div><div id='ilan' class='ilan'>${IlanYazi}</div></div>
             <div class='dugmeler'><div id='marka' class='dugme'>Marka</div><div id='karsilastir' class='dugme altin'>${Dugme}</div></div>
           </div>
         </div>
@@ -74,6 +75,6 @@ public class AracKartlari : KartListesi<Arac>
     {
         if (oge == "marka") MarkaIstendi?.Invoke(a.Marka);
         else if (oge == "karsilastir") KarsilastirIstendi?.Invoke(a.Id);
-        else if (oge == "ilan" && Uygulama.IlanSayilari.ContainsKey(a.Id)) IlanlarIstendi?.Invoke(a);
+        else if (oge == "ilan" && Uygulama.ModelIlanlari.ContainsKey(a.Id)) IlanlarIstendi?.Invoke(a);
     }
 }

@@ -12,6 +12,7 @@ public partial class TavsiyeKutusu : UserControl
     public event Action? Degisti;
 
     private IReadOnlyList<Arac> _araclar = [];
+    private IReadOnlyDictionary<int, ModelIlanlari>? _ilanlar;
     private Olcut? _onemli;
 
     public TavsiyeKutusu()
@@ -23,10 +24,11 @@ public partial class TavsiyeKutusu : UserControl
         ((RadioButton)Yonler.Children[0]).IsChecked = true;
     }
 
-    /// <summary>En az iki araç verilmelidir.</summary>
-    public void Goster(IReadOnlyList<Arac> araclar)
+    /// <param name="araclar">En az iki araç.</param>
+    /// <param name="ilanlar">Modellerin günlük kiraları. İlanlar okunamadıysa null.</param>
+    public void Goster(IReadOnlyList<Arac> araclar, IReadOnlyDictionary<int, ModelIlanlari>? ilanlar)
     {
-        _araclar = araclar;
+        (_araclar, _ilanlar) = (araclar, ilanlar);
         Ciz();
     }
 
@@ -52,7 +54,7 @@ public partial class TavsiyeKutusu : UserControl
     private void Ciz()
     {
         if (_araclar.Count < 2) return;
-        var t = new Tavsiye(_araclar, Uygulama.Araclar, _onemli);
+        var t = new Tavsiye(_araclar, OlcutBilgisi.Hazirla(_araclar, Uygulama.Araclar, _ilanlar), _onemli);
         UstYazi.Text = t.AzFarkla ? "Az farkla, bence bu" : "Bence bu";
         Onerilen.Text = t.Onerilen.TamAd;
         Nedenler.ItemsSource = t.Nedenler.Count > 0 ? t.Nedenler : ["Puanlar birbirine çok yakın, gönlüne yatanı seçebilirsin"];

@@ -6,7 +6,7 @@ using OtoKarsi.Pencereler;
 
 namespace OtoKarsi.Ekranlar;
 
-/// <summary>Kurumların satılık ve kiralık ilanları. Kurum kendi ilanlarını da buradan yönetir.</summary>
+/// <summary>Rent a car'ların kiralık araç ilanları. Kurum kendi ilanlarını da buradan yönetir.</summary>
 public class IlanlarEkrani : XtraUserControl
 {
     private const string TumSehirler = "Tüm şehirler";
@@ -25,9 +25,9 @@ public class IlanlarEkrani : XtraUserControl
     private readonly SimpleButton _ornek = new() { Size = new Size(240, 44), Visible = false };
     private readonly SimpleButton _ver = new() { Size = new Size(150, 42), Top = 26 };
     private readonly FlowLayoutPanel _filtreler = new() { Top = 98, Height = 44, WrapContents = false };
-    private readonly ComboBoxEdit _tur = new(), _marka = new(), _model = new(), _sehir = new(), _siralama = new();
+    private readonly ComboBoxEdit _marka = new(), _model = new(), _sehir = new(), _siralama = new();
     private readonly SpinEdit _fiyat = new();
-    private readonly CheckEdit _benim = new() { Text = "Benim ilanlarım" }, _kurum = new() { Visible = false };
+    private readonly CheckEdit _musait = new() { Text = "Yalnızca müsait" }, _benim = new() { Text = "Benim ilanlarım" }, _kurum = new() { Visible = false };
     private readonly IlanKartlari _kartlar = new() { Dock = DockStyle.Fill };
     private List<Ilan> _ilanlar = [];
     private int _kurumId;
@@ -45,13 +45,12 @@ public class IlanlarEkrani : XtraUserControl
         _ver.Click += (_, _) => IlanVer();
         Tema.AnaDugme(_ornek, "Örnek ilanları yükle");
         _ornek.Click += (_, _) => OrnekleriYukle();
-        Kutular.Liste(_tur, ["Satılık ve kiralık", "Satılık", "Kiralık"]);
         Kutular.Liste(_marka, [Kutular.TumMarkalar], 14);
         Kutular.ModeliMarkayaBagla(_marka, _model);
         Kutular.Liste(_sehir, [TumSehirler], 14);
         Kutular.Liste(_siralama, Siralamalar.Select(s => s.Ad));
-        Kutular.BosSayi(_fiyat, 50_000, 1_000_000_000, "En çok ₺ {0:N0}", "En çok fiyat");
-        foreach (var kutu in new BaseEdit[] { _tur, _marka, _model, _sehir, _fiyat, _siralama, _benim, _kurum })
+        Kutular.BosSayi(_fiyat, 250, 1_000_000, "En çok ₺ {0:N0} / gün", "En çok günlük fiyat");
+        foreach (var kutu in new BaseEdit[] { _marka, _model, _sehir, _fiyat, _siralama, _musait, _benim, _kurum })
         {
             kutu.Properties.AutoHeight = false;
             kutu.Height = 36;
@@ -108,7 +107,7 @@ public class IlanlarEkrani : XtraUserControl
             : _kurum.Checked ? _ilanlar.Where(i => i.KurumId == _kurumId).ToList() : _ilanlar;
         var sonuc = new IlanFiltre
         {
-            Tur = _tur.SelectedIndex <= 0 ? null : (IlanTuru)(_tur.SelectedIndex - 1),
+            Musait = _musait.Checked,
             Marka = Kutular.Secim(_marka), Model = Kutular.Secim(_model), Sehir = Kutular.Secim(_sehir),
             FiyatMax = Kutular.Deger(_fiyat),
             Siralama = Siralamalar[Math.Max(0, _siralama.SelectedIndex)].Deger
@@ -119,9 +118,9 @@ public class IlanlarEkrani : XtraUserControl
         _bos.Visible = sonuc.Count == 0;
         _altBaslik.Text = Uygulama.Hesap is KurumHesabi { Onayli: false }
             ? "Kurum hesabın yönetici onayı bekliyor. Onaylanınca ilan verebilirsin."
-            : sonuc.Count == 0 ? "Kurumların satılık ve kiralık araçları" : $"{sonuc.Count} ilan · Kurumların satılık ve kiralık araçları";
+            : sonuc.Count == 0 ? "Rent a car'ların günlük kiralık araçları" : $"{sonuc.Count} ilan · {sonuc.Count(i => i.Yayinda && !i.Kirada)} müsait · Rent a car'ların günlük kiralık araçları";
         _bos.Text = kaynak.Count == 0
-            ? $"<br><br><size=16><b>Henüz ilan yok</b></size><br><br>{(Uygulama.Hesap is KurumHesabi ? "İlk ilanı sen ver." : "Kurumlar ilan verince burada görünecek.")}"
+            ? $"<br><br><size=16><b>Henüz ilan yok</b></size><br><br>{(Uygulama.Hesap is KurumHesabi ? "İlk ilanı sen ver." : "Rent a car'lar ilan verince burada görünecek.")}"
             : "<br><br><size=16><b>Bu filtrelere uyan ilan yok</b></size><br><br>Bir iki filtreyi kaldırmayı dene.";
         // Ortak veritabanına şu an ulaşılamıyorsa da gösterilmez, gerçek ilanlar birazdan gelebilir
         _ornek.Visible = _ilanlar.Count == 0 && !_benim.Checked && GizliAyar.Oku(GizliAyar.OrtakBaglanti) is null && OrnekVeri.Yuklenebilir(Uygulama.Db);
@@ -146,7 +145,7 @@ public class IlanlarEkrani : XtraUserControl
         finally { Cursor.Current = Cursors.Default; }
         Yenile();
         Kutucuk.Goster(FindForm(), "Örnek ilanlar yüklendi. Bu üç hesapla giriş yapıp deneyebilirsin:\n\n"
-            + $"Müşteri: {OrnekVeri.Musteri}\nRent a car: {OrnekVeri.RentACar}\nGaleri: {OrnekVeri.Galeri}\nÜçünün şifresi: {sifre}\n\n"
+            + $"Müşteri: {OrnekVeri.Musteri}\nRent a car: {OrnekVeri.RentACar}\nİkinci rent a car: {OrnekVeri.IkinciRentACar}\nÜçünün şifresi: {sifre}\n\n"
             + "Şifre bir daha gösterilmez, not al. Unutursan yönetici yeni şifre verebilir.", "Örnek veri", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
@@ -200,9 +199,9 @@ public class IlanlarEkrani : XtraUserControl
     private void YeniIlaniGoster()
     {
         _dolduruluyor = true;
-        foreach (var kutu in new[] { _tur, _marka, _sehir, _siralama }) kutu.SelectedIndex = 0;
+        foreach (var kutu in new[] { _marka, _sehir, _siralama }) kutu.SelectedIndex = 0;
         _fiyat.EditValue = null;
-        _kurum.Checked = false;
+        _kurum.Checked = _musait.Checked = false;
         _dolduruluyor = false;
         Yenile();
     }

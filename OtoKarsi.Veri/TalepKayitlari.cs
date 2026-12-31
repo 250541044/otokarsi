@@ -7,8 +7,6 @@ public interface ITalepKayitlari
 {
     /// <summary>Kiralama talebi. Tutar gün sayısı ile günlük fiyattan hesaplanır.</summary>
     Talep Kirala(int ilanId, DateOnly baslangic, DateOnly bitis, string telefon, string not, Hesap yapan);
-    /// <summary>Satın alma talebi. Teklif verilmezse ilandaki fiyat geçerlidir.</summary>
-    Talep SatinAl(int ilanId, decimal? teklif, string telefon, string not, Hesap yapan);
     void Cevapla(int talepId, bool kabul, string cevap, Hesap yapan);
     void IptalEt(int talepId, Hesap yapan);
     void Tamamla(int talepId, Hesap yapan);
@@ -30,28 +28,7 @@ public class TalepKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), ITalepKayi
     private static readonly CultureInfo Turkce = CultureInfo.GetCultureInfo("tr-TR");
     private static DateOnly Bugun => DateOnly.FromDateTime(DateTime.Today);
 
-    public Talep Kirala(int ilanId, DateOnly baslangic, DateOnly bitis, string telefon, string not, Hesap yapan) =>
-        Ekle(ilanId, IlanTuru.Kiralik, telefon, not, yapan, (db, ilan, talep) =>
-        {
-            if (baslangic < Bugun) throw new KayitHatasi("Başlangıç günü geçmişte olamaz.");
-            var gun = Talep.GunSayisi(baslangic, bitis);
-            if (gun < 1) throw new KayitHatasi("Bitiş günü başlangıçtan sonra olmalı.");
-            if (gun > Talep.EnUzunKiralama) throw new KayitHatasi($"En fazla {Talep.EnUzunKiralama} gün kiralanabilir.");
-            BosMu(db, ilan.Id, baslangic, bitis);
-            talep.Baslangic = baslangic;
-            talep.Bitis = bitis;
-            talep.Tutar = gun * ilan.Fiyat;
-        });
-
-    public Talep SatinAl(int ilanId, decimal? teklif, string telefon, string not, Hesap yapan) =>
-        Ekle(ilanId, IlanTuru.Satilik, telefon, not, yapan, (_, ilan, talep) =>
-        {
-            if (teklif is <= 0) throw new KayitHatasi("Teklif 0'dan büyük olmalı.");
-            if (teklif > ilan.Fiyat) throw new KayitHatasi("Teklif ilandaki fiyattan yüksek olamaz.");
-            talep.Tutar = teklif ?? ilan.Fiyat;
-        });
-
-    private Talep Ekle(int ilanId, IlanTuru tur, string telefon, string not, Hesap yapan, Action<OtoKarsiBaglami, Ilan, Talep> doldur)
+    public Talep Kirala(int ilanId, DateOnly baslangic, DateOnly bitis, string telefon, string not, Hesap yapan)
     {
         if (yapan is not KullaniciHesabi) throw new KayitHatasi("Talebi yalnızca kullanıcı hesabı gönderebilir.");
         if (telefon.Count(char.IsDigit) != 11) throw new KayitHatasi("Telefonu 11 hane olarak yaz.");
@@ -60,16 +37,19 @@ public class TalepKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), ITalepKayi
         {
             var ilan = db.Ilanlar.SingleOrDefault(i => i.Id == ilanId && i.Yayinda && i.Kurum!.Onayli)
                 ?? throw new KayitHatasi("Bu ilan artık yayında değil.");
-            if (ilan.Tur != tur) throw new KayitHatasi(tur == IlanTuru.Kiralik ? "Bu araç kiralık değil." : "Bu araç satılık değil.");
             if (db.Talepler.Any(t => t.IlanId == ilanId && t.KullaniciId == yapan.Id && t.Durum == TalepDurumu.Bekliyor))
                 throw new KayitHatasi("Bu ilan için cevap bekleyen bir talebin var. Hesabım sayfasından görebilirsin.");
+            if (baslangic < Bugun) throw new KayitHatasi("Başlangıç günü geçmişte olamaz.");
+            var gun = Talep.GunSayisi(baslangic, bitis);
+            if (gun < 1) throw new KayitHatasi("Bitiş günü başlangıçtan sonra olmalı.");
+            if (gun > Talep.EnUzunKiralama) throw new KayitHatasi($"En fazla {Talep.EnUzunKiralama} gün kiralanabilir.");
+            BosMu(db, ilan.Id, baslangic, bitis);
             var arac = db.Araclar.Include(a => a.Marka).Single(a => a.Id == ilan.AracId);
             talep = new Talep
             {
-                IlanId = ilanId, KullaniciId = yapan.Id, KurumId = ilan.KurumId, Tur = tur, Telefon = telefon.Trim(), Not = not.Trim(),
+                IlanId = ilanId, KullaniciId = yapan.Id, KurumId = ilan.KurumId, Baslangic = baslangic, Bitis = bitis, Tutar = gun * ilan.Fiyat, Telefon = telefon.Trim(), Not = not.Trim(),
                 Baslik = $"{arac.Marka.Ad} {arac.Model} · {ilan.Yil} · {ilan.Renk}"
             };
-            doldur(db, ilan, talep);
             db.Talepler.Add(talep);
             db.Hesaplar.OfType<KullaniciHesabi>().Single(k => k.Id == yapan.Id).CepTelefonu = talep.Telefon; // sonraki talepte hazır gelir
         });
@@ -90,20 +70,7 @@ public class TalepKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), ITalepKayi
         if (kabul)
         {
             var ilan = db.Ilanlar.SingleOrDefault(i => i.Id == talep.IlanId) ?? throw new KayitHatasi("Bu ilan silinmiş, talep kabul edilemez.");
-            if (talep.Tur == IlanTuru.Kiralik) BosMu(db, ilan.Id, talep.Baslangic!.Value, talep.Bitis!.Value);
-            else
-            {
-                if (ilan.Satildi == true) throw new KayitHatasi("Bu araç başka bir alıcıya ayrılmış.");
-                // Araç tek: ilan yayından kalkar, öbür alıcılara haber gider
-                ilan.Yayinda = false;
-                ilan.Satildi = true;
-                foreach (var diger in db.Talepler.Where(t => t.IlanId == ilan.Id && t.Id != talep.Id && t.Durum == TalepDurumu.Bekliyor))
-                {
-                    diger.Durum = TalepDurumu.Red;
-                    diger.Cevap = "Araç başka bir alıcıya ayrıldı.";
-                    diger.Goruldu = false;
-                }
-            }
+            BosMu(db, ilan.Id, talep.Baslangic, talep.Bitis);
         }
         talep.Durum = kabul ? TalepDurumu.Kabul : TalepDurumu.Red;
         talep.Cevap = cevap.Trim();
@@ -115,11 +82,6 @@ public class TalepKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), ITalepKayi
         var talep = db.Talepler.SingleOrDefault(t => t.Id == talepId) ?? throw new KayitHatasi("Bu talep artık yok.");
         if (talep.KullaniciId != yapan.Id && talep.KurumId != yapan.Id) throw new KayitHatasi("Yalnızca kendi talebini iptal edebilirsin.");
         if (!talep.IptalEdilebilir) throw new KayitHatasi("Bu talep artık iptal edilemez.");
-        if (talep.Durum == TalepDurumu.Kabul && talep.Tur == IlanTuru.Satilik && db.Ilanlar.SingleOrDefault(i => i.Id == talep.IlanId) is { } ilan)
-        {
-            ilan.Yayinda = true; // satış olmadı, araç yeniden ilanda
-            ilan.Satildi = null;
-        }
         talep.Durum = TalepDurumu.Iptal;
         talep.Goruldu = talep.KullaniciId == yapan.Id;
     });
@@ -162,7 +124,7 @@ public class TalepKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), ITalepKayi
     {
         var bugun = Bugun;
         return Oku(db => db.Talepler.AsNoTracking().Where(t => t.IlanId == ilanId && t.Durum == TalepDurumu.Kabul && t.Bitis > bugun)
-            .OrderBy(t => t.Baslangic).AsEnumerable().Select(t => (t.Baslangic!.Value, t.Bitis!.Value)).ToList());
+            .OrderBy(t => t.Baslangic).AsEnumerable().Select(t => (t.Baslangic, t.Bitis)).ToList());
     }
 
     public void CevaplariGorulduYap(int kullaniciId) =>
@@ -186,12 +148,13 @@ public class TalepKayitlari(Func<OtoKarsiBaglami> ac) : Kayitlar(ac), ITalepKayi
         var aylar = Enumerable.Range(0, 6).Select(i => buAy.AddMonths(i - 5)).Select(ay =>
         {
             var oAy = talepler.Where(t => t.Tarih.ToLocalTime() is var z && z.Year == ay.Year && z.Month == ay.Month).ToList();
-            return (ay.ToString("MMM yyyy", Turkce), oAy.Count(t => t.Tur == IlanTuru.Kiralik), oAy.Count(t => t.Tur == IlanTuru.Satilik));
+            return (ay.ToString("MMM yyyy", Turkce), oAy.Count);
         }).ToList();
         return new KurumOzeti(ilanlar.Count, ilanlar.Count(i => i.Yayinda), ilanlar.Sum(i => i.Goruntulenme ?? 0),
             db.Favoriler.Count(f => f.Ilan!.KurumId == kurumId), talepler.Count(t => t.Durum == TalepDurumu.Bekliyor),
             db.Mesajlar.Count(m => m.KurumId == kurumId && !m.KurumYazdi && !m.Okundu),
-            talepler.Where(t => t.Durum == TalepDurumu.Tamamlandi).Sum(t => t.Tutar), puanlar.Count == 0 ? null : puanlar.Average(), puanlar.Count, aylar);
+            talepler.Where(t => t.Durum == TalepDurumu.Tamamlandi).Sum(t => t.Tutar), puanlar.Count == 0 ? null : puanlar.Average(), puanlar.Count,
+            talepler.Count(t => t.Durum == TalepDurumu.Kabul && !t.Kirada), talepler.Count(t => t.Kirada), talepler.Count(t => t.BugunDonecek), talepler.Count(t => t.Gecikti), aylar);
     });
 
     public int BildirimSayisi(Hesap hesap) => Oku(db => hesap switch

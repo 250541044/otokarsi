@@ -67,7 +67,7 @@ public class AracDuzenleForm : OtoForm
         duzen.Root.GroupBordersVisible = false;
         foreach (var (ad, kutu) in new (string, Control)[]
                  {
-                     ("Marka", _marka), ("Model", _model), ("Markanın ülkesi", _ulke), ("Kasa", _kasa), ("Yakıt", _yakit), ("Fiyat", _fiyat),
+                     ("Marka", _marka), ("Model", _model), ("Markanın ülkesi", _ulke), ("Kasa", _kasa), ("Yakıt", _yakit), ("Araç değeri", _fiyat),
                      ("Beygir", _beygir), ("0-100 süresi", _sifirYuz), ("Elektrikli menzil", _menzil), ("Üretim yeri", _uretimYeri), ("Fotoğraf künyesi", _kunye)
                  })
         {
@@ -105,7 +105,7 @@ public class AracDuzenleForm : OtoForm
         Zorunlu(_ulke, _ulke.Text.Trim() != "", "Ülke yaz.");
         Zorunlu(_kasa, _kasa.Text.Trim() != "", "Kasa tipi yaz.");
         Zorunlu(_yakit, yakitlar.Count > 0, "En az bir yakıt seç.");
-        Zorunlu(_fiyat, _fiyat.Value > 0, "Fiyat 0'dan büyük olmalı.");
+        Zorunlu(_fiyat, _fiyat.Value > 0, "Araç değeri 0'dan büyük olmalı.");
         Zorunlu(_beygir, _beygir.Value > 0, "Beygir 0'dan büyük olmalı.");
         Zorunlu(_sifirYuz, _sifirYuz.Value > 0, "Süre 0'dan büyük olmalı.");
         if (_hatalar.HasErrors) return;

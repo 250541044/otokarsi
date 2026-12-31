@@ -83,7 +83,6 @@ Beygir	Horsepower
 Menzil	Range
 Güç	Power
 Güç (örnek)	Power (example)
-örnek	example
 Araç	Car
 Araçlar	Cars
 Foto	Photo
@@ -204,7 +203,6 @@ Torino	Turin
 Tümü	All
 {#} model	{#} models
 Modeller	Models
-Fotoğraflar Wikimedia Commons'tan. Fiyat ve teknik değerler örnektir.	Photos are from Wikimedia Commons. Prices and technical values are examples.
 Alman markaları	German brands
 Amerikan markaları	American brands
 Fransız markaları	French brands
@@ -221,10 +219,7 @@ Araç kataloğu	Car catalogue
 İlanlara git	Go to listings
 <b>{#}</b> araç bulundu	<b>{#}</b> cars found
 Marka, model veya kasa yaz. Örneğin: Corolla, elektrikli SUV, Togg	Type a brand, model or body type. For example: Corolla, electric SUV, Togg
-<size=16><b>Bu filtrelere uyan araç yok</b></size><br><br>Bir iki filtreyi kaldırmayı ya da fiyat aralığını genişletmeyi dene.	<size=16><b>No cars match these filters</b></size><br><br>Try removing a filter or two, or widening the price range.
 Önerilen	Recommended
-Fiyat: düşükten yükseğe	Price: low to high
-Fiyat: yüksekten düşüğe	Price: high to low
 Beygir: en güçlü	Horsepower: most powerful
 0-100: en hızlı	0-100: quickest
 Menzil: en uzun	Range: longest
@@ -239,24 +234,18 @@ En az elektrikli menzil	Min electric range
 Filtreleri temizle	Clear filters
 Marka ve model	Brand and model
 Kasa tipi	Body type
-Fiyat aralığı	Price range
 Teknik değerler	Technical values
-{#} modelin teknik bilgileri. Bunlar ilan değildir, satılık ve kiralık araçlar İlanlar sayfasındadır.	Technical details of {#} models. These are not listings; cars for sale and rent are on the Listings page.
 Tüm markalar	All brands
 Tüm modeller	All models
 # Karşılaştırma
 Karşılaştırma dolu	Comparison is full
 En fazla {#} araç karşılaştırabilirsin. Önce birini çıkar.	You can compare up to {#} cars. Remove one first.
 MOTOR VE PERFORMANS	ENGINE AND PERFORMANCE
-FİYAT	PRICE
 PUANLAR (100 ÜZERİNDEN)	SCORES (OUT OF 100)
-PROGRAMDAKİ İLANLAR	LISTINGS IN THE PROGRAM
 GENEL BİLGİLER	GENERAL
-Fiyat (örnek)	Price (example)
 En ucuza göre fark	Difference from the cheapest
 En ucuzu	Cheapest
 Aynı kasadakiler içinde	Within the same body type
-Beygir başına fiyat	Price per horsepower
 0-100 km/s	0-100 km/h
 Güç sırası	Power ranking
 {#} modelde {#}.	{2} of {1} models
@@ -264,17 +253,13 @@ Güç sırası	Power ranking
 {#} {} modelinde {#}. en ucuz	no. {3} cheapest of {1} {2} models
 Bağlantı yok	No connection
 İlan yok	No listings
-{#} ilan, en ucuzu {}	{#} listings, from {}
 Sadece farkları göster	Show differences only
 Karşılaştırmak için en az iki araç seç.	Pick at least two cars to compare.
-<color={}><b>▲</b></color>  Daha iyi değer<br>Fiyat ve teknik değerler örnektir.	<color={}><b>▲</b></color>  Better value<br>Prices and technical values are examples.
-Fiyat (milyon ₺)	Price (million ₺)
 Beygir (hp)	Power (hp)
 0-100 (saniye, kısa olan hızlı)	0-100 (seconds, shorter is quicker)
 Araç seç	Choose a car
 Araç ekle	Add a car
 Çıkar	Remove
-Uygun fiyat	Good price
 Performans	Performance
 Yakıt gideri	Fuel cost
 Aile	Family
@@ -287,7 +272,6 @@ Performansı daha iyi: {#} hp, 0-100 {#} sn	Better performance: {#} hp, 0-100 in
 {} kasa ailece kullanıma daha uygun	{} body, better suited to family use
 {} kasa şehirde park ve dar sokak için daha rahat	{} body, easier for city parking and narrow streets
 Senin için en önemlisi	What matters most to you
-Puanlar programdaki örnek fiyat ve teknik değerlerden hesaplanır. Aile ve şehir puanı kasa tipine göre genel bir değerlendirmedir.	Scores are calculated from the example prices and technical values in the program. The family and city scores are a general rating by body type.
 Hepsi eşit	All equal
 Az farkla, bence bu	By a small margin, I'd pick this
 Bence bu	I'd pick this
@@ -298,20 +282,13 @@ Puanlar birbirine çok yakın, gönlüne yatanı seçebilirsin	The scores are ve
 {} puanı	{} score
 # İlanlar
 İlan	Listing
-Satılık	For sale
-Kiralık	For rent
-Satıldı	Sold
 Yayında	Published
 Yayında değil	Not published
 Tüm şehirler	All cities
 En yeni	Newest
 Kilometre: en az	Mileage: lowest
 Benim ilanlarım	My listings
-Satılık ve kiralık	For sale and for rent
-En çok ₺ {0:N0}	Up to ₺ {0:N0}
-En çok fiyat	Max price
 Kurum hesabın yönetici onayı bekliyor. Onaylanınca ilan verebilirsin.	Your business account is waiting for admin approval. You can post listings once it is approved.
-Kurumların satılık ve kiralık araçları	Cars for sale and rent from businesses
 {#} ilan	{#} listings
 <br><br><size=16><b>Henüz ilan yok</b></size><br><br>İlk ilanı sen ver.	<br><br><size=16><b>No listings yet</b></size><br><br>Post the first one.
 <br><br><size=16><b>Henüz ilan yok</b></size><br><br>Kurumlar ilan verince burada görünecek.	<br><br><size=16><b>No listings yet</b></size><br><br>They will appear here when businesses post them.
@@ -340,7 +317,6 @@ Kapat	Close
 Mesaj yaz	Send message
 Yol tarifi	Directions
 Kirala	Rent
-Satın al	Buy
 Yorumlar	Reviews
 Yorumlar: {}	Reviews: {}
 ♥ Favorilerde	♥ In favourites
@@ -359,7 +335,6 @@ Yayınla	Publish
 Sil	Delete
 İlan ver	Post a listing
 İlanı düzenle	Edit listing
-Kiralık (günlük fiyat)	For rent (daily price)
 Listeden model seç	Choose a model from the list
 İsteğe bağlı. Örneğin: Dream, Elegance	Optional. For example: Dream, Elegance
 Belirtilmedi (yoksa 0 yaz)	Not specified (enter 0 if none)
@@ -387,7 +362,6 @@ Yakıt seç.	Choose a fuel type.
 Yıl {#} ile {#} arasında olmalı.	The year must be between {#} and {#}.
 Kilometre 0'dan küçük olamaz.	Mileage cannot be below 0.
 Renk seç.	Choose a colour.
-Fiyat 0'dan büyük olmalı.	The price must be above 0.
 Koltuk sayısı 1 ile 20 arasında olmalı. Bilmiyorsan boş bırak.	Seats must be between 1 and 20. Leave it empty if you don't know.
 Bagaj hacmi 1 ile 20.000 litre arasında olmalı. Bilmiyorsan boş bırak.	Boot capacity must be between 1 and 20,000 litres. Leave it empty if you don't know.
 Tüketim 0 ile 60 arasında olmalı. Bilmiyorsan boş bırak.	Consumption must be between 0 and 60. Leave it empty if you don't know.
@@ -397,16 +371,13 @@ Yaş 18 ile 80 arasında olmalı. Sınır yoksa boş bırak.	The age must be bet
 Ehliyet yılı 0 ile 30 arasında olmalı.	Years licensed must be between 0 and 30.
 Şehir seç.	Choose a city.
 İlan vermek için kurum hesabının onaylı olması gerekir.	Your business account must be approved before you can post listings.
-Rent a car araç satamaz, yalnızca kiralık ilan verebilir.	A rent a car business cannot sell cars, it can only post rentals.
 Bu ilan silinmiş.	This listing has been deleted.
 Yalnızca kendi ilanını değiştirebilirsin.	You can only edit your own listing.
 Yalnızca kendi ilanını silebilirsin.	You can only delete your own listing.
 Henüz ilanın yok. "Yeni ilan" düğmesiyle ilk ilanını ver.	You have no listings yet. Post your first one with the "New listing" button.
-Tür	Type
 Durum	Status
 Görüntülenme	Views
 Favori	Favourites
-Talep	Request
 Yeni ilan	New listing
 Henüz yorum yok. Müşteriler işleri tamamlanınca puan verebilir.	No reviews yet. Customers can leave a rating once their deal is completed.
 Puan	Rating
@@ -425,7 +396,6 @@ Kullanıcı girişine dön	Back to user sign-in
 Şifremi unuttum	Forgot my password
 Tarayıcıda Google hesabını seç...	Choose your Google account in the browser...
 Henüz yönetici hesabı yok. İlk hesabı şimdi oluşturabilirsin.	There is no admin account yet. You can create the first one now.
-Galeri ve kiralama şirketleri buradan girer.	Dealers and rental companies sign in here.
 Bu bölüm yalnızca otokarşı yöneticileri içindir.	This section is only for otokarşı admins.
 Hesabınla devam et.	Continue with your account.
 Yönetici hesabı oluştur	Create admin account
@@ -443,12 +413,10 @@ Yöneticiye kullanıcı adını söyle. Sana Yönetim sayfasından yeni şifre v
 Kurum	Business
 Yönetici	Admin
 Kullanıcı	User
-Galeri	Dealer
 Şifre en az {#} karakter olmalı.	The password must have at least {#} characters.
 Şifreler aynı değil.	The passwords do not match.
 Veritabanına ulaşılamadı, biraz sonra yeniden dene.	The database could not be reached, try again in a moment.
 Araçlarını ilana koy	List your cars
-Satılık ve kiralık araçlarını yayınla, ilanlarını buradan yönet.	Publish your cars for sale and rent, and manage your listings here.
 Her şey kontrolünde	Everything under control
 Araç listesini düzenle, kurum başvurularını onayla.	Edit the car list and approve business applications.
 Araçları yan yana koy	Put cars side by side
@@ -464,12 +432,8 @@ Kurum hesabı aç	Open a business account
 Üye ol	Sign up
 Yönetici onaylayınca ilan verebilirsin.	You can post listings once an admin approves you.
 Araçları kendi hesabınla ara ve karşılaştır.	Search and compare cars with your own account.
-Galeri (satar ve kiralar)	Dealer (sells and rents)
 Rent a car (yalnızca kiralar)	Rent a car (rents only)
-Galeri ya da rent a car	Dealer or rent a car
-Kurum türü	Business type
 Şifre (tekrar)	Password (again)
-Kurum türünü seç.	Choose the business type.
 Kurum adını yaz.	Enter the business name.
 Telefonu 11 hane olarak yaz.	Enter the phone number with 11 digits.
 Adını ve soyadını yaz.	Enter your full name.
@@ -613,7 +577,6 @@ Cevap bekliyor	Awaiting reply
 Tarihler	Dates
 Tutar	Amount
 Gönderildi	Sent on
-Henüz talebin yok. İlanlar sayfasından bir aracı kiralayabilir ya da satın almak isteyebilirsin.	You have no requests yet. You can rent a car or ask to buy one from the Listings page.
 Kuruma yaz	Message business
 Talebi iptal et	Cancel request
 Kurumun telefonu: {}	Business phone: {}
@@ -622,7 +585,6 @@ Kurumun cevabı: {}	Reply from the business: {}
 Ödemeyi kurumda yaparsın, programdan para alınmaz.	You pay at the business; the program takes no payment.
 Verdiğin puan: {}	Your rating: {}
 Bu talep iptal edilsin mi?	Cancel this request?
-Henüz talep gelmedi. Müşteriler ilanlarından kiralama ya da satın alma isteyince burada görünür.	No requests yet. They appear here when customers ask to rent or buy from your listings.
 Müşteri	Customer
 Kabul et	Accept
 Reddet	Reject
@@ -640,14 +602,12 @@ Kabul edince ilan yayından kalkar ve araç bu müşteriye ayrılır. İstersen 
 Araç bu tarihlerde müşteriye ayrılır. İstersen teslim yeri ve saatini yaz.	The car is reserved for the customer on these dates. Add the pick-up place and time if you like.
 Müşteriye nedenini yazabilirsin.	You can tell the customer why.
 Araç geri geldi mi? Kiralama tamamlandı olarak kaydedilir.	Has the car been returned? The rental will be marked as completed.
-Araç teslim edildi mi? Satış tamamlandı olarak kaydedilir.	Has the car been handed over? The sale will be marked as completed.
 Talebi tamamla	Complete request
 Kabul ettiğin bu talep iptal edilsin mi?	Cancel this request you accepted?
 Liste kaydedildi.	The list was saved.
 Dosya yazılamadı. Excel'de açıksa kapatıp yeniden dene.	The file could not be written. If it is open in Excel, close it and try again.
 Talep kuruma gider, kurum kabul edince haber gelir. Ödeme programdan alınmaz, kurumda yaparsın.	The request goes to the business and you are told when it is accepted. No payment is taken here; you pay at the business.
 Kirala: {}	Rent: {}
-Satın al: {}	Buy: {}
 Telefonun	Your phone
 Kuruma notun (isteğe bağlı)	Note to the business (optional)
 Alış günü	Pick-up day
@@ -657,23 +617,16 @@ Kiralama talebi gönder	Send rental request
 Geri verme günü alış gününden sonra olmalı.	The return day must be after the pick-up day.
 {#} gün × ₺ {#} = ₺ {#}	{#} days × ₺ {#} = ₺ {#}
 {#} gün × ₺ {#} = ₺ {#}  (depozito ₺ {#})	{#} days × ₺ {#} = ₺ {#}  (deposit ₺ {#})
-Teklifin (ilandaki fiyat ₺ {#})	Your offer (listed price ₺ {#})
 Satın alma talebi gönder	Send purchase request
 Başlangıç günü geçmişte olamaz.	The first day cannot be in the past.
 Bitiş günü başlangıçtan sonra olmalı.	The last day must be after the first.
 En fazla {#} gün kiralanabilir.	A rental can last up to {#} days.
-Teklif 0'dan büyük olmalı.	The offer must be above 0.
-Teklif ilandaki fiyattan yüksek olamaz.	The offer cannot be higher than the listed price.
 Talebi yalnızca kullanıcı hesabı gönderebilir.	Only a user account can send a request.
 Bu ilan artık yayında değil.	This listing is no longer published.
-Bu araç kiralık değil.	This car is not for rent.
-Bu araç satılık değil.	This car is not for sale.
 Bu ilan için cevap bekleyen bir talebin var. Hesabım sayfasından görebilirsin.	You already have a request awaiting a reply for this listing. You can see it on the My account page.
 Araç {} arasında dolu. Başka tarih seç.	The car is booked for {}. Choose other dates.
 Bu talep zaten cevaplanmış ya da iptal edilmiş.	This request has already been answered or cancelled.
 Bu ilan silinmiş, talep kabul edilemez.	This listing was deleted, so the request cannot be accepted.
-Bu araç başka bir alıcıya ayrılmış.	This car is reserved for another buyer.
-Araç başka bir alıcıya ayrıldı.	The car was reserved for another buyer.
 Bu talep artık yok.	This request no longer exists.
 Yalnızca kendi talebini iptal edebilirsin.	You can only cancel your own request.
 Bu talep artık iptal edilemez.	This request can no longer be cancelled.
@@ -706,42 +659,27 @@ Yaşadığın şehir	Your city
 Değiştir ya da yeniden sor	Change or ask again
 Fark etmez	Doesn't matter
 Araç öner	Suggest cars
-Satılık araç	Car to buy
 Kiralık araç	Car to rent
 Bütçeni ya da aracı nasıl kullanacağını yaz.	Enter your budget or how you will use the car.
 İlanlara bakıyorum, birkaç saniye sürebilir...	Checking the listings, this may take a few seconds...
 Şu an yayında kiralık ilan yok.	There are no rentals published right now.
 Günlüğü ₺ {#} ya da altında kiralık ilan yok. Bütçeni artırmayı dene.	There are no rentals at ₺ {#} a day or less. Try a higher budget.
-₺ {#} ya da altında araç yok. Bütçeni artırmayı dene.	There are no cars at ₺ {#} or less. Try a higher budget.
 Önerilecek araç yok.	There is no car to suggest.
 Seçimi Google Gemini yaptı, nedenlerde yanılabilir. Fiyat, renk ve şartları program kayıtlardan denetler.	Google Gemini made the choice. The program writes the reasons and checks price, colour and conditions against its records.
 Bilgiler programdaki kayıtlardan gelir.	The details come from the program's records.
 İlanda yazmıyor: {}	Not stated in the listing: {}
-₺ {#} · örnek fiyat, ilanı yok	₺ {#} · example price, no listing
 Katalogda gör →	See in catalogue →
 İlanı aç →	Open listing →
 Düşünüyor...	Thinking...
 Günlük bütçen (₺)	Your daily budget (₺)
-Bütçen (₺)	Your budget (₺)
-kiralık	rental
-satılık	for-sale
-en çok ₺ {#}	up to ₺ {#}
 günlük en çok ₺ {#}	up to ₺ {#} a day
 günlüğü en çok ₺ {#}	up to ₺ {#} a day
-Şartlarının hepsine uyan {} araç yok ({}). En yakın olanları gösteriyorum, uymayan yanları kartlarda yazıyor.	No {} car meets all your conditions ({}). I'm showing the closest ones; the cards say what doesn't match.
-Bu şartlara uyan satılık ilan yok ({}). Katalogdan modeller seçtim; renk, kilometre, koltuk gibi bilgiler ancak ilanda belli olur.	No car for sale matches these conditions ({}). I picked models from the catalogue; details such as colour, mileage and seats are only known from a listing.
-Şartlarının hepsini ilanında yazan {} araç yok ({}). Uyabilecek olanları gösteriyorum; ilanda yazmayan bilgiyi kuruma sor.	No {} listing states all your conditions ({}). I'm showing the possible matches; ask the business about anything not stated.
-Uygun satılık ilan yok, katalogdan seçtim.	There is no suitable listing for sale, so I picked from the catalogue.
-Uygun satılık ilan yok, katalogdan seçtim: {}.	There is no suitable listing for sale, so I picked from the catalogue: {}.
-Anlattığına göre {} araçlardan seçtim.	I picked from the {} cars based on what you told me.
-Şunlara uyan {} araçlardan seçtim: {}.	I picked from the {} cars that match: {}.
 {} için uygun ilan yok, başka şehirlerdekilere baktım.	There is no suitable listing in {}, so I looked at other cities.
 bagaj hacmi	boot capacity
 yakıt tüketimi	fuel consumption
 Kayıtlarda bulunmadığı için bakamadıklarım: {}.	Not in the records, so I could not check: {}.
 Yazında {} diyorsun ama üstte {} seçili.	Your text says {} but {} is selected above.
 Yapay zekâ şu an cevap vermedi, bu yüzden seçimi program yaptı.	The AI did not reply just now, so the program made the choice.
-Örnek fiyatı bütçene uyuyor.	Its example price fits your budget.
 Fiyatı bütçene uyuyor.	Its price fits your budget.
 {#} hp gücünde, 0-100 hızlanması {#} saniye.	It has {#} hp and does 0-100 in {#} seconds.
 Yaşadığın şehirde, {} ilanı.	In your city, a listing in {}.
@@ -920,10 +858,76 @@ Model: {}	Model: {}
 Örnek ilanlar yüklendi. Bu üç hesapla giriş yapıp deneyebilirsin:	Sample listings loaded. You can sign in with these three accounts to try them:
 Müşteri: {}	Customer: {}
 Rent a car: {}	Rent a car: {}
-Galeri: {}	Dealer: {}
 Üçünün şifresi: {}	Password for all three: {}
 Şifre bir daha gösterilmez, not al. Unutursan yönetici yeni şifre verebilir.	The password is not shown again, so write it down. If you forget it, an admin can set a new one.
 Bu bir örnek ilandır, gerçek bir araç değildir.	This is a sample listing, not a real car.
+# Kiralama ve müsaitlik
+Müsait	Available
+müsait	available
+Kirada, dönüşü gecikti	Rented, return overdue
+Kirada, bugün boşalıyor	Rented, free today
+Kirada, {}'ta boşalıyor	Rented, free on {}
+Kirada, {}'da boşalıyor	Rented, free on {}
+Kirada, {}'te boşalıyor	Rented, free on {}
+Kirada, {}'de boşalıyor	Rented, free on {}
+Teslim bekliyor	Awaiting pick-up
+{#} gün gecikti	{#} days overdue
+Kirada, bugün dönecek	Rented, due back today
+Kirada, {#} gün kaldı	Rented, {#} days left
+Bugün dönecek	Due back today
+Geciken	Overdue
+Teslim bekleyen	Awaiting pick-up
+Kirada	Rented
+Uygun kira	Good rent
+Uygun kira puanı (100 üzerinden)	Good rent score (out of 100)
+Günlük kirası ₺ {#} daha ucuz	Its daily rent is ₺ {#} cheaper
+Araç değeri ₺ {#} daha düşük, kirası genelde daha uygun olur	The car's value is ₺ {#} lower, so it is usually cheaper to rent
+Kiralık araçlarını yayınla, taleplerini buradan yönet.	Publish your rental cars and manage your requests here.
+Fotoğraflar Wikimedia Commons'tan. Araç değeri ve teknik bilgiler örnektir.	Photos are from Wikimedia Commons. Car values and technical details are examples.
+Kira puanı ilanlardaki günlük fiyatlardan, ilanı olmayan araç varsa örnek araç değerinden hesaplanır. Aile ve şehir puanı kasa tipine göre genel bir değerlendirmedir.	The rent score uses the daily prices in the listings, or the example car value if a car has no listing. The family and city scores are a general rating based on body type.
+örnek değer	example value
+en düşük kira	lowest rent
+araç değeri, örnek	car value, example
+Araç değeri	Car value
+Araç değeri: düşükten yükseğe	Car value: low to high
+Araç değeri: yüksekten düşüğe	Car value: high to low
+<size=16><b>Bu filtrelere uyan araç yok</b></size><br><br>Bir iki filtreyi kaldırmayı ya da değer aralığını genişletmeyi dene.	<size=16><b>No cars match these filters</b></size><br><br>Try removing a filter or two, or widening the value range.
+Araç değeri (örnek)	Car value (example)
+{#} modelin teknik bilgileri. Bunlar ilan değildir, kiralık araçlar İlanlar sayfasındadır.	Technical details of {#} models. These are not listings; rental cars are on the Listings page.
+En çok ₺ {0:N0} / gün	Up to ₺ {0:N0} / day
+₺ {0:N0} / gün	₺ {0:N0} / day
+En çok günlük fiyat	Max daily price
+Yalnızca müsait	Available only
+Rent a car'ların günlük kiralık araçları	Cars to rent by the day
+{#} müsait	{#} available
+Rent a car'lar ilan verince burada görünecek.	Listings from rental companies will appear here.
+İkinci rent a car: {}	Second rent a car: {}
+KİRALAMA	RENTAL
+ARAÇ DEĞERİ (ÖRNEK)	CAR VALUE (EXAMPLE)
+En düşük günlük kira	Lowest daily rent
+Bir haftalık tutar	Cost for a week
+Kiralık araç sayısı	Cars to rent
+Şu an	Right now
+{#} müsait, {#} kirada	{1} available, {2} rented
+<color={}><b>▲</b></color>  Daha iyi değer<br>Kiralar ilanlardan gelir. Araç değeri ve teknik bilgiler örnektir.	<color={}><b>▲</b></color>  Better value<br>Rents come from the listings. Car values and technical details are examples.
+Günlük kira (₺)	Daily rent (₺)
+Araç değeri (milyon ₺, örnek)	Car value (million ₺, example)
+Henüz talebin yok. İlanlar sayfasından bir aracı kiralayabilirsin.	You have no requests yet. You can rent a car from the Listings page.
+Henüz talep gelmedi. Müşteriler ilanlarından kiralama isteyince burada görünür.	No requests yet. They appear here when customers ask to rent from your listings.
+Araç döndü	Car returned
+Araç değeri 0'dan büyük olmalı.	The car value must be above 0.
+Rent a car şirketleri buradan girer.	Rental companies sign in here.
+Günlük fiyat	Daily price
+Günlük fiyat 0'dan büyük olmalı.	The daily price must be above 0.
+Şu an ilanı yok, günlük fiyatı ilanda belli olur	No listing right now, the daily price is set in the listing
+Şu an yayında kiralık ilan yok, katalogdan modeller seçtim.	There are no rentals published right now, so I picked models from the catalogue.
+Şu an yayında kiralık ilan yok, katalogdan modeller seçtim: {}.	There are no rentals published right now, so I picked models from the catalogue: {}.
+Günlük fiyat, renk ve kilometre gibi bilgiler ancak ilanda belli olur.	Details such as the daily price, colour and mileage are only known from a listing.
+Şartlarının hepsine uyan kiralık araç yok ({}). En yakın olanları gösteriyorum, uymayan yanları kartlarda yazıyor.	No rental car meets all your conditions ({}). I'm showing the closest ones; the cards say what doesn't match.
+Şartlarının hepsini ilanında yazan kiralık araç yok ({}). Uyabilecek olanları gösteriyorum; ilanda yazmayan bilgiyi kuruma sor.	No rental listing states all your conditions ({}). I'm showing the possible matches; ask the business about anything not stated.
+Anlattığına göre kiralık araçlardan seçtim.	I picked from the rental cars based on what you told me.
+Şunlara uyan kiralık araçlardan seçtim: {}.	I picked from the rental cars that match: {}.
+Burada araç satılmaz, yalnızca kiralanır.	Cars are not sold here, only rented.
 # Yer adları
 {} Kalesi	{} Castle
 {} Köprüsü	{} Bridge
